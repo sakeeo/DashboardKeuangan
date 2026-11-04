@@ -1,0 +1,32 @@
+import { ZodError } from 'zod';
+import { AppError } from '@shared/errors';
+import { api, type ApiChannel, type InOf, type OutOf } from '@shared/ipc';
+import type { IpcResponse } from '@shared/types';
+
+export interface Registrar {
+  handle(channel: string, fn: (event: unknown, payload: unknown) => Promise<unknown> | unknown): void;
+}
+export type Register = ReturnType<typeof createRouter>;
+
+export function toIpcError(err: unknown): NonNullable<IpcResponse<never>['error']> {
+  if (err instanceof AppError) return { code: err.code, message: err.message, details: err.details };
+  if (err instanceof ZodError) return { code: 'VALIDATION_ERROR', message: 'Input tidak valid', details: err.flatten() };
+  console.error(err);
+  return { code: 'INTERNAL', message: 'Terjadi kesalahan tak terduga' };
+}
+
+export function createRouter(registrar: Registrar) {
+  return function register<C extends ApiChannel>(
+    channel: C,
+    fn: (input: InOf<(typeof api)[C]>) => OutOf<(typeof api)[C]> | Promise<OutOf<(typeof api)[C]>>
+  ): void {
+    registrar.handle(channel, async (_event, payload) => {
+      try {
+        const input = api[channel].input.parse(payload) as InOf<(typeof api)[C]>;
+        return { success: true, data: await fn(input) } satisfies IpcResponse<unknown>;
+      } catch (err) {
+        return { success: false, error: toIpcError(err) } satisfies IpcResponse<unknown>;
+      }
+    });
+  };
+}

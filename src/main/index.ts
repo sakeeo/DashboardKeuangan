@@ -1,5 +1,12 @@
-import { app, BrowserWindow } from 'electron';
+import { app, BrowserWindow, ipcMain } from 'electron';
 import { join } from 'node:path';
+import type Database from 'better-sqlite3';
+import { openDatabase } from './database/connection';
+import { runMigrations } from './database/migrator';
+import { createRouter } from './ipc/router';
+import { registerSystem } from './ipc/system.ipc';
+
+let db: Database.Database;
 
 function createWindow(): void {
   const win = new BrowserWindow({
@@ -15,5 +22,11 @@ function createWindow(): void {
   else void win.loadFile(join(__dirname, '../renderer/index.html'));
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  db = openDatabase(join(app.getPath('userData'), 'umkm_finance.db'));
+  runMigrations(db);
+  const register = createRouter({ handle: (channel, fn) => ipcMain.handle(channel, fn as never) });
+  registerSystem(register, db);
+  createWindow();
+});
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

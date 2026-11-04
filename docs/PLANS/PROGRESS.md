@@ -74,5 +74,5 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] T8.4 Kunci aplikasi — b6f51b4 — vitest tests/auth (12 lulus) + renderer+copy+ipc; bcryptjs faktor 12 menggantikan scrypt sesuai SECURITY.md
 - [x] T8.5 Uji crash — e264197 — vitest tests/reliability/crash.test.ts — 1 lulus
 - [x] T8.6 Installer — 7cf8a5d — npm run pack OK (exe + prebuild N-API better-sqlite3 ada di win-unpacked)
-- [ ] T8.7 Smoke E2E + checklist
-- [ ] Gate T8
+- [x] T8.7 Smoke E2E + checklist — 9e6f3a8 — npx playwright test tests/e2e lulus (jendela siap 1,9 s); npm run build:win menghasilkan dist/UMKM Finance Setup 1.0.0.exe (141 MB); checklist manual di docs/RELEASE_CHECKLIST.md menunggu pengguna
+- [x] Gate T8 — vitest backup+auth+reliability 32 lulus, typecheck bersih; regresi penuh 63 berkas 245 tes lulus

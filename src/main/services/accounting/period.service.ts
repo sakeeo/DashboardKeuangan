@@ -1,4 +1,6 @@
 import type Database from 'better-sqlite3';
+import { AppError } from '@shared/errors';
+import { fiscalYearOf } from '@shared/period';
 import type { Ctx, IsoDate } from '@shared/types';
 import { newId } from '@main/utils/id';
 import { writeAudit } from '@main/utils/audit';
@@ -41,6 +43,10 @@ export class PeriodService {
     return this.db.transaction(() => {
       const p = this.ensurePeriod(ctx, `${periodKey}-01`);
       if (p.status === 'OPEN') return p;
+      const start = this.db.prepare('SELECT fiscal_year_start FROM businesses WHERE id = ?').pluck().get(ctx.businessId) as number;
+      if (this.db.prepare('SELECT 1 FROM fiscal_year_closings WHERE business_id = ? AND fiscal_year = ?').get(ctx.businessId, fiscalYearOf(periodKey, start))) {
+        throw new AppError('PERIOD_LOCKED', 'Tahun buku sudah ditutup, periode tidak bisa dibuka lagi');
+      }
       this.db.prepare("UPDATE accounting_periods SET status = 'OPEN', locked_at = NULL, locked_by = NULL WHERE id = ?").run(p.id);
       writeAudit(this.db, ctx, 'UNLOCK_PERIOD', 'PERIOD', p.id, { status: 'LOCKED' }, { status: 'OPEN' });
       return { ...p, status: 'OPEN' as const };

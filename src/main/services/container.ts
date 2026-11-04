@@ -14,6 +14,7 @@ import { AssetService } from './asset.service';
 import { BudgetService } from './budget.service';
 import { EquityService } from './equity.service';
 import { BillService } from './bill.service';
+import { DashboardService } from './dashboard.service';
 import { BusinessService } from './business.service';
 import { FinancialAccountService } from './financial-account.service';
 import { InvoiceService } from './invoice.service';
@@ -28,27 +29,32 @@ export function createServices(db: Database.Database) {
   const engine = new AccountingEngine(db, periods);
   const reversal = new ReversalService(db, engine);
   const accounts = new AccountService(db);
+  const financial = new FinancialAccountService(db, accounts);
+  const transactions = new TransactionService(db, engine, reversal);
+  const aging = new AgingService(db);
+  const budget = new BudgetService(db);
   return {
     periods, engine, reversal, accounts,
     ledger: new LedgerService(db),
     business: new BusinessService(db),
-    financial: new FinancialAccountService(db, accounts),
+    financial,
     opening: new OpeningBalanceService(db, engine),
-    transactions: new TransactionService(db, engine, reversal),
+    transactions,
     reconciliation: new ReconciliationService(db),
     parties: new PartyService(db),
     invoices: new InvoiceService(db, engine, reversal),
     bills: new BillService(db, engine, reversal),
     settlements: new SettlementService(db, engine, reversal),
-    aging: new AgingService(db),
+    aging,
     equity: new EquityService(db, engine),
     assets: new AssetService(db, engine),
-    budget: new BudgetService(db),
+    budget,
     profitLoss: new ProfitLossService(db),
     balanceSheet: new BalanceSheetService(db),
     cashFlow: new CashFlowService(db),
     fiscal: new FiscalClosingService(db, engine, periods),
-    journalQuery: new JournalQueryService(db)
+    journalQuery: new JournalQueryService(db),
+    dashboard: new DashboardService(db, { financial, aging, transactions, budget })
   };
 }
 export type Services = ReturnType<typeof createServices>;

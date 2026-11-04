@@ -26,7 +26,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] T3.3 TransactionService.create — 02fda69 — vitest tests/cash/transaction.create.test.ts — 7 lulus
 - [x] T3.4 TransactionService.reverse/list — 02fda69 (satu commit dengan T3.3) — vitest tests/cash/transaction.reverse-list.test.ts — 4 lulus
 - [x] T3.5 Rekonsiliasi — 4c5ec3a — vitest tests/cash/reconciliation.test.ts tests/database/schema.test.ts (27 tabel) — lulus
-- [ ] T3.6 Container + IPC T3
+- [x] T3.6 Container + IPC T3 — c2670d1 — vitest tests/cash/ipc.test.ts tests/renderer/ui-kit.test.tsx — 7 lulus; impacts router+setup lulus
 - [ ] T3.7 UI Onboarding
 - [ ] T3.8 UI Catat transaksi
 - [ ] Gate T3

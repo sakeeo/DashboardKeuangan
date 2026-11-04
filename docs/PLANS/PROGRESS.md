@@ -38,8 +38,8 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] T4.4 SettlementService — 9e9f162 — vitest tests/billing/settlement.test.ts — 6 lulus
 - [x] T4.5 Overdue + aging — 8733715 — vitest tests/billing/aging.test.ts — 3 lulus
 - [x] T4.6 IPC T4 — da0ecde — vitest tests/billing/ipc.test.ts + cash/ipc + ipc/router — 8 lulus
-- [ ] T4.7 UI Tagihan
-- [ ] Gate T4
+- [x] T4.7 UI Tagihan — 98b4811 — vitest tests/renderer/billing.test.ts pay-modal.test.tsx + app-shell — 9 lulus
+- [x] Gate T4 — vitest tests/billing 29 tes lulus, typecheck bersih
 
 ## T5 Modal, Aset, Anggaran
 - [ ] T5.1 EquityService

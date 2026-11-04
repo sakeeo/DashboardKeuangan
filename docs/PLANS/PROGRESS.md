@@ -46,7 +46,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] T5.2 AssetService — 151786c — vitest tests/assets/asset.test.ts — 8 lulus
 - [x] T5.3 Pelepasan aset — 151786c (satu commit dengan T5.2) — vitest tests/assets/disposal.test.ts — 6 lulus
 - [x] T5.4 BudgetService — 0be1508 — vitest tests/budget/budget.test.ts — 5 lulus
-- [ ] T5.5 IPC T5
+- [x] T5.5 IPC T5 — 0edfe13 — vitest tests/assets/ipc.test.ts + cash/billing ipc — 7 lulus
 - [ ] T5.6 UI Aset & Anggaran
 - [ ] Gate T5
 

@@ -33,7 +33,7 @@ describe('AssetService.dispose', () => {
     const { ctx, fa, svc, asset, lines } = setup();
     const r = svc.dispose(ctx, { assetId: asset.id, date: '2026-07-15', proceeds: 6_000_000, financialAccountId: fa.bank });
     expect(r.gainOrLoss).toBe(0);
-    expect(lines(r.journalId).map((l: { code: string }) => l.code)).toEqual(['1201', '1502', '1501']);
+    expect((lines(r.journalId) as { code: string }[]).map((l) => l.code)).toEqual(['1201', '1502', '1501']);
   });
   it('neraca saldo seimbang setelah pelepasan dan status DISPOSED', () => {
     const { db, ctx, fa, svc, asset } = setup();

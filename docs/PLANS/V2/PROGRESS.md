@@ -14,7 +14,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 
 ## U3 Layout & Tabel
 - [x] U3.1 Shell + PageContainer + table-model — `vitest tests/table tests/renderer/app-shell.test.tsx` 13 pass
-- [ ] U3.2 DataTable
+- [x] U3.2 DataTable — `vitest tests/table/data-table.test.tsx` 9 pass
 - [ ] U3.3 DataTable: Transaksi, Tagihan, Kas, Aset, Anggaran
 - [ ] U3.4 DataTable: Akuntansi Lanjutan + laporan datar
 - [ ] Gate U3

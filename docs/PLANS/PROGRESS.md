@@ -3,7 +3,7 @@
 Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu baris: `hash — perintah tes — hasil`. Jangan menjalankan ulang tes task yang sudah `[x]`.
 
 ## T1 Fondasi
-- [ ] T1.1 Scaffold
+- [x] T1.1 Scaffold — a59b6dc — vitest sanity, typecheck, electron-vite build — hijau
 - [ ] T1.2 Koneksi, migrator, ABI
 - [ ] T1.3 Skema + trigger
 - [ ] T1.4 Util, seed COA, BusinessService

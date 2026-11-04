@@ -8,8 +8,8 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] T1.3 Skema + trigger — 429754e — vitest tests/database/schema.test.ts — 3 lulus
 - [x] T1.4 Util, seed COA, BusinessService — 9e94624 — vitest tests/shared/money.test.ts tests/business/setup.test.ts — 6 lulus
 - [x] T1.5 Kerangka IPC — 79ed16a — vitest tests/ipc/router.test.ts — 3 lulus
-- [ ] T1.6 Shell renderer
-- [ ] Gate T1
+- [x] T1.6 Shell renderer — 63f4067 — vitest tests/renderer/app-shell.test.tsx — 3 lulus
+- [x] Gate T1 — vitest 5 berkas 15 tes lulus, typecheck bersih, electron-vite build sukses
 
 ## T2 Mesin Akuntansi
 - [ ] T2.1 AccountService

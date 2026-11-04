@@ -6,6 +6,7 @@ import { openDatabase } from './database/connection';
 import { runMigrations } from './database/migrator';
 import { registerBilling } from './ipc/billing.ipc';
 import { registerCash } from './ipc/cash.ipc';
+import { registerDashboard } from './ipc/dashboard.ipc';
 import { registerEquityAssets } from './ipc/equity-assets.ipc';
 import { registerReports } from './ipc/reports.ipc';
 import { createRouter } from './ipc/router';
@@ -37,6 +38,7 @@ app.whenReady().then(() => {
   registerCash(register, services, db);
   registerBilling(register, services, db);
   registerEquityAssets(register, services, db);
+  registerDashboard(register, services, db);
   registerReports(register, services, db, {
     showSaveDialog: async (defaultName, ext) => {
       const r = await dialog.showSaveDialog({ defaultPath: defaultName, filters: [{ name: ext.toUpperCase(), extensions: [ext] }] });

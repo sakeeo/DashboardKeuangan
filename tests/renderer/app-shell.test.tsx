@@ -8,7 +8,11 @@ import { NAV_ITEMS, useNav } from '@renderer/stores/nav';
 
 beforeEach(() => {
   useNav.setState({ page: 'dashboard' });
-  (window as any).api = { invoke: vi.fn().mockResolvedValue({ success: true, data: { version: 2, tableCount: 26 } }) };
+  const emptySummary = { preset: 'bulan', range: { from: '2026-11-01', to: '2026-11-30' }, cash: { total: 0, accounts: [] }, income: 0, expense: 0, profit: 0,
+    marginPct: 0, deltaPct: null, receivables: { outstanding: 0, overdueCount: 0 }, payables: { outstanding: 0, overdueCount: 0 }, attention: [], recent: [], trend: [], budgetAlerts: [] };
+  (globalThis as any).ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+  (window as any).api = { invoke: vi.fn(async (channel: string) => ({ success: true,
+    data: channel === 'dashboard:getSummary' ? emptySummary : channel === 'business:getProfile' ? { name: 'Toko Uji', fiscalYearStart: 1 } : channel === 'system:getSchemaVersion' ? { version: 2, tableCount: 26 } : [] })) };
 });
 
 describe('App shell', () => {

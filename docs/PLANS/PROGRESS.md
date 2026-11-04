@@ -62,7 +62,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] Gate T6 — vitest tests/reports 38 tes lulus, typecheck bersih
 
 ## T7 Dashboard
-- [ ] T7.1 DashboardService
+- [x] T7.1 DashboardService — 05cf4c5 — vitest tests/dashboard + tests/perf (10.000 jurnal < 500 ms, migrasi 004) — lulus
 - [ ] T7.2 UI Dashboard
 - [ ] T7.3 Navigasi + guard istilah
 - [ ] Gate T7

@@ -1,0 +1,16 @@
+import type { DashboardPreset } from '@renderer/lib/dashboard-copy';
+
+const ITEMS: { value: DashboardPreset; label: string }[] = [
+  { value: 'hari', label: 'Hari ini' }, { value: 'minggu', label: 'Minggu ini' }, { value: 'bulan', label: 'Bulan ini' }, { value: 'tahun', label: 'Tahun ini' }
+];
+
+export function PeriodSegment({ value, onChange }: { value: DashboardPreset; onChange: (p: DashboardPreset) => void }) {
+  return (
+    <div role="group" aria-label="Pilih periode" className="inline-flex rounded-md border border-slate-border bg-surface p-1 shadow-sm">
+      {ITEMS.map((i) => (
+        <button key={i.value} type="button" aria-pressed={value === i.value} onClick={() => onChange(i.value)}
+          className={`min-h-[40px] rounded px-4 text-sm font-semibold ${value === i.value ? 'bg-navy text-white' : 'text-slate-subtle'}`}>{i.label}</button>
+      ))}
+    </div>
+  );
+}

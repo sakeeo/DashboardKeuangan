@@ -21,11 +21,11 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] Gate T2 — vitest tests/accounting --coverage 29 tes lulus, cakupan baris 96,21% (>=95), typecheck bersih
 
 ## T3 Kas & Transaksi
-- [ ] T3.1 FinancialAccountService
-- [ ] T3.2 OpeningBalanceService
-- [ ] T3.3 TransactionService.create
-- [ ] T3.4 TransactionService.reverse/list
-- [ ] T3.5 Rekonsiliasi
+- [x] T3.1 FinancialAccountService — 330cf3a — vitest tests/cash/financial-account.test.ts — 4 lulus
+- [x] T3.2 OpeningBalanceService — 243bb12 — vitest tests/cash/opening-balance.test.ts — 5 lulus
+- [x] T3.3 TransactionService.create — 02fda69 — vitest tests/cash/transaction.create.test.ts — 7 lulus
+- [x] T3.4 TransactionService.reverse/list — 02fda69 (satu commit dengan T3.3) — vitest tests/cash/transaction.reverse-list.test.ts — 4 lulus
+- [x] T3.5 Rekonsiliasi — 4c5ec3a — vitest tests/cash/reconciliation.test.ts tests/database/schema.test.ts (27 tabel) — lulus
 - [ ] T3.6 Container + IPC T3
 - [ ] T3.7 UI Onboarding
 - [ ] T3.8 UI Catat transaksi

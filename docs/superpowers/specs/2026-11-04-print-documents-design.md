@@ -20,7 +20,7 @@ Satu templat HTML/CSS A4 yang dirender di window Electron tersembunyi. `printToP
   - Semua teks dari data di-escape HTML. Logo yang tidak valid dilewati.
 - `src/main/services/print/document-printer.ts`: membuka `BrowserWindow` tersembunyi dengan `sandbox` aktif, tanpa integrasi Node, JavaScript dinonaktifkan. `mode: 'pdf'` memakai `printToPDF` (A4, margin 15 mm), `mode: 'print'` memakai `webContents.print()`. Jendela ditutup di `finally`. Jendela dan dialog disuntik lewat `deps`.
 - IPC `billing:print` `{ kind, id, mode }` di `billing.ipc.ts`, hanya saat terbuka. Mode PDF membuka dialog simpan dengan nama bawaan `Invoice-<nomor>.pdf` (atau `Tagihan-<nomor>.pdf`), pola sama dengan `registerReports`.
-- Renderer: tombol **Cetak** dengan menu "Simpan PDF" dan "Cetak" di detail invoice dan detail tagihan pemasok.
+- Renderer: dua tombol "PDF" dan "Cetak" di kolom Aksi tiap baris halaman Tagihan (invoice dan tagihan pemasok). Menu dropdown ditolak karena `DataTable` memotong elemen yang meluber pada baris terakhir.
 
 ## Alur dan galat
 

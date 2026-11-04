@@ -11,10 +11,10 @@ export function AgingCards({ report }: { report: AgingReport | null }) {
   return (
     <section aria-label="Ringkasan umur tagihan" className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
       {(Object.keys(LABELS) as (keyof typeof LABELS)[]).map((k) => (
-        <div key={k} className="rounded-md border border-slate-border bg-surface p-4">
-          <div className="text-[13px] text-slate-secondary">{LABELS[k]}</div>
+        <div key={k} className="rounded-md border border-line bg-surface p-4">
+          <div className="text-[13px] text-fg-muted">{LABELS[k]}</div>
           <div className="mt-1 font-mono text-[17px] font-medium">{formatIDR(report.buckets[k].amount)}</div>
-          <div className="text-[13px] text-slate-secondary">{report.buckets[k].count} tagihan</div>
+          <div className="text-[13px] text-fg-muted">{report.buckets[k].count} tagihan</div>
         </div>
       ))}
     </section>

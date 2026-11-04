@@ -25,10 +25,10 @@ export function Toast() {
   if (!message) return null;
   return (
     <div role="status" aria-live="polite"
-      className="fixed bottom-7 left-1/2 z-[80] flex -translate-x-1/2 items-center gap-3.5 rounded-md bg-navy px-5 py-3.5 text-[15px] text-white shadow-lg">
+      className="fixed bottom-7 left-1/2 z-[80] flex -translate-x-1/2 items-center gap-3.5 rounded-md bg-primary px-5 py-3.5 text-[15px] text-on-primary shadow-lg">
       <span>{message}</span>
       {undo && (
-        <button type="button" className="min-h-[36px] font-bold text-[#86EFAC] underline"
+        <button type="button" className="min-h-[36px] font-bold underline"
           onClick={() => { undo(); hide(); }}>
           Batalkan
         </button>

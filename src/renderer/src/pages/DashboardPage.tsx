@@ -32,19 +32,19 @@ export function DashboardPage() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-[28px] tracking-tight">{greeting(new Date().getHours(), name || 'Pemilik usaha')}</h1>
-            <p className="text-slate-secondary">Ini kondisi usaha Anda saat ini.</p>
+            <p className="text-fg-muted">Ini kondisi usaha Anda saat ini.</p>
           </div>
           <PeriodSegment value={preset} onChange={setPreset} />
         </div>
         <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <button type="button" onClick={() => openQuickEntry('in')} className={`${big} bg-sage text-white hover:bg-sage-dark`}>
-            <span aria-hidden="true">↑</span><span>Catat Uang Masuk <kbd className="ml-1 rounded bg-white/20 px-1.5 text-xs">F2</kbd><small className="block text-[13px] font-normal opacity-85">Penjualan, pembayaran dari pelanggan</small></span>
+          <button type="button" onClick={() => openQuickEntry('in')} className={`${big} bg-accent text-on-accent hover:bg-accent-hover`}>
+            <span aria-hidden="true">↑</span><span>Catat Uang Masuk <kbd className="ml-1 rounded bg-on-accent/20 px-1.5 text-xs">F2</kbd><small className="block text-[13px] font-normal opacity-85">Penjualan, pembayaran dari pelanggan</small></span>
           </button>
-          <button type="button" onClick={() => openQuickEntry('out')} className={`${big} border border-slate-border bg-surface hover:border-navy`}>
-            <span aria-hidden="true">↓</span><span>Catat Uang Keluar <kbd className="ml-1 rounded bg-slate-divider px-1.5 text-xs">F3</kbd><small className="block text-[13px] font-normal text-slate-secondary">Belanja stok, listrik, gaji, dll.</small></span>
+          <button type="button" onClick={() => openQuickEntry('out')} className={`${big} border border-line bg-surface hover:border-fg`}>
+            <span aria-hidden="true">↓</span><span>Catat Uang Keluar <kbd className="ml-1 rounded bg-divider px-1.5 text-xs">F3</kbd><small className="block text-[13px] font-normal text-fg-muted">Belanja stok, listrik, gaji, dll.</small></span>
           </button>
         </div>
-        {error && <p role="alert" className="mb-4 text-status-error">{error}</p>}
+        {error && <p role="alert" className="mb-4 text-status-error-fg">{error}</p>}
         {summary && (
           <>
             <ProfitHero summary={summary} />

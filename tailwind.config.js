@@ -1,33 +1,30 @@
 /** @type {import('tailwindcss').Config} */
+const v = (n) => `rgb(var(--c-${n}) / <alpha-value>)`;
+
 module.exports = {
-  darkMode: ['class'],
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: ['./src/renderer/**/*.{ts,tsx,html}'],
   theme: {
     extend: {
       colors: {
-        navy: {
-          DEFAULT: '#0F172A',
-          hover: '#020617',
-          muted: '#0F172A0A',
-        },
-        slate: {
-          secondary: '#64748B',
-          subtle: '#475569',
-          border: '#E2E8F0',
-          divider: '#F1F5F9',
-        },
-        sage: {
-          DEFAULT: '#059669',
-          dark: '#047857',
-        },
-        background: '#F8FAFC',
-        surface: '#FFFFFF',
+        background: v('background'),
+        surface: { DEFAULT: v('surface'), 2: v('surface-2') },
+        line: v('line'),
+        divider: v('divider'),
+        fg: { DEFAULT: v('fg'), muted: v('fg-muted'), subtle: v('fg-subtle') },
+        primary: { DEFAULT: v('primary'), hover: v('primary-hover') },
+        'on-primary': v('on-primary'),
+        hero: v('hero'),
+        'on-hero': v('on-hero'),
+        accent: { DEFAULT: v('accent'), hover: v('accent-hover'), fg: v('accent-fg') },
+        'on-accent': v('on-accent'),
         status: {
-          success: '#22C55E',
-          warning: '#EAB308',
-          error: '#EF4444',
-          info: '#0EA5E9',
+          success: { DEFAULT: v('success'), fg: v('success-fg') },
+          warning: { DEFAULT: v('warning'), fg: v('warning-fg') },
+          error: { DEFAULT: v('error'), fg: v('error-fg') },
+          info: { DEFAULT: v('info'), fg: v('info-fg') },
         },
+        scrim: v('scrim'),
       },
       fontFamily: {
         headline: ['Plus Jakarta Sans', 'sans-serif'],

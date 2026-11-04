@@ -66,7 +66,7 @@ export function ReportsPage() {
     } catch (e) { setError((e as Error).message); }
   }
 
-  const btn = 'min-h-[44px] rounded-md border border-slate-border bg-surface px-5 font-semibold hover:border-navy';
+  const btn = 'min-h-[44px] rounded-md border border-line bg-surface px-5 font-semibold hover:border-fg';
   return (
     <PageContainer title="Laporan">
       <div className="mb-5"><ChipGroup ariaLabel="Jenis laporan" items={TABS} value={tab} onChange={setTab} /></div>
@@ -77,10 +77,10 @@ export function ReportsPage() {
             <button type="button" className={btn} onClick={() => save('xlsx')}>Simpan Excel</button>
             <button type="button" className={btn} onClick={() => save('pdf')}>Simpan PDF</button>
             {balanceNote && (balanceNote.ok
-              ? <span className="rounded-sm bg-status-success/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-[#15803D]">✓ Seimbang</span>
-              : <span role="alert" className="rounded-sm bg-status-error/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-[#B91C1C]">⚠ Tidak seimbang, selisih {formatIDR(balanceNote.diff)}</span>)}
+              ? <span className="rounded-sm bg-status-success/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-success-fg">✓ Seimbang</span>
+              : <span role="alert" className="rounded-sm bg-status-error/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-error-fg">⚠ Tidak seimbang, selisih {formatIDR(balanceNote.diff)}</span>)}
           </div>
-          {error && <p role="alert" className="mb-3 text-status-error">{error}</p>}
+          {error && <p role="alert" className="mb-3 text-status-error-fg">{error}</p>}
           {table && <ReportTable table={table} />}
         </>
       )}

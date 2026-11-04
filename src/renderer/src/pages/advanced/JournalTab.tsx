@@ -44,10 +44,10 @@ export function JournalTab() {
     catch (e) { setError((e as Error).message); }
   }
 
-  const input = 'min-h-[40px] rounded-md border border-slate-border px-2';
+  const input = 'min-h-[40px] rounded-md border border-line px-2';
   return (
     <div className="space-y-6">
-      <section className="rounded-lg border border-slate-border bg-surface p-5">
+      <section className="rounded-lg border border-line bg-surface p-5">
         <h3 className="mb-3 text-lg">Jurnal manual</h3>
         <div className="mb-3 flex flex-wrap gap-3">
           <input aria-label="Tanggal jurnal" type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className={input} />
@@ -64,19 +64,19 @@ export function JournalTab() {
         ))}
         <div className="mt-3 flex flex-wrap items-center gap-4">
           <button type="button" className="font-semibold underline" onClick={() => setForm((f) => ({ ...f, lines: [...f.lines, { accountId: '', debit: 0, credit: 0 }] }))}>+ Baris</button>
-          <span className={sumD === sumC && sumD > 0 ? 'text-sage-dark' : 'text-status-error'}>Debit {formatAmountCell(sumD)} · Kredit {formatAmountCell(sumC)}</span>
-          <button type="button" disabled={sumD !== sumC || sumD === 0 || !form.description.trim()} onClick={post} className="min-h-[44px] rounded-md bg-navy px-5 font-semibold text-white disabled:opacity-40">Posting jurnal</button>
+          <span className={sumD === sumC && sumD > 0 ? 'text-accent-fg' : 'text-status-error-fg'}>Debit {formatAmountCell(sumD)} · Kredit {formatAmountCell(sumC)}</span>
+          <button type="button" disabled={sumD !== sumC || sumD === 0 || !form.description.trim()} onClick={post} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary disabled:opacity-40">Posting jurnal</button>
         </div>
-        {error && <p role="alert" className="mt-3 text-status-error">{error}</p>}
+        {error && <p role="alert" className="mt-3 text-status-error-fg">{error}</p>}
       </section>
 
-      <section className="rounded-lg border border-slate-border bg-surface p-5" aria-label="Buku jurnal">
+      <section className="rounded-lg border border-line bg-surface p-5" aria-label="Buku jurnal">
         <h3 className="mb-3 text-lg">Buku jurnal</h3>
         {rows.map((r) => (
-          <div key={r.id} className="border-t border-slate-divider py-2.5">
+          <div key={r.id} className="border-t border-divider py-2.5">
             <div className="flex items-center gap-3 text-sm">
               <button type="button" className="font-mono underline" onClick={() => toggle(r.id)}>{r.number}</button>
-              <span className="text-slate-secondary">{r.date}</span><span className="flex-1">{r.description}</span>
+              <span className="text-fg-muted">{r.date}</span><span className="flex-1">{r.description}</span>
               <span className="font-mono">{formatAmountCell(r.total)}</span><span className="text-xs uppercase">{r.status}</span>
               {r.status === 'POSTED' && <button type="button" className="font-semibold underline" onClick={() => setToReverse(r)}>Balik</button>}
             </div>
@@ -87,7 +87,7 @@ export function JournalTab() {
       </section>
       <ConfirmDialog open={!!toReverse} title="Balik jurnal ini?" confirmLabel="Ya, balik" onConfirm={reverse} onCancel={() => setToReverse(null)} message="Dibuat jurnal pembalik; jurnal asli tidak dihapus.">
         <label htmlFor="rev-reason" className="mb-2 block font-semibold">Alasan</label>
-        <input id="rev-reason" value={reason} onChange={(e) => setReason(e.target.value)} className="min-h-[44px] w-full rounded-md border border-slate-border px-3" />
+        <input id="rev-reason" value={reason} onChange={(e) => setReason(e.target.value)} className="min-h-[44px] w-full rounded-md border border-line px-3" />
       </ConfirmDialog>
     </div>
   );

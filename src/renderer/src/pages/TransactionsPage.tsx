@@ -63,46 +63,46 @@ export function TransactionsPage() {
   return (
     <PageContainer title="Uang Masuk & Keluar">
       <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <button type="button" onClick={() => openQuickEntry('in')} className={`${big} bg-sage text-white hover:bg-sage-dark`}>Catat Uang Masuk</button>
-        <button type="button" onClick={() => openQuickEntry('out')} className={`${big} border border-slate-border bg-surface hover:border-navy`}>Catat Uang Keluar</button>
-        <button type="button" onClick={() => setTransferOpen(true)} className={`${big} border border-slate-border bg-surface hover:border-navy`}>Pindah Uang</button>
+        <button type="button" onClick={() => openQuickEntry('in')} className={`${big} bg-accent text-on-accent hover:bg-accent-hover`}>Catat Uang Masuk</button>
+        <button type="button" onClick={() => openQuickEntry('out')} className={`${big} border border-line bg-surface hover:border-fg`}>Catat Uang Keluar</button>
+        <button type="button" onClick={() => setTransferOpen(true)} className={`${big} border border-line bg-surface hover:border-fg`}>Pindah Uang</button>
       </div>
       <div className="mb-4 flex flex-wrap items-center gap-4">
         <ChipGroup ariaLabel="Jenis catatan" items={FILTERS} value={type} onChange={setType} />
         <ChipGroup ariaLabel="Periode" items={RANGES} value={range} onChange={setRange} />
         <input aria-label="Cari catatan" placeholder="Cari catatan…" value={q} onChange={(e) => setQ(e.target.value)}
-          className="min-h-[44px] w-64 rounded-md border border-slate-border px-3.5 outline-none focus:border-navy" />
+          className="min-h-[44px] w-64 rounded-md border border-line px-3.5 outline-none focus:border-fg" />
       </div>
-      <section className="rounded-lg border border-slate-border bg-surface p-6" aria-label="Daftar catatan">
-        {rows.length === 0 && <p className="py-6 text-center text-slate-secondary">Belum ada catatan. Mulai dengan mencatat uang masuk atau uang keluar.</p>}
+      <section className="rounded-lg border border-line bg-surface p-6" aria-label="Daftar catatan">
+        {rows.length === 0 && <p className="py-6 text-center text-fg-muted">Belum ada catatan. Mulai dengan mencatat uang masuk atau uang keluar.</p>}
         {rows.map((r) => {
           const reversed = r.status === 'REVERSED';
           const amountText = r.type === 'INCOME' || r.type === 'CAPITAL' ? formatIDR(r.amount, { showSign: true })
             : r.type === 'EXPENSE' || r.type === 'DRAWING' ? formatIDR(-r.amount) : formatIDR(r.amount);
-          const color = reversed ? 'text-slate-secondary' : r.type === 'INCOME' || r.type === 'CAPITAL' ? 'text-sage-dark' : r.type === 'EXPENSE' || r.type === 'DRAWING' ? 'text-status-error' : 'text-navy';
+          const color = reversed ? 'text-fg-muted' : r.type === 'INCOME' || r.type === 'CAPITAL' ? 'text-accent-fg' : r.type === 'EXPENSE' || r.type === 'DRAWING' ? 'text-status-error-fg' : 'text-fg';
           return (
-            <div key={r.id} className="flex items-center gap-4 border-t border-slate-divider py-3.5 first:border-t-0">
+            <div key={r.id} className="flex items-center gap-4 border-t border-divider py-3.5 first:border-t-0">
               <div className="min-w-0 flex-1">
                 <b className={`block truncate text-[15px] ${reversed ? 'line-through' : ''}`}>{r.description ?? r.number}</b>
-                <small className="text-[13px] text-slate-secondary">{r.date} · {r.accountLabel}</small>
+                <small className="text-[13px] text-fg-muted">{r.date} · {r.accountLabel}</small>
               </div>
               {reversed && <StatusBadge tone="warning">Dibatalkan</StatusBadge>}
               <span className={`whitespace-nowrap font-mono text-[15px] font-medium ${color} ${reversed ? 'line-through' : ''}`}>{amountText}</span>
               {!reversed && r.type !== 'OPENING_BALANCE' && (
                 <button type="button" onClick={() => { setToCancel(r); setReason(''); setCancelError(null); }}
-                  className="min-h-[36px] text-sm font-semibold text-slate-subtle underline hover:text-navy">Batalkan catatan</button>
+                  className="min-h-[36px] text-sm font-semibold text-fg-subtle underline hover:text-fg">Batalkan catatan</button>
               )}
             </div>
           );
         })}
-        {total > rows.length && <p className="pt-4 text-center text-sm text-slate-secondary">Menampilkan {rows.length} dari {total} catatan. Persempit pencarian untuk melihat lainnya.</p>}
+        {total > rows.length && <p className="pt-4 text-center text-sm text-fg-muted">Menampilkan {rows.length} dari {total} catatan. Persempit pencarian untuk melihat lainnya.</p>}
       </section>
       <TransferModal open={transferOpen} onClose={() => setTransferOpen(false)} />
       <ConfirmDialog open={!!toCancel} title="Batalkan catatan ini?" confirmLabel="Ya, batalkan" onConfirm={confirmCancel}
         onCancel={() => setToCancel(null)} message="Catatan tidak dihapus. Pembukuan dikoreksi otomatis dan riwayatnya tetap tersimpan.">
         <label htmlFor="cancel-reason" className="mb-2 block text-[15px] font-semibold">Alasan pembatalan</label>
-        <input id="cancel-reason" value={reason} onChange={(e) => setReason(e.target.value)} className="min-h-[44px] w-full rounded-md border border-slate-border px-3" />
-        {cancelError && <p role="alert" className="mt-2 text-sm text-status-error">{cancelError}</p>}
+        <input id="cancel-reason" value={reason} onChange={(e) => setReason(e.target.value)} className="min-h-[44px] w-full rounded-md border border-line px-3" />
+        {cancelError && <p role="alert" className="mt-2 text-sm text-status-error-fg">{cancelError}</p>}
       </ConfirmDialog>
     </PageContainer>
   );

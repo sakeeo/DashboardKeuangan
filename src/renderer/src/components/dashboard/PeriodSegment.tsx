@@ -6,10 +6,10 @@ const ITEMS: { value: DashboardPreset; label: string }[] = [
 
 export function PeriodSegment({ value, onChange }: { value: DashboardPreset; onChange: (p: DashboardPreset) => void }) {
   return (
-    <div role="group" aria-label="Pilih periode" className="inline-flex rounded-md border border-slate-border bg-surface p-1 shadow-sm">
+    <div role="group" aria-label="Pilih periode" className="inline-flex rounded-md border border-line bg-surface p-1 shadow-sm">
       {ITEMS.map((i) => (
         <button key={i.value} type="button" aria-pressed={value === i.value} onClick={() => onChange(i.value)}
-          className={`min-h-[40px] rounded px-4 text-sm font-semibold ${value === i.value ? 'bg-navy text-white' : 'text-slate-subtle'}`}>{i.label}</button>
+          className={`min-h-[40px] rounded px-4 text-sm font-semibold ${value === i.value ? 'bg-primary text-on-primary' : 'text-fg-subtle'}`}>{i.label}</button>
       ))}
     </div>
   );

@@ -59,9 +59,9 @@ export function NewDocumentModal({ open, type, onClose }: { open: boolean; type:
     } catch (e) { setError((e as Error).message); }
   }
 
-  const input = 'min-h-[44px] rounded-md border border-slate-border px-3 outline-none focus:border-navy';
+  const input = 'min-h-[44px] rounded-md border border-line px-3 outline-none focus:border-fg';
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-navy/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div role="dialog" aria-modal="true" aria-labelledby="nd-title" className="max-h-[94vh] w-full max-w-[640px] overflow-y-auto rounded-lg bg-surface p-7 shadow-lg">
         <h2 id="nd-title" className="mb-5 text-[22px]">{isInvoice ? 'Tambah Tagihan ke Pelanggan' : 'Tambah Tagihan dari Pemasok'}</h2>
         <div className="space-y-5">
@@ -70,7 +70,7 @@ export function NewDocumentModal({ open, type, onClose }: { open: boolean; type:
             <ChipGroup ariaLabel={isInvoice ? 'Pelanggan' : 'Pemasok'} items={parties.map((p) => ({ value: p.id, label: p.name }))} value={partyId} onChange={setPartyId} />
             <div className="mt-2 flex gap-2">
               <input aria-label="Nama baru" placeholder={isInvoice ? 'Nama pelanggan baru' : 'Nama pemasok baru'} value={newParty} onChange={(e) => setNewParty(e.target.value)} className={`${input} flex-1`} />
-              <button type="button" onClick={addParty} className="min-h-[44px] rounded-md border border-slate-border px-4 font-semibold hover:border-navy">Tambah</button>
+              <button type="button" onClick={addParty} className="min-h-[44px] rounded-md border border-line px-4 font-semibold hover:border-fg">Tambah</button>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -78,8 +78,8 @@ export function NewDocumentModal({ open, type, onClose }: { open: boolean; type:
             <label className="text-[15px] font-semibold">Jatuh tempo<input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className={`${input} mt-2 w-full`} /></label>
           </div>
           {lines.map((l, i) => (
-            <fieldset key={i} className="rounded-md border border-slate-divider p-4">
-              <legend className="px-1 text-sm font-semibold text-slate-subtle">Baris {i + 1}</legend>
+            <fieldset key={i} className="rounded-md border border-divider p-4">
+              <legend className="px-1 text-sm font-semibold text-fg-subtle">Baris {i + 1}</legend>
               <div className="grid grid-cols-6 gap-3">
                 <input aria-label={`Nama barang ${i + 1}`} placeholder="Nama barang / jasa" value={l.itemName} onChange={(e) => patch(i, { itemName: e.target.value })} className={`${input} col-span-6`} />
                 <input aria-label={`Jumlah ${i + 1}`} type="number" min={1} value={l.quantity} onChange={(e) => patch(i, { quantity: Number(e.target.value) })} className={`${input} col-span-2`} />
@@ -88,13 +88,13 @@ export function NewDocumentModal({ open, type, onClose }: { open: boolean; type:
               <div className="mt-3"><ChipGroup ariaLabel={`Jenis baris ${i + 1}`} items={accounts.map((a) => ({ value: a.id, label: a.name }))} value={l.accountId} onChange={(v) => patch(i, { accountId: v })} /></div>
             </fieldset>
           ))}
-          <button type="button" onClick={() => setLines((ls) => [...ls, emptyLine()])} className="font-semibold text-sage-dark underline">+ Tambah baris</button>
+          <button type="button" onClick={() => setLines((ls) => [...ls, emptyLine()])} className="font-semibold text-accent-fg underline">+ Tambah baris</button>
           <p className="text-[15px]">Total: <b className="font-mono">{formatIDR(total)}</b></p>
-          {error && <p role="alert" className="text-status-error">{error}</p>}
+          {error && <p role="alert" className="text-status-error-fg">{error}</p>}
         </div>
         <div className="mt-6 flex justify-end gap-3">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-md border border-slate-border px-5 font-semibold hover:border-navy">Batal</button>
-          <button type="button" onClick={save} className="min-h-[44px] rounded-md bg-navy px-5 font-semibold text-white hover:bg-navy-hover">Simpan</button>
+          <button type="button" onClick={onClose} className="min-h-[44px] rounded-md border border-line px-5 font-semibold hover:border-fg">Batal</button>
+          <button type="button" onClick={save} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Simpan</button>
         </div>
       </div>
     </div>

@@ -40,10 +40,10 @@ export function EquityModal({ open, mode, onClose }: { open: boolean; mode: 'cap
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-navy/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div role="dialog" aria-modal="true" aria-labelledby="eq-title" className="w-full max-w-[520px] rounded-lg bg-surface p-7 shadow-lg">
         <h2 id="eq-title" className="text-[22px]">{isCapital ? 'Tambah Modal' : 'Ambil Uang Pribadi'}</h2>
-        <p className="mb-5 text-sm text-slate-secondary">{isCapital ? 'Uang pribadi Anda yang dimasukkan ke usaha.' : 'Uang pribadi tidak dihitung sebagai biaya usaha.'}</p>
+        <p className="mb-5 text-sm text-fg-muted">{isCapital ? 'Uang pribadi Anda yang dimasukkan ke usaha.' : 'Uang pribadi tidak dihitung sebagai biaya usaha.'}</p>
         <div className="space-y-5">
           <CurrencyInput label="Berapa jumlahnya?" value={amount} onChange={setAmount} error={error} />
           <div>
@@ -51,14 +51,14 @@ export function EquityModal({ open, mode, onClose }: { open: boolean; mode: 'cap
             <ChipGroup ariaLabel="Rekening" items={accounts.map((a) => ({ value: a.id, label: a.name }))} value={accountId} onChange={setAccountId} />
           </div>
           <div>
-            <label htmlFor="eq-note" className="mb-2 block text-[15px] font-semibold">Catatan <span className="font-normal text-slate-secondary">(boleh dikosongkan)</span></label>
-            <input id="eq-note" value={note} onChange={(e) => setNote(e.target.value)} className="min-h-[48px] w-full rounded-md border border-slate-border px-3.5 outline-none focus:border-navy" />
+            <label htmlFor="eq-note" className="mb-2 block text-[15px] font-semibold">Catatan <span className="font-normal text-fg-muted">(boleh dikosongkan)</span></label>
+            <input id="eq-note" value={note} onChange={(e) => setNote(e.target.value)} className="min-h-[48px] w-full rounded-md border border-line px-3.5 outline-none focus:border-fg" />
           </div>
-          {serverError && <p role="alert" className="text-status-error">{serverError}</p>}
+          {serverError && <p role="alert" className="text-status-error-fg">{serverError}</p>}
         </div>
         <div className="mt-6 flex justify-end gap-3">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-md border border-slate-border px-5 font-semibold hover:border-navy">Batal</button>
-          <button type="button" onClick={save} className="min-h-[44px] rounded-md bg-navy px-5 font-semibold text-white hover:bg-navy-hover">Simpan</button>
+          <button type="button" onClick={onClose} className="min-h-[44px] rounded-md border border-line px-5 font-semibold hover:border-fg">Batal</button>
+          <button type="button" onClick={save} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Simpan</button>
         </div>
       </div>
     </div>

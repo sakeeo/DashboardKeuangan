@@ -50,21 +50,21 @@ export function PayModal({ open, doc, onClose }: { open: boolean; doc: PayDoc | 
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-navy/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div role="dialog" aria-modal="true" aria-labelledby="pay-title" className="w-full max-w-[520px] rounded-lg bg-surface p-7 shadow-lg">
         <h2 id="pay-title" className="text-[22px]">{isInvoice ? 'Tandai Lunas' : 'Bayar Sekarang'}</h2>
-        <p className="mb-5 text-sm text-slate-secondary">{doc.partyName} · {doc.number} · sisa {formatIDR(doc.outstanding)}</p>
+        <p className="mb-5 text-sm text-fg-muted">{doc.partyName} · {doc.number} · sisa {formatIDR(doc.outstanding)}</p>
         <div className="space-y-5">
           <CurrencyInput label="Jumlah dibayar" value={amount} onChange={setAmount} error={error} />
           <div>
             <span className="mb-2 block text-[15px] font-semibold">{isInvoice ? 'Uangnya masuk ke mana?' : 'Dibayar dari mana?'}</span>
             <ChipGroup ariaLabel="Rekening" items={accounts.map((a) => ({ value: a.id, label: a.name }))} value={accountId} onChange={setAccountId} />
           </div>
-          {serverError && <p role="alert" className="text-status-error">{serverError}</p>}
+          {serverError && <p role="alert" className="text-status-error-fg">{serverError}</p>}
         </div>
         <div className="mt-6 flex justify-end gap-3">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-md border border-slate-border px-5 font-semibold hover:border-navy">Batal</button>
-          <button type="button" disabled={saving} onClick={save} className="min-h-[44px] rounded-md bg-sage px-5 font-semibold text-white hover:bg-sage-dark disabled:opacity-40">Simpan</button>
+          <button type="button" onClick={onClose} className="min-h-[44px] rounded-md border border-line px-5 font-semibold hover:border-fg">Batal</button>
+          <button type="button" disabled={saving} onClick={save} className="min-h-[44px] rounded-md bg-accent px-5 font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-40">Simpan</button>
         </div>
       </div>
     </div>

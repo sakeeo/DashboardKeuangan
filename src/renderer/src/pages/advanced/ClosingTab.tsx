@@ -35,14 +35,14 @@ export function ClosingTab() {
     <div className="space-y-5">
       <div className="flex items-center gap-3">
         <label htmlFor="cl-year" className="font-semibold">Tahun</label>
-        <input id="cl-year" type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} className="min-h-[40px] w-28 rounded-md border border-slate-border px-2" />
-        <button type="button" onClick={() => setConfirm(true)} className="min-h-[44px] rounded-md bg-navy px-5 font-semibold text-white">Tutup buku {year}</button>
+        <input id="cl-year" type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} className="min-h-[40px] w-28 rounded-md border border-line px-2" />
+        <button type="button" onClick={() => setConfirm(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary">Tutup buku {year}</button>
       </div>
-      {error && <p role="alert" className="text-status-error">{error}</p>}
-      <table className="w-full max-w-xl rounded-lg border border-slate-border bg-surface text-sm">
+      {error && <p role="alert" className="text-status-error-fg">{error}</p>}
+      <table className="w-full max-w-xl rounded-lg border border-line bg-surface text-sm">
         <thead><tr className="bg-background text-left"><th className="p-2">Periode</th><th>Status</th><th /></tr></thead>
         <tbody>{periods.map((p) => (
-          <tr key={p.id} className="border-t border-slate-divider"><td className="p-2 font-mono">{p.periodKey}</td><td>{p.status === 'LOCKED' ? 'Terkunci' : 'Terbuka'}</td>
+          <tr key={p.id} className="border-t border-divider"><td className="p-2 font-mono">{p.periodKey}</td><td>{p.status === 'LOCKED' ? 'Terkunci' : 'Terbuka'}</td>
             <td><button type="button" className="underline" onClick={() => toggle(p)}>{p.status === 'OPEN' ? 'Kunci' : 'Buka kunci'}</button></td></tr>))}</tbody>
       </table>
       {closings.length > 0 && <p className="text-sm">Tahun yang sudah ditutup: {closings.map((c) => c.fiscalYear).join(', ')}</p>}

@@ -25,7 +25,7 @@ export function AppGate() {
   useEffect(() => { if (forceLocked) setState('locked'); }, [forceLocked]);
 
   if (state === 'loading') return null;
-  if (state === 'error') return <p role="alert" className="p-8 text-status-error">{error}</p>;
+  if (state === 'error') return <p role="alert" className="p-8 text-status-error-fg">{error}</p>;
   if (state === 'locked') return <LockScreen onUnlocked={() => { useLock.setState({ locked: false }); load(); }} />;
   if (state === 'onboarding') return <OnboardingPage onDone={() => setState('ready')} />;
   return <App />;

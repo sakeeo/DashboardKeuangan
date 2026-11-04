@@ -18,14 +18,14 @@ export function LockScreen({ onUnlocked }: { onUnlocked: () => void }) {
 
   return (
     <main className="grid min-h-screen place-items-center p-8">
-      <form onSubmit={submit} className="w-full max-w-[400px] rounded-lg border border-slate-border bg-surface p-8 shadow-md">
+      <form onSubmit={submit} className="w-full max-w-[400px] rounded-lg border border-line bg-surface p-8 shadow-md">
         <h1 className="mb-1 text-[26px]">Aplikasi terkunci</h1>
-        <p className="mb-6 text-slate-secondary">Masukkan PIN atau kata sandi untuk membuka data usaha Anda.</p>
+        <p className="mb-6 text-fg-muted">Masukkan PIN atau kata sandi untuk membuka data usaha Anda.</p>
         <label htmlFor="lock-pin" className="mb-2 block text-[15px] font-semibold">PIN atau kata sandi</label>
         <input id="lock-pin" type="password" autoFocus autoComplete="off" value={pin} onChange={(e) => setPin(e.target.value)}
-          className="mb-3 min-h-[48px] w-full rounded-md border border-slate-border px-3.5 text-base outline-none focus:border-navy" />
-        {error && <p role="alert" className="mb-3 text-status-error">{error}</p>}
-        <button type="submit" disabled={!pin || busy} className="min-h-[48px] w-full rounded-md bg-navy font-semibold text-white hover:bg-navy-hover disabled:opacity-40">Buka</button>
+          className="mb-3 min-h-[48px] w-full rounded-md border border-line px-3.5 text-base outline-none focus:border-fg" />
+        {error && <p role="alert" className="mb-3 text-status-error-fg">{error}</p>}
+        <button type="submit" disabled={!pin || busy} className="min-h-[48px] w-full rounded-md bg-primary font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-40">Buka</button>
       </form>
     </main>
   );

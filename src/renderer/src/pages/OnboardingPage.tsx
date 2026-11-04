@@ -80,39 +80,39 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-[640px] flex-col justify-center p-8">
-      <p className="mb-2 text-sm text-slate-secondary">Langkah {Math.min(step, 3)} dari 3</p>
+      <p className="mb-2 text-sm text-fg-muted">Langkah {Math.min(step, 3)} dari 3</p>
 
       {step === 1 && (
         <section>
           <h1 className="mb-6 text-[28px]">Selamat datang! Ceritakan sedikit tentang usaha Anda</h1>
           <label htmlFor="biz-name" className="mb-2 block text-[15px] font-semibold">Nama usaha</label>
           <input id="biz-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Contoh: Toko Berkah"
-            className="mb-5 min-h-[48px] w-full rounded-md border border-slate-border px-3.5 text-base outline-none focus:border-navy" />
+            className="mb-5 min-h-[48px] w-full rounded-md border border-line px-3.5 text-base outline-none focus:border-fg" />
           <div className="mb-5"><ChipGroup ariaLabel="Jenis usaha" items={BIZ_TYPES} value={type} onChange={setType} /></div>
           <label htmlFor="fy-start" className="mb-2 block text-[15px] font-semibold">Tahun pembukuan dimulai bulan</label>
           <select id="fy-start" value={fyStart} onChange={(e) => setFyStart(Number(e.target.value))}
-            className="mb-8 min-h-[48px] w-full rounded-md border border-slate-border px-3.5 text-base">
+            className="mb-8 min-h-[48px] w-full rounded-md border border-line px-3.5 text-base">
             {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
           </select>
-          <button type="button" className={`${btn} bg-navy text-white`} disabled={!name.trim()} onClick={() => setStep(2)}>Lanjut</button>
+          <button type="button" className={`${btn} bg-primary text-on-primary`} disabled={!name.trim()} onClick={() => setStep(2)}>Lanjut</button>
         </section>
       )}
 
       {step === 2 && (
         <section>
           <h1 className="mb-2 text-[28px]">Di mana uang usaha Anda disimpan?</h1>
-          <p className="mb-6 text-slate-subtle">Centang semua yang dipakai. Rekening lain bisa ditambah nanti.</p>
+          <p className="mb-6 text-fg-subtle">Centang semua yang dipakai. Rekening lain bisa ditambah nanti.</p>
           <label className={check}><input type="checkbox" checked={kasToko} onChange={(e) => setKasToko(e.target.checked)} /> Kas di toko</label>
           <label className={check}><input type="checkbox" checked={kasKecil} onChange={(e) => setKasKecil(e.target.checked)} /> Kas kecil</label>
           <label className={check}><input type="checkbox" checked={useBank} onChange={(e) => setUseBank(e.target.checked)} /> Rekening bank</label>
           {useBank && <input aria-label="Nama rekening bank" value={bankName} onChange={(e) => setBankName(e.target.value)} placeholder="Contoh: BCA"
-            className="mb-2 ml-8 min-h-[44px] w-64 rounded-md border border-slate-border px-3" />}
+            className="mb-2 ml-8 min-h-[44px] w-64 rounded-md border border-line px-3" />}
           <label className={check}><input type="checkbox" checked={useWallet} onChange={(e) => setUseWallet(e.target.checked)} /> Dompet digital</label>
           {useWallet && <input aria-label="Nama dompet digital" value={walletName} onChange={(e) => setWalletName(e.target.value)} placeholder="Contoh: GoPay"
-            className="mb-2 ml-8 min-h-[44px] w-64 rounded-md border border-slate-border px-3" />}
+            className="mb-2 ml-8 min-h-[44px] w-64 rounded-md border border-line px-3" />}
           <div className="mt-8 flex gap-3">
-            <button type="button" className={`${btn} border border-slate-border`} onClick={() => setStep(1)}>Kembali</button>
-            <button type="button" className={`${btn} bg-navy text-white`} disabled={places.length === 0} onClick={() => setStep(3)}>Lanjut</button>
+            <button type="button" className={`${btn} border border-line`} onClick={() => setStep(1)}>Kembali</button>
+            <button type="button" className={`${btn} bg-primary text-on-primary`} disabled={places.length === 0} onClick={() => setStep(3)}>Lanjut</button>
           </div>
         </section>
       )}
@@ -120,7 +120,7 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
       {step === 3 && (
         <section>
           <h1 className="mb-2 text-[28px]">Berapa uang Anda sekarang?</h1>
-          <p className="mb-6 text-slate-subtle">Isi jumlah uang di tiap tempat. Kosongkan bila belum ada.</p>
+          <p className="mb-6 text-fg-subtle">Isi jumlah uang di tiap tempat. Kosongkan bila belum ada.</p>
           <div className="space-y-5">
             {places.map((p) => (
               <CurrencyInput key={p.key} label={`Uang di ${p.name}`} value={amounts[p.key] ?? 0}
@@ -131,12 +131,12 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
           <div className="mt-6 rounded-md bg-background p-4 text-[15px]" role="status">
             Modal awal Anda otomatis dihitung dari uang dikurangi utang:{' '}
             <b className="font-mono">{formatIDR(calc.equity > 0 ? calc.equity : 0)}</b>
-            {!canSave && <p className="mt-1 text-status-error">Utang tidak boleh lebih besar dari uang yang Anda punya.</p>}
+            {!canSave && <p className="mt-1 text-status-error-fg">Utang tidak boleh lebih besar dari uang yang Anda punya.</p>}
           </div>
-          {error && <p role="alert" className="mt-4 text-status-error">{error}</p>}
+          {error && <p role="alert" className="mt-4 text-status-error-fg">{error}</p>}
           <div className="mt-8 flex gap-3">
-            <button type="button" className={`${btn} border border-slate-border`} onClick={() => setStep(2)}>Kembali</button>
-            <button type="button" className={`${btn} bg-sage text-white`} disabled={!canSave || saving} onClick={save}>Simpan & Mulai</button>
+            <button type="button" className={`${btn} border border-line`} onClick={() => setStep(2)}>Kembali</button>
+            <button type="button" className={`${btn} bg-accent text-on-accent`} disabled={!canSave || saving} onClick={save}>Simpan & Mulai</button>
           </div>
         </section>
       )}
@@ -144,8 +144,8 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
       {step === 4 && (
         <section>
           <h1 className="mb-3 text-[28px]">Usaha Anda siap dipakai</h1>
-          <p className="mb-8 text-slate-subtle">Mulai dengan mencatat uang masuk atau uang keluar pertama Anda.</p>
-          <button type="button" className={`${btn} bg-navy text-white`} onClick={onDone}>Mulai pakai</button>
+          <p className="mb-8 text-fg-subtle">Mulai dengan mencatat uang masuk atau uang keluar pertama Anda.</p>
+          <button type="button" className={`${btn} bg-primary text-on-primary`} onClick={onDone}>Mulai pakai</button>
         </section>
       )}
     </main>

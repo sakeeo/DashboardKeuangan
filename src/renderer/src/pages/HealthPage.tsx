@@ -13,8 +13,8 @@ export function HealthPage() {
 
   return (
     <PageContainer title="Pengaturan">
-      {error && <p role="alert" className="text-status-error">{error}</p>}
-      {info && <p className="text-slate-subtle">Skema versi {info.version}, {info.tableCount} tabel</p>}
+      {error && <p role="alert" className="text-status-error-fg">{error}</p>}
+      {info && <p className="text-fg-subtle">Skema versi {info.version}, {info.tableCount} tabel</p>}
       <SecuritySettings />
     </PageContainer>
   );

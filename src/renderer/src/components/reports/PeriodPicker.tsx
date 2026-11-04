@@ -28,12 +28,12 @@ export function PeriodPicker({ onChange }: { onChange: (range: { from: string; t
       <ChipGroup ariaLabel="Periode laporan" items={ITEMS} value={choice} onChange={setChoice} />
       {choice === 'custom' && (
         <div className="flex items-center gap-2 text-sm">
-          <input aria-label="Dari tanggal" type="date" value={custom.from} onChange={(e) => setCustom((c) => ({ ...c, from: e.target.value }))} className="min-h-[40px] rounded-md border border-slate-border px-2" />
+          <input aria-label="Dari tanggal" type="date" value={custom.from} onChange={(e) => setCustom((c) => ({ ...c, from: e.target.value }))} className="min-h-[40px] rounded-md border border-line px-2" />
           <span>sampai</span>
-          <input aria-label="Sampai tanggal" type="date" value={custom.to} onChange={(e) => setCustom((c) => ({ ...c, to: e.target.value }))} className="min-h-[40px] rounded-md border border-slate-border px-2" />
+          <input aria-label="Sampai tanggal" type="date" value={custom.to} onChange={(e) => setCustom((c) => ({ ...c, to: e.target.value }))} className="min-h-[40px] rounded-md border border-line px-2" />
         </div>
       )}
-      <span className="text-sm text-slate-secondary">{periodLabel(range.from, range.to)}</span>
+      <span className="text-sm text-fg-muted">{periodLabel(range.from, range.to)}</span>
     </div>
   );
 }

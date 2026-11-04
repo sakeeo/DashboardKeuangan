@@ -73,11 +73,11 @@ export function QuickEntryModal() {
 
   const label = 'mb-2 block text-[15px] font-semibold';
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-navy/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div role="dialog" aria-modal="true" aria-labelledby="qe-title" className="max-h-[94vh] w-full max-w-[540px] overflow-y-auto rounded-lg bg-surface shadow-lg">
         <div className="px-7 pt-5">
           <h2 id="qe-title" className="text-[22px]">{isIn ? 'Catat Uang Masuk' : 'Catat Uang Keluar'}</h2>
-          <p className="text-sm text-slate-secondary">Isi 3 hal saja, sisanya otomatis.</p>
+          <p className="text-sm text-fg-muted">Isi 3 hal saja, sisanya otomatis.</p>
         </div>
         <div className="space-y-5 px-7 py-5">
           <div>
@@ -85,37 +85,37 @@ export function QuickEntryModal() {
             <div className="mt-2.5 flex flex-wrap gap-2">
               {QUICK_AMOUNTS.map((q) => (
                 <button key={q.v} type="button" onClick={() => setAmount(q.v)}
-                  className="min-h-[40px] rounded-full border border-slate-border px-4 text-sm font-semibold text-slate-subtle hover:border-navy hover:text-navy">{q.label}</button>
+                  className="min-h-[40px] rounded-full border border-line px-4 text-sm font-semibold text-fg-subtle hover:border-fg hover:text-fg">{q.label}</button>
               ))}
             </div>
           </div>
           <div>
             <span className={label}>{isIn ? 'Dari mana uangnya?' : 'Untuk apa?'}</span>
             <ChipGroup ariaLabel={isIn ? 'Dari mana uangnya?' : 'Untuk apa?'} items={categories.map((c) => ({ value: c.id, label: c.name }))} value={categoryId} onChange={setCategoryId} />
-            {errors.categoryId && <div role="alert" className="mt-1.5 text-[13px] font-medium text-status-error">{errors.categoryId}</div>}
+            {errors.categoryId && <div role="alert" className="mt-1.5 text-[13px] font-medium text-status-error-fg">{errors.categoryId}</div>}
           </div>
           <div>
             <span className={label}>{isIn ? 'Uangnya masuk ke mana?' : 'Dibayar dari mana?'}</span>
             <ChipGroup ariaLabel="Rekening" items={accounts.map((a) => ({ value: a.id, label: a.name }))} value={accountId} onChange={setAccountId} />
-            {errors.financialAccountId && <div role="alert" className="mt-1.5 text-[13px] font-medium text-status-error">{errors.financialAccountId}</div>}
+            {errors.financialAccountId && <div role="alert" className="mt-1.5 text-[13px] font-medium text-status-error-fg">{errors.financialAccountId}</div>}
           </div>
           <div>
-            <label htmlFor="qe-note" className={label}>Catatan <span className="font-normal text-slate-secondary">(boleh dikosongkan)</span></label>
+            <label htmlFor="qe-note" className={label}>Catatan <span className="font-normal text-fg-muted">(boleh dikosongkan)</span></label>
             <input id="qe-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Contoh: Penjualan ke Bu Ani"
-              className="min-h-[48px] w-full rounded-md border border-slate-border px-3.5 text-base outline-none focus:border-navy" />
-            <div className="mt-1.5 text-[13px] text-slate-secondary">
+              className="min-h-[48px] w-full rounded-md border border-line px-3.5 text-base outline-none focus:border-fg" />
+            <div className="mt-1.5 text-[13px] text-fg-muted">
               Tanggal: {date === todayLocal() ? 'hari ini, ' : ''}{longDate(date)}{' '}
-              <button type="button" className="font-semibold text-sage-dark underline" onClick={() => setEditDate((v) => !v)}>Ubah</button>
-              {editDate && <input type="date" aria-label="Tanggal" value={date} onChange={(e) => setDate(e.target.value)} className="ml-2 rounded border border-slate-border px-2" />}
+              <button type="button" className="font-semibold text-accent-fg underline" onClick={() => setEditDate((v) => !v)}>Ubah</button>
+              {editDate && <input type="date" aria-label="Tanggal" value={date} onChange={(e) => setDate(e.target.value)} className="ml-2 rounded border border-line px-2" />}
             </div>
           </div>
-          {serverError && <p role="alert" className="text-status-error">{serverError}</p>}
+          {serverError && <p role="alert" className="text-status-error-fg">{serverError}</p>}
         </div>
-        <p className="mx-7 mb-1 text-[13px] text-slate-secondary">Pembukuan (jurnal) dibuat otomatis dan selalu seimbang.</p>
-        <div className="flex justify-end gap-3 border-t border-slate-divider px-7 pb-6 pt-4">
-          <button type="button" onClick={close} className="min-h-[44px] rounded-md border border-slate-border px-5 font-semibold hover:border-navy">Batal</button>
+        <p className="mx-7 mb-1 text-[13px] text-fg-muted">Pembukuan (jurnal) dibuat otomatis dan selalu seimbang.</p>
+        <div className="flex justify-end gap-3 border-t border-divider px-7 pb-6 pt-4">
+          <button type="button" onClick={close} className="min-h-[44px] rounded-md border border-line px-5 font-semibold hover:border-fg">Batal</button>
           <button type="button" disabled={saving} onClick={save}
-            className={`min-h-[44px] max-w-[250px] flex-1 rounded-md px-5 font-semibold text-white disabled:opacity-40 ${isIn ? 'bg-sage hover:bg-sage-dark' : 'bg-navy hover:bg-navy-hover'}`}>Simpan</button>
+            className={`min-h-[44px] max-w-[250px] flex-1 rounded-md px-5 font-semibold text-on-primary disabled:opacity-40 ${isIn ? 'bg-accent hover:bg-accent-hover' : 'bg-primary hover:bg-primary-hover'}`}>Simpan</button>
         </div>
       </div>
     </div>

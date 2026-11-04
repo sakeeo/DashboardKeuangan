@@ -8,6 +8,7 @@
 @import '@fontsource/fira-code/400.css';
 @import '@fontsource/fira-code/500.css';
 @import '@fontsource/fira-code/600.css';
+@import './theme/tokens.css';
 
 @tailwind base;
 @tailwind components;
@@ -15,7 +16,11 @@
 
 @layer base {
   html { font-size: 16px; }
-  body { @apply bg-background text-navy font-body antialiased; }
-  h1, h2, h3 { @apply font-headline font-bold text-navy; }
-  :focus-visible { outline: 3px solid #059669; outline-offset: 2px; border-radius: 6px; }
+  body { @apply bg-background text-fg font-body antialiased; }
+  h1, h2, h3 { @apply font-headline font-bold text-fg; }
+  :focus-visible { outline: 3px solid rgb(var(--c-accent)); outline-offset: 2px; border-radius: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

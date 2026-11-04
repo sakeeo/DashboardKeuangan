@@ -25,7 +25,7 @@ export function LedgerTab() {
   return (
     <div>
       <label htmlFor="ledger-acc" className="mb-2 block text-[15px] font-semibold">Akun</label>
-      <select id="ledger-acc" value={accountId} onChange={(e) => setAccountId(e.target.value)} className="mb-4 min-h-[44px] rounded-md border border-slate-border px-3">
+      <select id="ledger-acc" value={accountId} onChange={(e) => setAccountId(e.target.value)} className="mb-4 min-h-[44px] rounded-md border border-line px-3">
         {accounts.map((a) => <option key={a.id} value={a.id}>{a.code} — {a.name}</option>)}
       </select>
       <PeriodPicker onChange={setRange} />

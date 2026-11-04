@@ -1,7 +1,10 @@
 import { Header } from '@renderer/components/layout/Header';
 import { Sidebar } from '@renderer/components/layout/Sidebar';
+import { Toast } from '@renderer/components/shared/Toast';
+import { QuickEntryModal } from '@renderer/components/transactions/QuickEntryModal';
 import { HealthPage } from '@renderer/pages/HealthPage';
 import { PlaceholderPage } from '@renderer/pages/PlaceholderPage';
+import { TransactionsPage } from '@renderer/pages/TransactionsPage';
 import { NAV_ITEMS, useNav } from '@renderer/stores/nav';
 
 export function App() {
@@ -12,8 +15,10 @@ export function App() {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header />
-        {page === 'settings' ? <HealthPage /> : <PlaceholderPage label={label} />}
+        {page === 'settings' ? <HealthPage /> : page === 'transactions' ? <TransactionsPage /> : <PlaceholderPage label={label} />}
       </div>
+      <QuickEntryModal />
+      <Toast />
     </div>
   );
 }

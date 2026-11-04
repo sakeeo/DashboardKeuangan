@@ -7,6 +7,7 @@ import { call } from '@renderer/lib/api';
 import { addDaysIso, todayLocal } from '@renderer/lib/today';
 import { useDataVersion } from '@renderer/stores/data';
 import { formatIDR } from '@shared/money';
+import { Modal } from '@renderer/components/shared/Modal';
 
 interface Line { accountId: string | null; itemName: string; quantity: number; unitPrice: number }
 const emptyLine = (): Line => ({ accountId: null, itemName: '', quantity: 1, unitPrice: 0 });
@@ -61,9 +62,7 @@ export function NewDocumentModal({ open, type, onClose }: { open: boolean; type:
 
   const input = 'min-h-[44px] rounded-md border border-line px-3 outline-none focus:border-fg';
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="nd-title" className="max-h-[94vh] w-full max-w-[640px] overflow-y-auto rounded-lg bg-surface p-7 shadow-lg">
-        <h2 id="nd-title" className="mb-5 text-[22px]">{isInvoice ? 'Tambah Tagihan ke Pelanggan' : 'Tambah Tagihan dari Pemasok'}</h2>
+    <Modal open title={isInvoice ? 'Tambah Tagihan ke Pelanggan' : 'Tambah Tagihan dari Pemasok'} size="lg" onClose={onClose}>
         <div className="space-y-5">
           <div>
             <span className="mb-2 block text-[15px] font-semibold">{isInvoice ? 'Pelanggan' : 'Pemasok'}</span>
@@ -96,7 +95,6 @@ export function NewDocumentModal({ open, type, onClose }: { open: boolean; type:
           <button type="button" onClick={onClose} className="min-h-[44px] rounded-md border border-line px-5 font-semibold hover:border-fg">Batal</button>
           <button type="button" onClick={save} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Simpan</button>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

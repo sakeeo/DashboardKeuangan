@@ -28,7 +28,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] Gate U5 — `vitest tests/reports` pass + typecheck bersih
 
 ## U6 Pengerasan
-- [ ] U6.1 Modal bersama
+- [x] U6.1 Modal bersama — `vitest tests/ui tests/renderer tests/settings tests/copy tests/table` 92 pass
 - [ ] U6.2 Sidebar ringkas, skeleton, ErrorBoundary, empty state
 - [ ] U6.3 E2E tanpa-scroll + tema, dokumentasi
 - [ ] Gate Akhir

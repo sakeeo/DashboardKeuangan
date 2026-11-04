@@ -15,6 +15,7 @@ import { budgetColor, budgetLabel } from '@renderer/lib/budget';
 import { todayLocal } from '@renderer/lib/today';
 import { useDataVersion } from '@renderer/stores/data';
 import { formatIDR } from '@shared/money';
+import { Modal } from '@renderer/components/shared/Modal';
 
 const STATUS: Record<AssetRow['status'], { label: string; tone: 'success' | 'warning' | 'info' }> = {
   ACTIVE: { label: 'Dipakai', tone: 'success' }, FULLY_DEPRECIATED: { label: 'Nilai buku habis', tone: 'info' }, DISPOSED: { label: 'Sudah dijual', tone: 'warning' }
@@ -143,9 +144,7 @@ export function AssetsPage() {
             )}
           </aside>
           {disposing && (
-            <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4">
-              <div role="dialog" aria-modal="true" aria-labelledby="dp-title" className="w-full max-w-[480px] rounded-lg bg-surface p-7 shadow-lg">
-                <h2 id="dp-title" className="mb-4 text-[22px]">Jual / lepas {disposing.name}</h2>
+            <Modal open title={`Jual / lepas ${disposing.name}`} size="sm" onClose={() => setDisposing(null)}>
                 <div className="space-y-4">
                   <CurrencyInput label="Uang hasil penjualan (isi 0 bila dibuang)" value={proceeds} onChange={setProceeds} />
                   {proceeds > 0 && <ChipGroup ariaLabel="Uang masuk ke" items={fas.map((f) => ({ value: f.id, label: f.name }))} value={faId} onChange={setFaId} />}
@@ -154,8 +153,7 @@ export function AssetsPage() {
                   <button type="button" className={btn} onClick={() => setDisposing(null)}>Batal</button>
                   <button type="button" className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary" onClick={dispose}>Simpan</button>
                 </div>
-              </div>
-            </div>
+            </Modal>
           )}
         </div>
       )}

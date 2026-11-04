@@ -9,6 +9,7 @@ import { newKey, useQuickEntry, validateQuickEntry } from '@renderer/lib/quick-e
 import { todayLocal } from '@renderer/lib/today';
 import { useDataVersion } from '@renderer/stores/data';
 import { formatIDR } from '@shared/money';
+import { Modal } from '@renderer/components/shared/Modal';
 
 const QUICK_AMOUNTS = [{ label: '100 rb', v: 100_000 }, { label: '500 rb', v: 500_000 }, { label: '1 jt', v: 1_000_000 }, { label: '5 jt', v: 5_000_000 }];
 
@@ -40,12 +41,6 @@ export function QuickEntryModal() {
     void call('financialAccount:list').then((a) => { setAccounts(a); setAccountId(a[0]?.id ?? null); });
   }, [open, isIn]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, close]);
 
   if (!open) return null;
 
@@ -73,12 +68,8 @@ export function QuickEntryModal() {
 
   const label = 'mb-2 block text-[15px] font-semibold';
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="qe-title" className="max-h-[94vh] w-full max-w-[540px] overflow-y-auto rounded-lg bg-surface shadow-lg">
-        <div className="px-7 pt-5">
-          <h2 id="qe-title" className="text-[22px]">{isIn ? 'Catat Uang Masuk' : 'Catat Uang Keluar'}</h2>
-          <p className="text-sm text-fg-muted">Isi 3 hal saja, sisanya otomatis.</p>
-        </div>
+    <Modal open title={isIn ? 'Catat Uang Masuk' : 'Catat Uang Keluar'} size="md" padded={false} onClose={close}>
+        <p className="px-7 text-sm text-fg-muted">Isi 3 hal saja, sisanya otomatis.</p>
         <div className="space-y-5 px-7 py-5">
           <div>
             <CurrencyInput label="Berapa jumlahnya?" value={amount} onChange={setAmount} error={errors.amount} autoFocus />
@@ -117,7 +108,6 @@ export function QuickEntryModal() {
           <button type="button" disabled={saving} onClick={save}
             className={`min-h-[44px] max-w-[250px] flex-1 rounded-md px-5 font-semibold text-on-primary disabled:opacity-40 ${isIn ? 'bg-accent hover:bg-accent-hover' : 'bg-primary hover:bg-primary-hover'}`}>Simpan</button>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

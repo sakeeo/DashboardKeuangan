@@ -8,6 +8,7 @@ import { newKey } from '@renderer/lib/quick-entry';
 import { todayLocal } from '@renderer/lib/today';
 import { useDataVersion } from '@renderer/stores/data';
 import { formatIDR } from '@shared/money';
+import { Modal } from '@renderer/components/shared/Modal';
 
 export function EquityModal({ open, mode, onClose }: { open: boolean; mode: 'capital' | 'drawing'; onClose: () => void }) {
   const isCapital = mode === 'capital';
@@ -40,9 +41,7 @@ export function EquityModal({ open, mode, onClose }: { open: boolean; mode: 'cap
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="eq-title" className="w-full max-w-[520px] rounded-lg bg-surface p-7 shadow-lg">
-        <h2 id="eq-title" className="text-[22px]">{isCapital ? 'Tambah Modal' : 'Ambil Uang Pribadi'}</h2>
+    <Modal open title={isCapital ? 'Tambah Modal' : 'Ambil Uang Pribadi'} size="md" onClose={onClose}>
         <p className="mb-5 text-sm text-fg-muted">{isCapital ? 'Uang pribadi Anda yang dimasukkan ke usaha.' : 'Uang pribadi tidak dihitung sebagai biaya usaha.'}</p>
         <div className="space-y-5">
           <CurrencyInput label="Berapa jumlahnya?" value={amount} onChange={setAmount} error={error} />
@@ -60,7 +59,6 @@ export function EquityModal({ open, mode, onClose }: { open: boolean; mode: 'cap
           <button type="button" onClick={onClose} className="min-h-[44px] rounded-md border border-line px-5 font-semibold hover:border-fg">Batal</button>
           <button type="button" onClick={save} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Simpan</button>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

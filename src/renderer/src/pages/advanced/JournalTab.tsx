@@ -8,6 +8,7 @@ import { call } from '@renderer/lib/api';
 import { formatAmountCell } from '@renderer/lib/report-format';
 import { todayLocal } from '@renderer/lib/today';
 import { useDataVersion } from '@renderer/stores/data';
+import { Modal } from '@renderer/components/shared/Modal';
 
 interface Line { accountId: string; debit: number; credit: number }
 type Query = { page: number; pageSize: number; sort?: { key: string; dir: 'asc' | 'desc' }; search: string };
@@ -92,15 +93,12 @@ export function JournalTab() {
         {error && <p role="alert" className="mt-3 text-status-error-fg">{error}</p>}
       </aside>
       {detail && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4">
-          <div role="dialog" aria-modal="true" aria-labelledby="jd-title" className="w-full max-w-[600px] rounded-lg bg-surface p-6 shadow-lg">
-            <h2 id="jd-title" className="mb-1 text-lg">Jurnal {detail.row.number}</h2>
+        <Modal open title={`Jurnal ${detail.row.number}`} size="lg" onClose={() => setDetail(null)}>
             <p className="mb-3 text-sm text-fg-muted">{detail.row.date} · {detail.row.description}</p>
             <table className="w-full text-sm"><tbody>{detail.lines.map((l, i) => (
               <tr key={i} className="border-t border-divider"><td className="py-1.5 font-mono">{l.code}</td><td>{l.name}</td><td className="text-right font-mono">{l.debit ? formatAmountCell(l.debit) : ''}</td><td className="text-right font-mono">{l.credit ? formatAmountCell(l.credit) : ''}</td></tr>))}</tbody></table>
             <div className="mt-4 flex justify-end"><button type="button" onClick={() => setDetail(null)} className="min-h-[40px] rounded-md border border-line px-5 font-semibold hover:border-fg">Tutup</button></div>
-          </div>
-        </div>
+        </Modal>
       )}
       <ConfirmDialog open={!!toReverse} title="Balik jurnal ini?" confirmLabel="Ya, balik" onConfirm={reverse} onCancel={() => setToReverse(null)} message="Dibuat jurnal pembalik; jurnal asli tidak dihapus.">
         <label htmlFor="rev-reason" className="mb-2 block font-semibold">Alasan</label>

@@ -8,6 +8,7 @@ import { validatePayment } from '@renderer/lib/billing';
 import { todayLocal } from '@renderer/lib/today';
 import { useDataVersion } from '@renderer/stores/data';
 import { formatIDR } from '@shared/money';
+import { Modal } from '@renderer/components/shared/Modal';
 
 export interface PayDoc { id: string; type: 'INVOICE' | 'BILL'; number: string; partyName: string; outstanding: number }
 
@@ -25,12 +26,6 @@ export function PayModal({ open, doc, onClose }: { open: boolean; doc: PayDoc | 
     void call('financialAccount:list').then((a) => { setAccounts(a); setAccountId(a[0]?.id ?? null); });
   }, [open, doc]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
 
   if (!open || !doc) return null;
   const isInvoice = doc.type === 'INVOICE';
@@ -50,9 +45,7 @@ export function PayModal({ open, doc, onClose }: { open: boolean; doc: PayDoc | 
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="pay-title" className="w-full max-w-[520px] rounded-lg bg-surface p-7 shadow-lg">
-        <h2 id="pay-title" className="text-[22px]">{isInvoice ? 'Tandai Lunas' : 'Bayar Sekarang'}</h2>
+    <Modal open title={isInvoice ? 'Tandai Lunas' : 'Bayar Sekarang'} size="md" onClose={onClose}>
         <p className="mb-5 text-sm text-fg-muted">{doc.partyName} · {doc.number} · sisa {formatIDR(doc.outstanding)}</p>
         <div className="space-y-5">
           <CurrencyInput label="Jumlah dibayar" value={amount} onChange={setAmount} error={error} />
@@ -66,7 +59,6 @@ export function PayModal({ open, doc, onClose }: { open: boolean; doc: PayDoc | 
           <button type="button" onClick={onClose} className="min-h-[44px] rounded-md border border-line px-5 font-semibold hover:border-fg">Batal</button>
           <button type="button" disabled={saving} onClick={save} className="min-h-[44px] rounded-md bg-accent px-5 font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-40">Simpan</button>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

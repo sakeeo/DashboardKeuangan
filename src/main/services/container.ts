@@ -4,10 +4,15 @@ import { AccountingEngine } from './accounting/engine.service';
 import { LedgerService } from './accounting/ledger.service';
 import { PeriodService } from './accounting/period.service';
 import { ReversalService } from './accounting/reversal.service';
+import { AgingService } from './billing/aging.service';
+import { BillService } from './bill.service';
 import { BusinessService } from './business.service';
 import { FinancialAccountService } from './financial-account.service';
+import { InvoiceService } from './invoice.service';
 import { OpeningBalanceService } from './opening-balance.service';
+import { PartyService } from './party.service';
 import { ReconciliationService } from './reconciliation.service';
+import { SettlementService } from './settlement.service';
 import { TransactionService } from './transaction.service';
 
 export function createServices(db: Database.Database) {
@@ -22,7 +27,12 @@ export function createServices(db: Database.Database) {
     financial: new FinancialAccountService(db, accounts),
     opening: new OpeningBalanceService(db, engine),
     transactions: new TransactionService(db, engine, reversal),
-    reconciliation: new ReconciliationService(db)
+    reconciliation: new ReconciliationService(db),
+    parties: new PartyService(db),
+    invoices: new InvoiceService(db, engine, reversal),
+    bills: new BillService(db, engine, reversal),
+    settlements: new SettlementService(db, engine, reversal),
+    aging: new AgingService(db)
   };
 }
 export type Services = ReturnType<typeof createServices>;

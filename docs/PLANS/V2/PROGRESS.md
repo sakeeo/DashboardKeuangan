@@ -9,8 +9,8 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 
 ## U2 Profil Usaha
 - [x] U2.1 Migrasi 005 + profil + logo + IPC — `vitest tests/business tests/cash/ipc.test.ts tests/database tests/backup` pass
-- [ ] U2.2 Halaman Pengaturan + Header profil
-- [ ] Gate U2
+- [x] U2.2 Halaman Pengaturan + Header profil — `vitest tests/settings tests/renderer/app-shell.test.tsx tests/copy` 15 pass
+- [x] Gate U2 — `vitest tests/business tests/settings` pass + typecheck bersih
 
 ## U3 Layout & Tabel
 - [ ] U3.1 Shell setinggi layar + fitRows + applyTable

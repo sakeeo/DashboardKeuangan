@@ -8,7 +8,7 @@ import { BackupPage } from '@renderer/pages/BackupPage';
 import { BillsPage } from '@renderer/pages/BillsPage';
 import { CashPage } from '@renderer/pages/CashPage';
 import { DashboardPage } from '@renderer/pages/DashboardPage';
-import { HealthPage } from '@renderer/pages/HealthPage';
+import { SettingsPage } from '@renderer/pages/SettingsPage';
 import { PlaceholderPage } from '@renderer/pages/PlaceholderPage';
 import { ReportsPage } from '@renderer/pages/ReportsPage';
 import { TransactionsPage } from '@renderer/pages/TransactionsPage';
@@ -23,7 +23,7 @@ export function App() {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header />
-        {page === 'dashboard' ? <DashboardPage /> : page === 'settings' ? <HealthPage /> : page === 'transactions' ? <TransactionsPage /> : page === 'bills' ? <BillsPage /> : page === 'cash' ? <CashPage /> : page === 'assets' ? <AssetsPage /> : page === 'reports' ? <ReportsPage /> : page === 'backup' ? <BackupPage /> : <PlaceholderPage label={label} />}
+        {page === 'dashboard' ? <DashboardPage /> : page === 'settings' ? <SettingsPage /> : page === 'transactions' ? <TransactionsPage /> : page === 'bills' ? <BillsPage /> : page === 'cash' ? <CashPage /> : page === 'assets' ? <AssetsPage /> : page === 'reports' ? <ReportsPage /> : page === 'backup' ? <BackupPage /> : <PlaceholderPage label={label} />}
       </div>
       <QuickEntryModal />
       <Toast />

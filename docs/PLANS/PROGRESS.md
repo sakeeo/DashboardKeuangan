@@ -51,10 +51,10 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] Gate T5 — vitest equity+assets+budget 26 lulus, typecheck bersih
 
 ## T6 Laporan
-- [ ] T6.1 Laba Rugi
-- [ ] T6.2 Neraca
-- [ ] T6.3 Arus Kas
-- [ ] T6.4 Tutup buku
+- [x] T6.1 Laba Rugi — 5e7d015 — vitest tests/reports/period+profit-loss — 9 lulus
+- [x] T6.2 Neraca — 8fe4e29 — vitest tests/reports/balance-sheet.test.ts — 4 lulus
+- [x] T6.3 Arus Kas — 0ec44d6 — vitest tests/reports/cash-flow.test.ts — 5 lulus
+- [x] T6.4 Tutup buku — 7ca4ca2 — vitest tests/reports/fiscal-closing.test.ts + accounting/period — 5 + 3 lulus
 - [ ] T6.5 Ekspor Excel
 - [ ] T6.6 Ekspor PDF
 - [ ] T6.7 IPC T6

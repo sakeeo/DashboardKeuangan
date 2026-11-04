@@ -39,7 +39,7 @@ describe('OnboardingPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Simpan & Mulai' }));
 
     expect(await screen.findByText('Usaha Anda siap dipakai')).toBeInTheDocument();
-    const channels = invoke.mock.calls.map((c) => c[0]).filter((c) => c !== 'coa:getAccounts');
+    const channels = invoke.mock.calls.map((c) => c[0]).filter((c) => c !== 'coa:getAccounts' && c !== 'brands:list');
     expect(channels).toEqual(['business:setup', 'financialAccount:create', 'financialAccount:create', 'openingBalance:post', 'business:completeSetup']);
     const opening = invoke.mock.calls.find((c) => c[0] === 'openingBalance:post')![1];
     expect(opening.assets.map((a: { amount: number }) => a.amount)).toEqual([5_000_000, 20_000_000]);

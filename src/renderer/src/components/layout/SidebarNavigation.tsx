@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeftRight, BarChart3, ChevronsLeft, ChevronsRight, FileText, HardDrive, Home, Lock, Package, Settings, Wallet, type LucideIcon } from 'lucide-react';
+import { BrandSwitcher } from '@renderer/components/brand/BrandSwitcher';
 import { call } from '@renderer/lib/api';
 import { backupStatus } from '@renderer/lib/backup-copy';
 import { useLock } from '@renderer/stores/lock';
@@ -35,6 +36,9 @@ export function SidebarNavigation({ variant = 'static' }: { variant?: 'static' |
     : `absolute bottom-5 left-5 top-5 transition-[width] duration-200 ${collapsed ? 'w-[126px] pr-[62px]' : 'w-72 pr-12'} rounded-3xl`;
   return (
     <aside data-collapsed={collapsed} className={`side-gradient flex shrink-0 flex-col pb-3 pt-4 text-side-fg ${shell}`}>
+      <div className={`pb-3 ${collapsed ? 'px-1.5' : 'pl-5 pr-1'}`}>
+        <BrandSwitcher collapsed={collapsed} onNavigate={drawer ? closeDrawer : undefined} />
+      </div>
       <nav aria-label="Navigasi utama" className={`min-h-0 flex-1 space-y-2.5 overflow-y-auto py-1 ${collapsed ? 'px-1.5' : 'pl-5 pr-1'}`}>
         {NAV_ITEMS.map((item) => {
           const Icon = ICONS[item.id];

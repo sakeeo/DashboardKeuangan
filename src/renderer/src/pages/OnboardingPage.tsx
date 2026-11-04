@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ChipGroup } from '@renderer/components/shared/ChipGroup';
 import { CurrencyInput } from '@renderer/components/shared/CurrencyInput';
 import { APP_NAME, CREDIT, TAGLINE } from '@shared/brand';
@@ -6,6 +6,7 @@ import { BrandLogo } from '@renderer/components/brand/BrandLogo';
 import { call } from '@renderer/lib/api';
 import { computeOpening } from '@renderer/lib/onboarding';
 import { todayLocal } from '@renderer/lib/today';
+import { DEFAULT_BRAND_NAME } from '@shared/ipc/brands';
 import { formatIDR } from '@shared/money';
 
 type BizType = 'RETAIL' | 'SERVICE' | 'F&B' | 'OTHER';
@@ -20,6 +21,12 @@ const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 
 export function OnboardingPage({ onDone }: { onDone: () => void }) {
   const [step, setStep] = useState(1);
   const [name, setName] = useState('');
+  useEffect(() => {
+    void call('brands:list').then((r) => {
+      const a = Array.isArray(r) ? r.find((b) => b.active) : undefined;
+      if (a && a.name !== DEFAULT_BRAND_NAME) setName((cur) => cur || a.name);
+    }).catch(() => undefined);
+  }, []);
   const [type, setType] = useState<BizType>('RETAIL');
   const [fyStart, setFyStart] = useState(1);
   const [kasToko, setKasToko] = useState(true);

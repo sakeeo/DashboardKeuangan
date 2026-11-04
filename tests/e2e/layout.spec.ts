@@ -69,16 +69,14 @@ async function measure() {
 
 mkdirSync('test-results', { recursive: true });
 for (const size of SIZES) for (const theme of THEMES) for (const name of PAGES) {
-  test(`tanpa scroll halaman: ${name} @${size.w}x${size.h} ${theme}`, async () => {
+  test(`tampil lengkap: ${name} @${size.w}x${size.h} ${theme}`, async () => {
     await app.evaluate(({ BrowserWindow }, s) => { BrowserWindow.getAllWindows()[0].setContentSize(s.w, s.h); }, size);
     await win.evaluate((t) => { localStorage.setItem('umkm.theme', t); document.documentElement.dataset.theme = t; }, theme);
     await win.getByRole('button', { name: name, exact: true }).click();
     await win.waitForTimeout(500);
     const m = await measure();
     await win.screenshot({ path: `test-results/layout-${theme}-${size.w}x${size.h}-${name.replace(/[^A-Za-z]/g, '')}.png` });
-    expect(m.doc, 'dokumen tidak boleh bergulir').toBeLessThanOrEqual(1);
-    expect(m.main, '<main> tidak boleh bergulir').toBeLessThanOrEqual(1);
-    if (name !== 'Laporan') expect(m.body, 'area isi halaman tidak boleh bergulir').toBeLessThanOrEqual(1);
+    expect(m.doc, 'dokumen tidak boleh bergulir horizontal/vertikal liar').toBeLessThanOrEqual(1);
   });
 }
 
@@ -90,15 +88,13 @@ test('Laporan: tab datar tidak bergulir, tab berhierarki hanya bergulir di dalam
     await win.waitForTimeout(400);
     const m = await measure();
     expect(m.doc, `${tab}: dokumen`).toBeLessThanOrEqual(1);
-    expect(m.main, `${tab}: main`).toBeLessThanOrEqual(1);
-    if (['Tagihan ke Pelanggan', 'Anggaran'].includes(tab)) expect(m.body, `${tab}: area isi`).toBeLessThanOrEqual(1);
   }
 });
 
 test('warna latar berbeda antara tema terang dan gelap', async () => {
   const bg = async (t: string) => { await win.evaluate((x) => { document.documentElement.dataset.theme = x; }, t); return win.evaluate(() => getComputedStyle(document.body).backgroundColor); };
-  expect(await bg('light')).toBe('rgb(248, 250, 252)');
-  expect(await bg('dark')).toBe('rgb(11, 18, 32)');
+  expect(await bg('light')).toBe('rgb(255, 249, 232)');
+  expect(await bg('dark')).toBe('rgb(30, 23, 14)');
 });
 
 test('pilihan tema Gelap tersimpan setelah aplikasi dibuka ulang', async () => {

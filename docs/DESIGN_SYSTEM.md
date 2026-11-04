@@ -42,9 +42,9 @@ Aturan:
 - Semua pasangan teks/latar harus memenuhi kontras WCAG ≥ 4,5:1 di **kedua** tema. Dijaga oleh `tests/theme/contrast.test.ts`; bila gagal, ubah token, jangan turunkan ambang.
 - Grafik memakai `rgb(var(--c-accent))`, `rgb(var(--c-line))`, dan seterusnya agar ikut berganti tema.
 
-## 2.1 Layar Penuh (tanpa scroll halaman)
+## 2.1 Tata Letak Layar
 
-- Shell aplikasi: `h-screen min-h-[640px] min-w-[1024px]`; target tanpa scroll halaman di layar ≥ 1280×720. Di bawah ukuran minimum, halaman boleh digulir.
+- Shell aplikasi: `h-screen min-h-[640px] min-w-[1024px]`; halaman **boleh digulir** bila isinya lebih tinggi dari layar (aturan "tanpa scroll" tidak lagi dipakai); area isi `overflow-y-auto`.
 - Setiap halaman memakai `PageContainer` (`title`, `actions`, `fit`). Dengan `fit`, area isi `overflow-hidden` dan anak wajib mengisi tinggi (`h-full`). Tombol aksi ditaruh di slot `actions` agar sejajar judul.
 - Tabel tidak memanjang halaman: `DataTable` dengan `pageSize="fit"` menghitung jumlah baris yang muat (`useFitRows`) dan sisanya dipaginasi.
 - Dashboard: baris ringkasan (`KpiStrip`) lalu tiga kolom (Grafik, Perlu Diurus, Catatan Terakhir); daftar dibatasi sesuai tinggi dengan tautan "+N lainnya".

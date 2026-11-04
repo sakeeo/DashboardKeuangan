@@ -13,7 +13,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] Gate U2 — `vitest tests/business tests/settings` pass + typecheck bersih
 
 ## U3 Layout & Tabel
-- [ ] U3.1 Shell setinggi layar + fitRows + applyTable
+- [x] U3.1 Shell + PageContainer + table-model — `vitest tests/table tests/renderer/app-shell.test.tsx` 13 pass
 - [ ] U3.2 DataTable
 - [ ] U3.3 DataTable: Transaksi, Tagihan, Kas, Aset, Anggaran
 - [ ] U3.4 DataTable: Akuntansi Lanjutan + laporan datar

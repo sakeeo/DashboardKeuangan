@@ -19,7 +19,7 @@ export function App() {
   const page = useNav((s) => s.page);
   const label = NAV_ITEMS.find((i) => i.id === page)!.label;
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex h-screen min-h-[640px] min-w-[1024px] overflow-hidden">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header />

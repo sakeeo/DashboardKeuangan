@@ -7,6 +7,7 @@ import { BillsPage } from '@renderer/pages/BillsPage';
 import { CashPage } from '@renderer/pages/CashPage';
 import { HealthPage } from '@renderer/pages/HealthPage';
 import { PlaceholderPage } from '@renderer/pages/PlaceholderPage';
+import { ReportsPage } from '@renderer/pages/ReportsPage';
 import { TransactionsPage } from '@renderer/pages/TransactionsPage';
 import { NAV_ITEMS, useNav } from '@renderer/stores/nav';
 
@@ -18,7 +19,7 @@ export function App() {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header />
-        {page === 'settings' ? <HealthPage /> : page === 'transactions' ? <TransactionsPage /> : page === 'bills' ? <BillsPage /> : page === 'cash' ? <CashPage /> : page === 'assets' ? <AssetsPage /> : <PlaceholderPage label={label} />}
+        {page === 'settings' ? <HealthPage /> : page === 'transactions' ? <TransactionsPage /> : page === 'bills' ? <BillsPage /> : page === 'cash' ? <CashPage /> : page === 'assets' ? <AssetsPage /> : page === 'reports' ? <ReportsPage /> : <PlaceholderPage label={label} />}
       </div>
       <QuickEntryModal />
       <Toast />

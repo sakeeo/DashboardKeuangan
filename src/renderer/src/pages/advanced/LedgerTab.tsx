@@ -1,0 +1,35 @@
+import { useEffect, useState } from 'react';
+import type { AccountRow } from '@main/services/accounting/account.service';
+import { ledgerToTable } from '@main/services/export/report-tables';
+import type { ExportTable } from '@main/services/export/table';
+import { PeriodPicker } from '@renderer/components/reports/PeriodPicker';
+import { ReportTable } from '@renderer/components/reports/ReportTable';
+import { call } from '@renderer/lib/api';
+import { todayLocal } from '@renderer/lib/today';
+
+export function LedgerTab() {
+  const [accounts, setAccounts] = useState<AccountRow[]>([]);
+  const [accountId, setAccountId] = useState('');
+  const [range, setRange] = useState({ from: todayLocal().slice(0, 8) + '01', to: todayLocal() });
+  const [table, setTable] = useState<ExportTable | null>(null);
+
+  useEffect(() => { void call('coa:getAccounts').then((a) => { setAccounts(a); setAccountId(a[0]?.id ?? ''); }); }, []);
+  useEffect(() => {
+    if (!accountId) return;
+    void (async () => {
+      const name = (await call('business:getProfile'))?.name ?? 'Usaha';
+      setTable(ledgerToTable(await call('ledger:get', { accountId, ...range }), range.from, range.to, name));
+    })();
+  }, [accountId, range]);
+
+  return (
+    <div>
+      <label htmlFor="ledger-acc" className="mb-2 block text-[15px] font-semibold">Akun</label>
+      <select id="ledger-acc" value={accountId} onChange={(e) => setAccountId(e.target.value)} className="mb-4 min-h-[44px] rounded-md border border-slate-border px-3">
+        {accounts.map((a) => <option key={a.id} value={a.id}>{a.code} — {a.name}</option>)}
+      </select>
+      <PeriodPicker onChange={setRange} />
+      {table && <ReportTable table={table} />}
+    </div>
+  );
+}

@@ -55,9 +55,9 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] T6.2 Neraca — 8fe4e29 — vitest tests/reports/balance-sheet.test.ts — 4 lulus
 - [x] T6.3 Arus Kas — 0ec44d6 — vitest tests/reports/cash-flow.test.ts — 5 lulus
 - [x] T6.4 Tutup buku — 7ca4ca2 — vitest tests/reports/fiscal-closing.test.ts + accounting/period — 5 + 3 lulus
-- [ ] T6.5 Ekspor Excel
-- [ ] T6.6 Ekspor PDF
-- [ ] T6.7 IPC T6
+- [x] T6.5 Ekspor Excel — e1d4a4d — vitest tests/reports/export-xlsx.test.ts — 5 lulus
+- [x] T6.6 Ekspor PDF — c04dcec — vitest tests/reports/export-pdf.test.ts — 2 lulus
+- [x] T6.7 IPC T6 — fcdcdac — vitest tests/reports/journal-query + ipc — 8 lulus
 - [ ] T6.8 UI Laporan
 - [ ] Gate T6
 

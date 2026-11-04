@@ -1,0 +1,78 @@
+# PROGRESS
+
+Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu baris: `hash — perintah tes — hasil`. Jangan menjalankan ulang tes task yang sudah `[x]`.
+
+## T1 Fondasi
+- [ ] T1.1 Scaffold
+- [ ] T1.2 Koneksi, migrator, ABI
+- [ ] T1.3 Skema + trigger
+- [ ] T1.4 Util, seed COA, BusinessService
+- [ ] T1.5 Kerangka IPC
+- [ ] T1.6 Shell renderer
+- [ ] Gate T1
+
+## T2 Mesin Akuntansi
+- [ ] T2.1 AccountService
+- [ ] T2.2 PeriodService
+- [ ] T2.3 AccountingEngine
+- [ ] T2.4 LedgerService
+- [ ] T2.5 ReversalService
+- [ ] T2.6 Suite invarian
+- [ ] Gate T2
+
+## T3 Kas & Transaksi
+- [ ] T3.1 FinancialAccountService
+- [ ] T3.2 OpeningBalanceService
+- [ ] T3.3 TransactionService.create
+- [ ] T3.4 TransactionService.reverse/list
+- [ ] T3.5 Rekonsiliasi
+- [ ] T3.6 Container + IPC T3
+- [ ] T3.7 UI Onboarding
+- [ ] T3.8 UI Catat transaksi
+- [ ] Gate T3
+
+## T4 Piutang & Utang
+- [ ] T4.1 PartyService
+- [ ] T4.2 InvoiceService
+- [ ] T4.3 BillService
+- [ ] T4.4 SettlementService
+- [ ] T4.5 Overdue + aging
+- [ ] T4.6 IPC T4
+- [ ] T4.7 UI Tagihan
+- [ ] Gate T4
+
+## T5 Modal, Aset, Anggaran
+- [ ] T5.1 EquityService
+- [ ] T5.2 AssetService
+- [ ] T5.3 Pelepasan aset
+- [ ] T5.4 BudgetService
+- [ ] T5.5 IPC T5
+- [ ] T5.6 UI Aset & Anggaran
+- [ ] Gate T5
+
+## T6 Laporan
+- [ ] T6.1 Laba Rugi
+- [ ] T6.2 Neraca
+- [ ] T6.3 Arus Kas
+- [ ] T6.4 Tutup buku
+- [ ] T6.5 Ekspor Excel
+- [ ] T6.6 Ekspor PDF
+- [ ] T6.7 IPC T6
+- [ ] T6.8 UI Laporan
+- [ ] Gate T6
+
+## T7 Dashboard
+- [ ] T7.1 DashboardService
+- [ ] T7.2 UI Dashboard
+- [ ] T7.3 Navigasi + guard istilah
+- [ ] Gate T7
+
+## T8 Keamanan, Backup, Rilis
+- [ ] T8.1 BackupService.create
+- [ ] T8.2 Verifikasi + pemulihan
+- [ ] T8.3 Cadangan otomatis
+- [ ] T8.4 Kunci aplikasi
+- [ ] T8.5 Uji crash
+- [ ] T8.6 Installer
+- [ ] T8.7 Smoke E2E + checklist
+- [ ] Gate T8

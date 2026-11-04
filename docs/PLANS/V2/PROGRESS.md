@@ -29,6 +29,6 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 
 ## U6 Pengerasan
 - [x] U6.1 Modal bersama — `vitest tests/ui tests/renderer tests/settings tests/copy tests/table` 92 pass
-- [ ] U6.2 Sidebar ringkas, skeleton, ErrorBoundary, empty state
+- [x] U6.2 Pengerasan UX — `vitest tests/ui tests/table tests/renderer tests/copy tests/settings` 99 pass
 - [ ] U6.3 E2E tanpa-scroll + tema, dokumentasi
 - [ ] Gate Akhir

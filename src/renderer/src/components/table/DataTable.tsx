@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useFitRows } from '@renderer/hooks/useFitRows';
+import { Skeleton } from '@renderer/components/shared/Skeleton';
 import { applyTable } from '@renderer/lib/table-model';
 
 export const ROW_H = 40;
@@ -17,6 +18,10 @@ export interface DataTableProps<T> {
   pageSize?: number | 'fit'; emptyText: string; toolbar?: ReactNode;
   /** Baris footer tetap (mis. total) di bawah tabel; satu array sel per baris, sejajar dengan `columns`. */
   footer?: ReactNode[][];
+  /** Menampilkan baris skeleton dan `aria-busy` selama data dimuat. */
+  loading?: boolean;
+  /** Tombol ajakan (CTA) di bawah teks kosong, mis. "Catat uang masuk pertama". */
+  emptyAction?: ReactNode;
   server?: { total: number; page: number; sort?: Sort; search: string; onChange(q: { page: number; pageSize: number; sort?: Sort; search: string }): void };
 }
 
@@ -73,7 +78,7 @@ export function DataTable<T>(p: DataTableProps<T>) {
         </div>
       )}
       <div className="min-h-0 flex-1 overflow-hidden">
-        <table className="w-full table-fixed text-sm">
+        <table aria-busy={p.loading ? 'true' : undefined} className="w-full table-fixed text-sm">
           <caption className="sr-only">{p.caption}</caption>
           <thead>
             <tr className="h-10 bg-background text-left">
@@ -92,10 +97,17 @@ export function DataTable<T>(p: DataTableProps<T>) {
             </tr>
           </thead>
           <tbody>
-            {shown.length === 0 && (
-              <tr><td colSpan={p.columns.length} className="px-4 py-8 text-center text-fg-muted">{search.trim() ? `Tidak ada hasil untuk “${search.trim()}”.` : p.emptyText}</td></tr>
+            {p.loading && Array.from({ length: pageSize }, (_, i) => (
+              <tr key={`sk${i}`} data-testid="skeleton-row" className="h-10 border-t border-divider">
+                {p.columns.map((c) => <td key={c.key} className="px-4"><Skeleton /></td>)}
+              </tr>
+            ))}
+            {!p.loading && shown.length === 0 && (
+              <tr><td colSpan={p.columns.length} className="px-4 py-8 text-center text-fg-muted">
+                {search.trim() ? `Tidak ada hasil untuk “${search.trim()}”.` : <><span className="block">{p.emptyText}</span>{p.emptyAction && <span className="mt-3 inline-block">{p.emptyAction}</span>}</>}
+              </td></tr>
             )}
-            {shown.map((r) => (
+            {!p.loading && shown.map((r) => (
               <tr key={p.rowKey(r)} className="h-10 border-t border-divider">
                 {p.columns.map((c) => {
                   const v = c.cell(r);

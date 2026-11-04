@@ -1,3 +1,4 @@
+import { ErrorBoundary } from '@renderer/components/shared/ErrorBoundary';
 import { Header } from '@renderer/components/layout/Header';
 import { useGlobalShortcuts } from '@renderer/hooks/useGlobalShortcuts';
 import { Sidebar } from '@renderer/components/layout/Sidebar';
@@ -23,7 +24,7 @@ export function App() {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header />
-        {page === 'dashboard' ? <DashboardPage /> : page === 'settings' ? <SettingsPage /> : page === 'transactions' ? <TransactionsPage /> : page === 'bills' ? <BillsPage /> : page === 'cash' ? <CashPage /> : page === 'assets' ? <AssetsPage /> : page === 'reports' ? <ReportsPage /> : page === 'backup' ? <BackupPage /> : <PlaceholderPage label={label} />}
+        <ErrorBoundary key={page}>{page === 'dashboard' ? <DashboardPage /> : page === 'settings' ? <SettingsPage /> : page === 'transactions' ? <TransactionsPage /> : page === 'bills' ? <BillsPage /> : page === 'cash' ? <CashPage /> : page === 'assets' ? <AssetsPage /> : page === 'reports' ? <ReportsPage /> : page === 'backup' ? <BackupPage /> : <PlaceholderPage label={label} />}</ErrorBoundary>
       </div>
       <QuickEntryModal />
       <Toast />

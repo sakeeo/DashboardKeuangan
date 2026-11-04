@@ -101,6 +101,7 @@ export function TransactionsPage() {
     <PageContainer title="Uang Masuk & Keluar" actions={actions} fit>
       <DataTable caption="Daftar catatan" mode="server" columns={columns} rows={rows} rowKey={(r) => r.id} pageSize="fit"
         emptyText="Belum ada catatan. Mulai dengan mencatat uang masuk atau uang keluar." toolbar={toolbar}
+        emptyAction={<button type="button" onClick={() => openQuickEntry('in')} className="min-h-[40px] rounded-md bg-accent px-4 font-semibold text-on-accent hover:bg-accent-hover">Catat uang masuk pertama</button>}
         server={{ total, page: query?.page ?? 0, sort: query?.sort, search: query?.search ?? '', onChange: setQuery }} />
       <TransferModal open={transferOpen} onClose={() => setTransferOpen(false)} />
       <ConfirmDialog open={!!toCancel} title="Batalkan catatan ini?" confirmLabel="Ya, batalkan" onConfirm={confirmCancel}

@@ -58,7 +58,8 @@ export function BillsPage() {
         <AgingCards report={aging} />
         <div className="min-h-0 flex-1">
           <DataTable caption="Daftar tagihan" columns={columns} rows={shown} rowKey={(r) => r.id} pageSize="fit" searchText={(r) => `${r.partyName} ${r.number}`}
-            defaultSort={{ key: 'due', dir: 'asc' }} emptyText="Tidak ada tagihan yang perlu diurus." />
+            defaultSort={{ key: 'due', dir: 'asc' }} emptyText="Tidak ada tagihan yang perlu diurus."
+            emptyAction={<button type="button" onClick={() => setNewOpen(true)} className="min-h-[40px] rounded-md bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover">Tambah tagihan</button>} />
         </div>
       </div>
       <PayModal open={!!payDoc} doc={payDoc} onClose={() => setPayDoc(null)} />

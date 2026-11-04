@@ -1,0 +1,33 @@
+// @vitest-environment jsdom
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import '@testing-library/jest-dom/vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Sidebar } from '@renderer/components/layout/Sidebar';
+import { defaultCollapsed, useSidebar } from '@renderer/stores/sidebar';
+
+beforeEach(() => {
+  localStorage.clear(); useSidebar.setState({ collapsed: false });
+  (window as any).api = { invoke: vi.fn(async () => ({ success: true, data: [] })) };
+});
+
+describe('sidebar', () => {
+  it('defaultCollapsed: di bawah 1440 px ringkas', () => {
+    expect(defaultCollapsed(1280)).toBe(true);
+    expect(defaultCollapsed(1440)).toBe(false);
+  });
+  it('Ciutkan menu: lebar 64 px, tombol tetap bernama, pilihan tersimpan', async () => {
+    const { container } = render(<Sidebar />);
+    await userEvent.click(screen.getByRole('button', { name: 'Ciutkan menu' }));
+    expect(container.querySelector('aside')!.className).toContain('w-16');
+    expect(screen.getByRole('button', { name: 'Beranda' })).toHaveAttribute('title', 'Beranda');
+    expect(localStorage.getItem('umkm.sidebar')).toBe('collapsed');
+  });
+  it('Perluas menu mengembalikan lebar penuh', async () => {
+    useSidebar.setState({ collapsed: true });
+    const { container } = render(<Sidebar />);
+    await userEvent.click(screen.getByRole('button', { name: 'Perluas menu' }));
+    expect(container.querySelector('aside')!.className).not.toContain('w-16');
+    expect(localStorage.getItem('umkm.sidebar')).toBe('expanded');
+  });
+});

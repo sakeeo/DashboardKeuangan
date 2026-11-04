@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeftRight, BarChart3, FileText, HardDrive, Home, Lock, Package, Settings, Wallet, DollarSign, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, BarChart3, ChevronsLeft, ChevronsRight, FileText, HardDrive, Home, Lock, Package, Settings, Wallet, DollarSign, type LucideIcon } from 'lucide-react';
 import { call } from '@renderer/lib/api';
 import { backupStatus } from '@renderer/lib/backup-copy';
 import { useLock } from '@renderer/stores/lock';
 import { NAV_ITEMS, useNav, type PageId } from '@renderer/stores/nav';
+import { useSidebar } from '@renderer/stores/sidebar';
 
 const ICONS: Record<PageId, LucideIcon> = {
   dashboard: Home, transactions: ArrowLeftRight, bills: FileText, cash: Wallet,
@@ -12,6 +13,7 @@ const ICONS: Record<PageId, LucideIcon> = {
 
 export function Sidebar() {
   const { page, setPage } = useNav();
+  const { collapsed, toggle } = useSidebar();
   const [status, setStatus] = useState(backupStatus(null, new Date()));
   const [lockEnabled, setLockEnabled] = useState(false);
 
@@ -23,45 +25,51 @@ export function Sidebar() {
     void call('auth:status').then((s) => setLockEnabled(!!s?.enabled)).catch(() => undefined);
   }, [page]);
 
+  const statusTitle = status.tone === 'warn' ? 'Perlu dicadangkan' : status.tone === 'ok' ? 'Data aman' : 'Belum dicadangkan';
+  const statusColor = status.tone === 'warn' ? 'bg-status-warning/15 text-status-warning-fg' : status.tone === 'ok' ? 'bg-accent/10 text-fg-subtle' : 'bg-background text-fg-subtle';
   return (
-    <aside className="flex w-[248px] shrink-0 flex-col border-r border-line bg-surface">
-      <div className="flex items-center gap-3 px-5 pb-4 pt-5">
-        <div className="grid h-10 w-10 place-items-center rounded-md bg-primary text-on-primary" aria-hidden="true">
-          <DollarSign size={22} />
-        </div>
-        <div>
-          <b className="block font-headline text-base leading-tight">UMKM Finance</b>
-          <small className="text-xs text-fg-muted">Berjalan tanpa internet</small>
-        </div>
+    <aside className={`flex shrink-0 flex-col border-r border-line bg-surface ${collapsed ? 'w-16' : 'w-[248px]'}`}>
+      <div className={`flex items-center gap-3 pb-3 pt-4 ${collapsed ? 'justify-center px-2' : 'px-5'}`}>
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-primary text-on-primary" aria-hidden="true"><DollarSign size={22} /></div>
+        {!collapsed && (
+          <div className="min-w-0">
+            <b className="block font-headline text-base leading-tight">UMKM Finance</b>
+            <small className="text-xs text-fg-muted">Berjalan tanpa internet</small>
+          </div>
+        )}
       </div>
-      <nav aria-label="Navigasi utama" className="flex-1 overflow-y-auto px-3 py-2">
+      <nav aria-label="Navigasi utama" className={`min-h-0 flex-1 overflow-y-auto py-2 ${collapsed ? 'px-2' : 'px-3'}`}>
         {NAV_ITEMS.map((item) => {
           const Icon = ICONS[item.id];
           const active = page === item.id;
           return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setPage(item.id)}
-              aria-current={active ? 'page' : undefined}
-              className={`mb-1 flex min-h-[46px] w-full items-center gap-3 rounded-md px-3.5 text-left text-[15px] font-medium transition-colors ${
-                active ? 'bg-primary text-on-primary' : 'text-fg-subtle hover:bg-background hover:text-fg'
-              }`}
-            >
+            <button key={item.id} type="button" onClick={() => setPage(item.id)} aria-current={active ? 'page' : undefined} aria-label={item.label} title={item.label}
+              className={`mb-1 flex min-h-[44px] w-full items-center rounded-md text-left text-[15px] font-medium transition-colors ${collapsed ? 'justify-center' : 'gap-3 px-3.5'} ${
+                active ? 'bg-primary text-on-primary' : 'text-fg-subtle hover:bg-background hover:text-fg'}`}>
               <Icon size={20} aria-hidden="true" />
-              {item.label}
+              {!collapsed && item.label}
             </button>
           );
         })}
       </nav>
-      <div className={`m-3 rounded-md p-3 text-[13px] ${status.tone === 'warn' ? 'bg-status-warning/15 text-status-warning-fg' : status.tone === 'ok' ? 'bg-accent/10 text-fg-subtle' : 'bg-background text-fg-subtle'}`} role="status">
-        <b className="block text-fg">{status.tone === 'warn' ? 'Perlu dicadangkan' : status.tone === 'ok' ? 'Data aman' : 'Belum dicadangkan'}</b>
-        {status.text}
-      </div>
+      {collapsed
+        ? <div role="status" title={`${statusTitle}. ${status.text}`} aria-label={statusTitle} className={`mx-2 mb-2 grid h-10 place-items-center rounded-md ${statusColor}`}><HardDrive size={18} aria-hidden="true" /></div>
+        : (
+          <div className={`mx-3 mb-2 rounded-md p-3 text-[13px] ${statusColor}`} role="status">
+            <b className="block text-fg">{statusTitle}</b>
+            {status.text}
+          </div>
+        )}
       {lockEnabled && (
-        <button type="button" onClick={() => { void call('auth:lock').then(() => useLock.setState({ locked: true })); }}
-          className="mx-3 mb-3 flex min-h-[44px] items-center gap-2 rounded-md border border-line px-3.5 text-sm font-semibold hover:border-fg"><Lock size={16} aria-hidden="true" />Kunci aplikasi</button>
+        <button type="button" onClick={() => { void call('auth:lock').then(() => useLock.setState({ locked: true })); }} aria-label="Kunci aplikasi" title="Kunci aplikasi"
+          className={`mb-2 flex min-h-[44px] items-center rounded-md border border-line text-sm font-semibold hover:border-fg ${collapsed ? 'mx-2 justify-center' : 'mx-3 gap-2 px-3.5'}`}>
+          <Lock size={16} aria-hidden="true" />{!collapsed && 'Kunci aplikasi'}
+        </button>
       )}
+      <button type="button" onClick={toggle} aria-label={collapsed ? 'Perluas menu' : 'Ciutkan menu'} title={collapsed ? 'Perluas menu' : 'Ciutkan menu'}
+        className={`mb-3 flex min-h-[40px] items-center rounded-md text-sm text-fg-muted hover:bg-background hover:text-fg ${collapsed ? 'mx-2 justify-center' : 'mx-3 gap-2 px-3.5'}`}>
+        {collapsed ? <ChevronsRight size={18} aria-hidden="true" /> : <><ChevronsLeft size={18} aria-hidden="true" />Ciutkan menu</>}
+      </button>
     </aside>
   );
 }

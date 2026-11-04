@@ -2,7 +2,7 @@ import type Database from 'better-sqlite3';
 import { requireCtx } from '../context';
 import type { Services } from '../services/container';
 import { documentFileName, renderDocumentHtml } from '../services/print/document-html';
-import { renderPdf, sendToPrinter, type PrintWindowDeps } from '../services/print/document-printer';
+import { renderPdf, type PrintWindowDeps } from '../services/print/document-printer';
 import { todayLocal } from '../utils/clock';
 import type { Register } from './router';
 
@@ -38,12 +38,11 @@ export function registerBilling(register: Register, s: Services, db: Database.Da
   register('attention:list', () => s.aging.listAttention(refreshed(), todayLocal()));
 
   if (printDeps) {
-    register('billing:print', async (i) => {
+    register('billing:pdf', async (i) => {
       const c = ctx();
       const detail = i.kind === 'INVOICE' ? s.invoices.get(c, i.id) : s.bills.get(c, i.id);
       const header = s.business.getHeader() ?? { name: 'Usaha', address: null, phone: null, email: null, logoDataUrl: null };
       const html = renderDocumentHtml(i.kind, detail, header);
-      if (i.mode === 'print') return { done: await sendToPrinter(printDeps, html) };
       const path = await printDeps.showSaveDialog(documentFileName(i.kind, detail.number));
       if (!path) return { done: false };
       await printDeps.writeFile(path, await renderPdf(printDeps, html));

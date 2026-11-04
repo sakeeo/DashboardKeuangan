@@ -1,5 +1,7 @@
 # Cetak Invoice dan Tagihan Pemasok Implementation Plan
 
+> **Revisi:** mode cetak ke printer dibatalkan. Fitur ini hanya Simpan PDF. Kanal IPC jadi `billing:pdf` `{ kind, id }`, tanpa `mode`, tanpa `webContents.print()`, tanpa tombol Cetak. Bagian di bawah yang menyebut cetak ke printer sudah tidak berlaku.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Pengguna bisa menyimpan PDF atau mencetak ke printer untuk invoice ke pelanggan dan tagihan dari pemasok dari halaman Tagihan.

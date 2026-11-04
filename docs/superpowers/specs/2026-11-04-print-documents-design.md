@@ -1,5 +1,7 @@
 # Cetak Invoice dan Tagihan Pemasok: Rancangan
 
+> **Revisi:** mode cetak ke printer dibatalkan. Fitur ini hanya Simpan PDF. Kanal IPC jadi `billing:pdf` `{ kind, id }`, tanpa `mode`, tanpa `webContents.print()`, tanpa tombol Cetak. Bagian di bawah yang menyebut cetak ke printer sudah tidak berlaku.
+
 Tanggal: 2026-11-04. Status: disetujui, menunggu rencana implementasi.
 
 ## Tujuan

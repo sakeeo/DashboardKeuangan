@@ -17,7 +17,7 @@ const DocFilterSchema = z.object({
 const idOnly = z.object({ id: z.string() });
 const voidInput = z.object({ id: z.string(), reason: z.string().trim().min(1) });
 const docType = z.enum(['INVOICE', 'BILL']);
-const printInput = z.object({ kind: docType, id: z.string(), mode: z.enum(['pdf', 'print']) });
+const pdfInput = z.object({ kind: docType, id: z.string() });
 
 export const billingApi = {
   'party:list': out<PartyRow[]>()(z.object({ role: z.enum(['CUSTOMER', 'VENDOR']).optional(), q: z.string().optional(), includeInactive: z.boolean().optional() }).optional()),
@@ -35,7 +35,7 @@ export const billingApi = {
   'settlement:pay': out<{ settlementId: string; journalId: string; newStatus: string; remaining: number }>()(PaySchema),
   'settlement:list': out<SettlementRow[]>()(z.object({ documentType: docType, documentId: z.string() })),
   'settlement:reverse': out<null>()(voidInput),
-  'billing:print': out<{ done: boolean; filePath?: string }>()(printInput),
+  'billing:pdf': out<{ done: boolean; filePath?: string }>()(pdfInput),
   'aging:get': out<AgingReport>()(z.object({ type: docType, asOf: IsoDateSchema.optional() })),
   'attention:list': out<AttentionItem[]>()(z.undefined())
 };

@@ -43,7 +43,7 @@ export function BillsPage() {
     { key: 'due', header: 'Jatuh tempo', sortable: true, width: '230px', sortValue: (r) => r.dueDate, cell: (r) => (isOpen(r) ? describeDue(r.dueDate, today) : `Jatuh tempo ${r.dueDate}`) },
     { key: 'status', header: 'Status', width: '140px', cell: (r) => <StatusBadge tone={statusTone(r.status)}>{statusLabel(r.status)}</StatusBadge> },
     { key: 'amount', header: 'Sisa', sortable: true, align: 'right', width: '160px', sortValue: (r) => (isOpen(r) ? r.outstanding : r.total), cell: (r) => formatIDR(isOpen(r) ? r.outstanding : r.total) },
-    { key: 'action', header: 'Aksi', width: '330px', cell: (r) => (
+    { key: 'action', header: 'Aksi', width: '230px', cell: (r) => (
       <div className="flex items-center gap-2">
         {isOpen(r) ? <button type="button" onClick={() => setPayDoc({ id: r.id, type: isInvoice ? 'INVOICE' : 'BILL', number: r.number, partyName: r.partyName, outstanding: r.outstanding })}
           className="rounded-md bg-primary px-3 py-1 text-sm font-semibold text-on-primary hover:bg-primary-hover">{isInvoice ? 'Tandai Lunas' : 'Bayar Sekarang'}</button> : null}

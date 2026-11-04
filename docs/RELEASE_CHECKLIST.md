@@ -17,7 +17,7 @@ Syarat awal otomatis (sudah dijalankan di pengembangan): `npm run build:win` men
 | ☐ | Cadangan rusak ditolak | Pulihkan dari berkas teks apa pun yang diganti nama menjadi `.db` | Pesan "tidak valid atau rusak"; data tidak berubah | |
 | ☐ | Kunci aplikasi | Pengaturan → aktifkan PIN, tutup, buka lagi; coba PIN salah 5 kali | Layar kunci muncul; PIN benar membuka; 5 salah menahan 30 detik | |
 | ☐ | Ekspor laporan | Laporan → Simpan Excel dan Simpan PDF untuk Laba Rugi | Berkas terbuka di Excel dan pembaca PDF; angka sama dengan layar | |
-| ☐ | Cetak invoice | Tagihan → Tagihan ke pelanggan → PDF lalu Cetak pada satu baris; ulangi di tab Tagihan dari pemasok | PDF terbuka dengan kop, item, total benar; dialog printer muncul dan kertas keluar; batal di dialog tidak menampilkan notifikasi | |
+| ☐ | PDF invoice | Tagihan → Tagihan ke pelanggan → PDF pada satu baris; ulangi di tab Tagihan dari pemasok | PDF terbuka dengan kop, item, total benar; batal di dialog simpan tidak menampilkan notifikasi | |
 | ☐ | Hapus pemasangan | Uninstall dari Settings Windows | Aplikasi hilang; folder `%APPDATA%\KasFlow` tetap ada | |
 | ☐ | Pasang ulang | Pasang installer lagi | Data lama muncul kembali tanpa onboarding | |
 | ☐ | Tema | Pengaturan → pilih Terang, Gelap, Ikuti perangkat; buka semua halaman di tiap tema | Teks dan tombol terbaca jelas di semua halaman; pilihan bertahan setelah aplikasi ditutup dan dibuka lagi | |

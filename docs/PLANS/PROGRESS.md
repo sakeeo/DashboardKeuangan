@@ -68,8 +68,8 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] Gate T7 — vitest dashboard+perf+copy 8 lulus (10.000 jurnal < 500 ms), typecheck bersih
 
 ## T8 Keamanan, Backup, Rilis
-- [ ] T8.1 BackupService.create
-- [ ] T8.2 Verifikasi + pemulihan
+- [x] T8.1 BackupService.create — b0f96ca — vitest tests/backup/backup.test.ts — 5 lulus
+- [x] T8.2 Verifikasi + pemulihan — 1ae8a1c — vitest tests/backup/restore.test.ts — 8 lulus
 - [ ] T8.3 Cadangan otomatis
 - [ ] T8.4 Kunci aplikasi
 - [ ] T8.5 Uji crash

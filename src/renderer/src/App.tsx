@@ -4,6 +4,7 @@ import { Sidebar } from '@renderer/components/layout/Sidebar';
 import { Toast } from '@renderer/components/shared/Toast';
 import { QuickEntryModal } from '@renderer/components/transactions/QuickEntryModal';
 import { AssetsPage } from '@renderer/pages/AssetsPage';
+import { BackupPage } from '@renderer/pages/BackupPage';
 import { BillsPage } from '@renderer/pages/BillsPage';
 import { CashPage } from '@renderer/pages/CashPage';
 import { DashboardPage } from '@renderer/pages/DashboardPage';
@@ -22,7 +23,7 @@ export function App() {
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header />
-        {page === 'dashboard' ? <DashboardPage /> : page === 'settings' ? <HealthPage /> : page === 'transactions' ? <TransactionsPage /> : page === 'bills' ? <BillsPage /> : page === 'cash' ? <CashPage /> : page === 'assets' ? <AssetsPage /> : page === 'reports' ? <ReportsPage /> : <PlaceholderPage label={label} />}
+        {page === 'dashboard' ? <DashboardPage /> : page === 'settings' ? <HealthPage /> : page === 'transactions' ? <TransactionsPage /> : page === 'bills' ? <BillsPage /> : page === 'cash' ? <CashPage /> : page === 'assets' ? <AssetsPage /> : page === 'reports' ? <ReportsPage /> : page === 'backup' ? <BackupPage /> : <PlaceholderPage label={label} />}
       </div>
       <QuickEntryModal />
       <Toast />

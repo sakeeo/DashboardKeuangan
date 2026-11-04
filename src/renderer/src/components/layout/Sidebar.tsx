@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react';
 import { ArrowLeftRight, BarChart3, FileText, HardDrive, Home, Package, Settings, Wallet, DollarSign, type LucideIcon } from 'lucide-react';
+import { call } from '@renderer/lib/api';
+import { backupStatus } from '@renderer/lib/backup-copy';
 import { NAV_ITEMS, useNav, type PageId } from '@renderer/stores/nav';
 
 const ICONS: Record<PageId, LucideIcon> = {
@@ -8,6 +11,15 @@ const ICONS: Record<PageId, LucideIcon> = {
 
 export function Sidebar() {
   const { page, setPage } = useNav();
+  const [status, setStatus] = useState(backupStatus(null, new Date()));
+
+  useEffect(() => {
+    void call('backup:list').then((rows) => {
+      const last = Array.isArray(rows) ? rows.find((r) => r.status === 'SUCCESS') : undefined;
+      setStatus(backupStatus(last ? new Date(`${last.createdAt.replace(' ', 'T')}Z`) : null, new Date()));
+    }).catch(() => undefined);
+  }, [page]);
+
   return (
     <aside className="flex w-[248px] shrink-0 flex-col border-r border-slate-border bg-surface">
       <div className="flex items-center gap-3 px-5 pb-4 pt-5">
@@ -39,8 +51,9 @@ export function Sidebar() {
           );
         })}
       </nav>
-      <div className="border-t border-slate-divider p-4 text-[13px] text-slate-subtle" role="status">
-        <b className="block text-navy">Data aman</b>Tersimpan di komputer ini
+      <div className={`m-3 rounded-md p-3 text-[13px] ${status.tone === 'warn' ? 'bg-status-warning/15 text-[#B45309]' : status.tone === 'ok' ? 'bg-sage/10 text-slate-subtle' : 'bg-background text-slate-subtle'}`} role="status">
+        <b className="block text-navy">{status.tone === 'warn' ? 'Perlu dicadangkan' : status.tone === 'ok' ? 'Data aman' : 'Belum dicadangkan'}</b>
+        {status.text}
       </div>
     </aside>
   );

@@ -1,9 +1,10 @@
 import { app, BrowserWindow, dialog, ipcMain } from 'electron';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type Database from 'better-sqlite3';
-import { openDatabase } from './database/connection';
-import { runMigrations } from './database/migrator';
+import { currentCtx } from './context';
+import { DbHolder } from './database/holder';
+import { listMigrations, runMigrations } from './database/migrator';
+import { registerBackup } from './ipc/backup.ipc';
 import { registerBilling } from './ipc/billing.ipc';
 import { registerCash } from './ipc/cash.ipc';
 import { registerDashboard } from './ipc/dashboard.ipc';
@@ -12,8 +13,7 @@ import { registerReports } from './ipc/reports.ipc';
 import { createRouter } from './ipc/router';
 import { registerSystem } from './ipc/system.ipc';
 import { createServices } from './services/container';
-
-let db: Database.Database;
+import { stampNow, todayLocal } from './utils/clock';
 
 function createWindow(): void {
   const win = new BrowserWindow({
@@ -30,8 +30,10 @@ function createWindow(): void {
 }
 
 app.whenReady().then(() => {
-  db = openDatabase(join(app.getPath('userData'), 'umkm_finance.db'));
+  const holder = new DbHolder(join(app.getPath('userData'), 'umkm_finance.db'));
+  const db = holder.db;
   runMigrations(db);
+  const backupDir = join(app.getPath('userData'), 'backups');
   const register = createRouter({ handle: (channel, fn) => ipcMain.handle(channel, fn as never) });
   const services = createServices(db);
   registerSystem(register, db);
@@ -46,6 +48,26 @@ app.whenReady().then(() => {
     },
     writeFile: (path, data) => writeFile(path, data)
   });
+  const { auto } = registerBackup(register, () => db, {
+    holder, backupDir, appMaxVersion: listMigrations().at(-1)?.version ?? 0,
+    showOpenDialog: async () => {
+      const r = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Cadangan database', extensions: ['db'] }] });
+      return r.canceled ? undefined : r.filePaths[0];
+    },
+    relaunch: () => { app.relaunch(); app.exit(0); }
+  });
+
+  // Cadangan senyap maksimal sekali per hari saat aplikasi ditutup (BACKUP_AND_RECOVERY skenario C).
+  let quitting = false;
+  app.on('before-quit', (event) => {
+    if (quitting) return;
+    quitting = true; event.preventDefault();
+    const ctx = currentCtx(db);
+    const run = ctx ? auto.runIfDue(ctx, todayLocal(), stampNow()) : Promise.resolve('SKIPPED');
+    const timeout = new Promise((resolve) => setTimeout(resolve, 10_000));
+    void Promise.race([run, timeout]).catch(() => undefined).finally(() => { holder.close(); app.quit(); });
+  });
+
   createWindow();
 });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

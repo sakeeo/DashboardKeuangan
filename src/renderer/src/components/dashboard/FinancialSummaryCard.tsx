@@ -1,21 +1,29 @@
 import type { ReactNode } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import { Thumb, type ThumbTone } from '@renderer/components/brand/Thumb';
+import { StatusDot } from './StatusDot';
 
 type Tone = 'neutral' | 'positive' | 'negative';
-const VALUE: Record<Tone, string> = { neutral: 'text-fg', positive: 'text-accent-fg', negative: 'text-status-error-fg' };
-const ICON: Record<Tone, string> = { neutral: 'bg-surface-2 text-fg-muted', positive: 'bg-accent/15 text-accent-fg', negative: 'bg-status-error/15 text-status-error-fg' };
+const VALUE: Record<Tone, string> = { neutral: 'text-fg', positive: 'text-status-success-fg', negative: 'text-status-error-fg' };
+const BAR: Record<Tone, string> = { neutral: 'bg-fg-muted', positive: 'bg-status-success', negative: 'bg-status-error' };
 
-interface Props { label: string; value: string; tone?: Tone; icon: LucideIcon; hint?: ReactNode; emphasis?: boolean; ariaLabel?: string }
+interface Props { label: string; value: string; tone?: Tone; thumb: ThumbTone; hint?: ReactNode; bars?: number[]; ariaLabel?: string }
 
-export function FinancialSummaryCard({ label, value, tone = 'neutral', icon: Icon, hint, emphasis = false, ariaLabel }: Props) {
+/** Kartu kecil Design System v2 (bagian 7.3): ubin kecil, angka, dan grafik mini. */
+export function FinancialSummaryCard({ label, value, tone = 'neutral', thumb, hint, bars = [], ariaLabel }: Props) {
+  const max = Math.max(1, ...bars);
   return (
-    <section aria-label={ariaLabel ?? label} className={`min-w-0 rounded-md border bg-surface p-5 ${emphasis ? 'border-accent/50' : 'border-line'}`}>
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[13px] font-medium text-fg-muted">{label}</span>
-        <span aria-hidden="true" className={`grid h-8 w-8 shrink-0 place-items-center rounded-md ${ICON[tone]}`}><Icon size={16} /></span>
+    <section aria-label={ariaLabel ?? label} className="flex min-w-0 flex-col gap-2.5 rounded-xl border border-line bg-surface p-3 shadow-card">
+      <div className="flex items-start gap-2.5">
+        <Thumb tone={thumb} size="sm" />
+        <div className="min-w-0 flex-1"><small className="block text-[11.5px] text-fg-muted">{label}</small><b className={`block truncate font-headline text-lg leading-tight tabular-nums ${VALUE[tone]}`}>{value}</b></div>
+        <StatusDot tone="ok" title={label} />
       </div>
-      <b className={`mt-2 block truncate font-body font-bold tabular-nums ${emphasis ? 'text-[26px]' : 'text-[22px]'} leading-tight ${VALUE[tone]}`}>{value}</b>
-      {hint && <p className="mt-1.5 line-clamp-2 text-[13px] text-fg-muted">{hint}</p>}
+      {(hint || bars.length > 0) && (
+        <div className="mt-auto rounded-lg bg-surface-2 px-3 py-2">
+          {hint && <span className={`block text-[11.5px] text-fg-muted ${bars.length > 0 ? 'mb-1' : ''}`}>{hint}</span>}
+          {bars.length > 0 && <div aria-hidden="true" className="flex h-[26px] items-end gap-0.5">{bars.map((b, i) => <i key={i} style={{ height: `${Math.max(8, (b / max) * 100)}%` }} className={`flex-1 rounded-sm ${BAR[tone]}`} />)}</div>}
+        </div>
+      )}
     </section>
   );
 }

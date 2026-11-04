@@ -106,7 +106,7 @@ export function QuickEntryModal() {
         <div className="flex justify-end gap-3 border-t border-divider px-7 pb-6 pt-4">
           <button type="button" onClick={close} className="min-h-[44px] rounded-md border border-line px-5 font-semibold hover:border-fg">Batal</button>
           <button type="button" disabled={saving} onClick={save}
-            className={`min-h-[44px] max-w-[250px] flex-1 rounded-md px-5 font-semibold text-on-primary disabled:opacity-40 ${isIn ? 'bg-accent hover:bg-accent-hover' : 'bg-primary hover:bg-primary-hover'}`}>Simpan</button>
+            className="min-h-[44px] max-w-[250px] flex-1 rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-40">Simpan</button>
         </div>
     </Modal>
   );

@@ -16,10 +16,10 @@ describe('sidebar', () => {
     expect(defaultCollapsed(1280)).toBe(true);
     expect(defaultCollapsed(1440)).toBe(false);
   });
-  it('Kecilkan menu: lebar 64 px, tombol tetap bernama, pilihan tersimpan', async () => {
+  it('Kecilkan menu: mode ikon saja, tombol tetap bernama, pilihan tersimpan', async () => {
     const { container } = render(<Sidebar />);
     await userEvent.click(screen.getByRole('button', { name: 'Kecilkan menu' }));
-    expect(container.querySelector('aside')!.className).toContain('w-16');
+    expect(container.querySelector('aside')).toHaveAttribute('data-collapsed', 'true');
     expect(screen.getByRole('button', { name: 'Beranda' })).toHaveAttribute('title', 'Beranda');
     expect(localStorage.getItem('umkm.sidebar')).toBe('collapsed');
   });
@@ -27,7 +27,7 @@ describe('sidebar', () => {
     useSidebar.setState({ collapsed: true });
     const { container } = render(<Sidebar />);
     await userEvent.click(screen.getByRole('button', { name: 'Perluas menu' }));
-    expect(container.querySelector('aside')!.className).not.toContain('w-16');
+    expect(container.querySelector('aside')).toHaveAttribute('data-collapsed', 'false');
     expect(localStorage.getItem('umkm.sidebar')).toBe('expanded');
   });
 });

@@ -21,6 +21,8 @@ import { stampNow, todayLocal } from './utils/clock';
 function createWindow(): void {
   const win = new BrowserWindow({
     width: 1280, height: 800, show: false, autoHideMenuBar: true,
+    // Build produksi memakai ikon dari .exe; ikon ini untuk mode pengembangan.
+    ...(app.isPackaged ? {} : { icon: join(app.getAppPath(), 'build/icon.png') }),
     webPreferences: {
       devTools: !app.isPackaged,
       preload: join(__dirname, '../preload/index.js'),

@@ -70,7 +70,7 @@ export function JournalTab() {
         <DataTable caption="Buku jurnal" mode="server" columns={columns} rows={rows} rowKey={(r) => r.id} pageSize="fit" emptyText="Belum ada jurnal."
           server={{ total, page: query?.page ?? 0, sort: query?.sort, search: query?.search ?? '', onChange: setQuery }} />
       </div>
-      <aside className="w-[420px] shrink-0 overflow-y-auto rounded-md border border-line bg-surface p-4">
+      <aside className="w-[420px] shrink-0 overflow-y-auto rounded-xl border border-line bg-surface shadow-card p-4">
         <h3 className="mb-3 text-lg">Jurnal manual</h3>
         <div className="mb-3 flex flex-wrap gap-3">
           <input aria-label="Tanggal jurnal" type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className={input} />
@@ -87,7 +87,7 @@ export function JournalTab() {
         ))}
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" className="font-semibold underline" onClick={() => setForm((f) => ({ ...f, lines: [...f.lines, { accountId: '', debit: 0, credit: 0 }] }))}>+ Baris</button>
-          <span className={sumD === sumC && sumD > 0 ? 'text-accent-fg' : 'text-status-error-fg'}>Debit {formatAmountCell(sumD)} · Kredit {formatAmountCell(sumC)}</span>
+          <span className={sumD === sumC && sumD > 0 ? 'text-status-success-fg' : 'text-status-error-fg'}>Debit {formatAmountCell(sumD)} · Kredit {formatAmountCell(sumC)}</span>
         </div>
         <button type="button" disabled={sumD !== sumC || sumD === 0 || !form.description.trim()} onClick={post} className="mt-3 min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary disabled:opacity-40">Posting jurnal</button>
         {error && <p role="alert" className="mt-3 text-status-error-fg">{error}</p>}

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeftRight, BarChart3, ChevronsLeft, ChevronsRight, FileText, HardDrive, Home, Lock, Package, Settings, Wallet, DollarSign, type LucideIcon } from 'lucide-react';
-import { APP_NAME, CREDIT, TAGLINE } from '@shared/brand';
+import { ArrowLeftRight, BarChart3, ChevronsLeft, ChevronsRight, FileText, HardDrive, Home, Lock, Package, Settings, Wallet, type LucideIcon } from 'lucide-react';
 import { call } from '@renderer/lib/api';
 import { backupStatus } from '@renderer/lib/backup-copy';
 import { useLock } from '@renderer/stores/lock';
@@ -12,6 +11,7 @@ const ICONS: Record<PageId, LucideIcon> = {
   assets: Package, reports: BarChart3, backup: HardDrive, settings: Settings
 };
 
+/** Sidebar teal Design System v2 (bagian 6.1): item berbaris ikon + label, atau ikon saja. */
 export function SidebarNavigation({ variant = 'static' }: { variant?: 'static' | 'drawer' }) {
   const { page, setPage } = useNav();
   const { collapsed: storedCollapsed, toggle, closeDrawer } = useSidebar();
@@ -29,51 +29,45 @@ export function SidebarNavigation({ variant = 'static' }: { variant?: 'static' |
   }, [page]);
 
   const statusTitle = status.tone === 'warn' ? 'Perlu dicadangkan' : status.tone === 'ok' ? 'Data aman' : 'Belum dicadangkan';
-  const statusColor = status.tone === 'warn' ? 'bg-status-warning/15 text-status-warning-fg' : status.tone === 'ok' ? 'bg-accent/10 text-fg-subtle' : 'bg-background text-fg-subtle';
+  const dot = status.tone === 'warn' ? 'bg-status-warning' : status.tone === 'ok' ? 'bg-status-success' : 'bg-side-fg';
+  const shell = drawer
+    ? 'h-full w-72 rounded-r-3xl'
+    : `absolute bottom-5 left-5 top-5 transition-[width] duration-200 ${collapsed ? 'w-[126px] pr-[62px]' : 'w-72 pr-12'} rounded-3xl`;
   return (
-    <aside className={`flex shrink-0 flex-col border-r border-line bg-surface ${collapsed ? 'w-16' : 'w-[236px]'}`}>
-      <div className={`flex items-center gap-3 pb-3 pt-4 ${collapsed ? 'justify-center px-2' : 'px-5'}`}>
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-primary text-on-primary" aria-hidden="true"><DollarSign size={22} /></div>
-        {!collapsed && (
-          <div className="min-w-0">
-            <b className="block truncate font-headline text-lg leading-tight">{APP_NAME}</b>
-            <small className="block text-[11px] leading-tight text-fg-muted">{TAGLINE}</small>
-          </div>
-        )}
-      </div>
-      <nav aria-label="Navigasi utama" className={`min-h-0 flex-1 overflow-y-auto py-2 ${collapsed ? 'px-2' : 'px-3'}`}>
+    <aside data-collapsed={collapsed} className={`side-gradient flex shrink-0 flex-col pb-3 pt-4 text-side-fg ${shell}`}>
+      <nav aria-label="Navigasi utama" className={`min-h-0 flex-1 space-y-2.5 overflow-y-auto py-1 ${collapsed ? 'px-1.5' : 'pl-5 pr-1'}`}>
         {NAV_ITEMS.map((item) => {
           const Icon = ICONS[item.id];
           const active = page === item.id;
           return (
             <button key={item.id} type="button" onClick={() => { setPage(item.id); if (drawer) closeDrawer(); }} aria-current={active ? 'page' : undefined} aria-label={item.label} title={item.label}
-              className={`mb-1.5 flex min-h-[44px] w-full items-center whitespace-nowrap rounded-md text-left text-sm font-medium transition-colors ${collapsed ? 'justify-center' : 'gap-3 px-3'} ${
-                active ? 'bg-primary text-on-primary' : 'text-fg-subtle hover:bg-background hover:text-fg'}`}>
-              <Icon size={20} aria-hidden="true" />
+              className={`group flex min-h-[44px] w-full items-center whitespace-nowrap rounded-md text-left text-[15px] ${collapsed ? 'justify-center' : 'gap-3.5'} ${active ? 'font-bold text-side-on' : 'font-medium hover:text-side-on'}`}>
+              <span aria-hidden="true" className={`grid h-10 w-10 shrink-0 place-items-center rounded-md transition-colors ${active ? 'bg-side-on text-side ring-2 ring-side-on/35' : 'bg-side-tile group-hover:bg-side-tile/70'}`}><Icon size={20} /></span>
               {!collapsed && <span className="truncate">{item.label}</span>}
             </button>
           );
         })}
       </nav>
-      {collapsed
-        ? <div role="status" title={`${statusTitle}. ${status.text}`} aria-label={statusTitle} className={`mx-2 mb-2 grid h-10 place-items-center rounded-md ${statusColor}`}><HardDrive size={18} aria-hidden="true" /></div>
-        : (
-          <div className={`mx-3 mb-2 rounded-md p-3 text-[13px] ${statusColor}`} role="status">
-            <b className="block text-fg">{statusTitle}</b>
-            {status.text}
-          </div>
+      <div className={`border-t border-side-fg/15 pt-3 ${collapsed ? 'px-1.5' : 'pl-5 pr-1'}`}>
+        {collapsed
+          ? <div role="status" title={`${statusTitle}. ${status.text}`} aria-label={statusTitle} className="mb-2 grid h-10 place-items-center"><span className={`h-2 w-2 rounded-full ${dot}`} /></div>
+          : (
+            <div className="mb-2 rounded-md bg-side-tile/60 p-3 text-[13px]" role="status">
+              <b className="flex items-center gap-1.5 text-side-on"><span aria-hidden="true" className={`h-2 w-2 rounded-full ${dot}`} />{statusTitle}</b>
+              {status.text}
+            </div>
+          )}
+        {lockEnabled && (
+          <button type="button" onClick={() => { void call('auth:lock').then(() => useLock.setState({ locked: true })); }} aria-label="Kunci aplikasi" title="Kunci aplikasi"
+            className={`mb-2 flex min-h-[40px] w-full items-center rounded-md border border-side-fg/30 text-sm font-semibold hover:bg-side-tile ${collapsed ? 'justify-center' : 'gap-2 px-3.5'}`}>
+            <Lock size={16} aria-hidden="true" />{!collapsed && 'Kunci aplikasi'}
+          </button>
         )}
-      {lockEnabled && (
-        <button type="button" onClick={() => { void call('auth:lock').then(() => useLock.setState({ locked: true })); }} aria-label="Kunci aplikasi" title="Kunci aplikasi"
-          className={`mb-2 flex min-h-[44px] items-center rounded-md border border-line text-sm font-semibold hover:border-fg ${collapsed ? 'mx-2 justify-center' : 'mx-3 gap-2 px-3.5'}`}>
-          <Lock size={16} aria-hidden="true" />{!collapsed && 'Kunci aplikasi'}
-        </button>
-      )}
-      {!drawer && <button type="button" onClick={toggle} aria-label={collapsed ? 'Perluas menu' : 'Kecilkan menu'} title={collapsed ? 'Perluas menu' : 'Kecilkan menu'}
-        className={`mb-3 flex min-h-[40px] items-center rounded-md text-sm text-fg-muted hover:bg-background hover:text-fg ${collapsed ? 'mx-2 justify-center' : 'mx-3 gap-2 px-3.5'}`}>
-        {collapsed ? <ChevronsRight size={18} aria-hidden="true" /> : <><ChevronsLeft size={18} aria-hidden="true" />Kecilkan menu</>}
-      </button>}
-      {!collapsed && <p className="px-5 pb-3 text-[11px] text-fg-muted">{CREDIT}</p>}
+        {!drawer && <button type="button" onClick={toggle} aria-label={collapsed ? 'Perluas menu' : 'Kecilkan menu'} title={collapsed ? 'Perluas menu' : 'Kecilkan menu'}
+          className={`flex min-h-[36px] w-full items-center rounded-md text-sm hover:text-side-on ${collapsed ? 'justify-center' : 'gap-2 px-3.5'}`}>
+          {collapsed ? <ChevronsRight size={18} aria-hidden="true" /> : <><ChevronsLeft size={18} aria-hidden="true" />Kecilkan menu</>}
+        </button>}
+      </div>
     </aside>
   );
 }

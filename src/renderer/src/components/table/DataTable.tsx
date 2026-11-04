@@ -69,7 +69,7 @@ export function DataTable<T>(p: DataTableProps<T>) {
   const showSearch = !!p.searchText || isServer;
   const btn = 'min-h-[36px] rounded-md border border-line bg-surface px-3 text-sm font-semibold hover:border-fg disabled:cursor-not-allowed disabled:opacity-40';
   return (
-    <div ref={fit.ref} className="flex h-full min-h-[360px] flex-col rounded-md border border-line bg-surface">
+    <div ref={fit.ref} className="flex h-full min-h-[360px] flex-col rounded-xl border border-line bg-surface shadow-card">
       {(showSearch || p.toolbar) && (
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-divider px-4 py-3">
           {showSearch ? <input aria-label="Cari" placeholder="Cari…" value={search} onChange={(e) => onSearch(e.target.value)}
@@ -81,7 +81,7 @@ export function DataTable<T>(p: DataTableProps<T>) {
         <table aria-busy={p.loading ? 'true' : undefined} className="w-full table-fixed text-sm">
           <caption className="sr-only">{p.caption}</caption>
           <thead className="sticky top-0 z-10">
-            <tr className="h-10 bg-background text-left">
+            <tr className="h-10 bg-surface-2 text-left">
               {p.columns.map((c) => {
                 const active = sort?.key === c.key;
                 return (
@@ -122,7 +122,7 @@ export function DataTable<T>(p: DataTableProps<T>) {
         </table>
       </div>
       {p.footer && p.footer.length > 0 && (
-        <table data-testid="report-footer" className="w-full shrink-0 table-fixed border-t border-line bg-background text-sm font-semibold">
+        <table data-testid="report-footer" className="w-full shrink-0 table-fixed border-t border-line bg-surface-2 text-sm font-semibold">
           <tbody>
             {p.footer.map((cells, i) => (
               <tr key={i} className="h-10">

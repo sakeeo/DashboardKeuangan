@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import type { FinancialAccountRow } from '@main/services/financial-account.service';
-import { Banknote, Landmark, Smartphone, Wallet } from 'lucide-react';
 import { FinancialSummaryCard } from '@renderer/components/dashboard/FinancialSummaryCard';
 import { EquityModal } from '@renderer/components/cash/EquityModal';
 import { PageContainer } from '@renderer/components/layout/PageContainer';
@@ -46,10 +45,10 @@ export function CashPage() {
     <PageContainer title="Kas & Rekening" subtitle="Saldo uang tunai, bank, dan dompet digital" fit>
       <div className="flex h-full min-h-0 flex-col gap-3">
       <div className="grid shrink-0 grid-cols-2 gap-4 lg:grid-cols-4">
-        <FinancialSummaryCard label="Total Uang" value={formatIDR(total)} icon={Wallet} emphasis hint={`${rows.length} kas dan rekening`} />
-        <FinancialSummaryCard label="Uang Tunai" value={formatIDR(sum('CASH'))} icon={Banknote} />
-        <FinancialSummaryCard label="Rekening Bank" value={formatIDR(sum('BANK'))} icon={Landmark} />
-        <FinancialSummaryCard label="Dompet Digital" value={formatIDR(sum('EWALLET'))} icon={Smartphone} />
+        <FinancialSummaryCard label="Total Uang" value={formatIDR(total)} thumb="blue" hint={`${rows.length} kas dan rekening`} />
+        <FinancialSummaryCard label="Uang Tunai" value={formatIDR(sum('CASH'))} thumb="green" />
+        <FinancialSummaryCard label="Rekening Bank" value={formatIDR(sum('BANK'))} thumb="teal" />
+        <FinancialSummaryCard label="Dompet Digital" value={formatIDR(sum('EWALLET'))} thumb="orange" />
       </div>
       <div className="flex min-h-0 flex-1 gap-4">
         <div className="min-w-0 flex-1">
@@ -61,7 +60,7 @@ export function CashPage() {
           <button type="button" className={btn} onClick={() => setEquity('drawing')}>Ambil Uang Pribadi</button>
           <button type="button" className={btn} onClick={() => setAdding((v) => !v)}>Tambah rekening</button>
           {adding && (
-            <div className="rounded-md border border-line bg-surface p-4">
+            <div className="rounded-xl border border-line bg-surface shadow-card p-4">
               <label htmlFor="fa-name" className="mb-2 block text-[15px] font-semibold">Nama rekening</label>
               <input id="fa-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Contoh: BRI atau OVO" className="mb-3 min-h-[44px] w-full rounded-md border border-line px-3" />
               <div className="mb-3"><ChipGroup ariaLabel="Jenis rekening" items={[{ value: 'CASH', label: 'Uang tunai' }, { value: 'BANK', label: 'Rekening bank' }, { value: 'EWALLET', label: 'Dompet digital' }]} value={kind} onChange={setKind} /></div>

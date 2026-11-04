@@ -1,25 +1,39 @@
+/* Design System v2 "Glass Teal" (docs/DESIGN_SYSTEM_V2.md). Satu-satunya tempat warna boleh ditulis. */
 :root {
   color-scheme: light;
-  /* Palet: FF933E (oranye), FFCB56 (kuning), FFE9A9 (krem), 73A5CA (biru) */
-  --c-background: 255 249 232; --c-surface: 255 253 246; --c-surface-2: 255 241 207;
-  --c-line: 237 218 160; --c-divider: 250 236 196;
-  --c-fg: 52 36 14; --c-fg-muted: 110 84 40; --c-fg-subtle: 88 64 28;
-  --c-primary: 255 147 62; --c-primary-hover: 240 125 30; --c-on-primary: 52 30 6;
-  --c-hero: 255 203 86; --c-on-hero: 52 36 14;
-  --c-accent: 115 165 202; --c-accent-hover: 90 143 186; --c-on-accent: 28 44 60; --c-accent-fg: 38 92 135;
-  --c-success: 34 197 94; --c-warning: 255 203 86; --c-error: 239 68 68; --c-info: 115 165 202;
-  --c-success-fg: 22 101 52; --c-warning-fg: 133 77 14; --c-error-fg: 185 28 28; --c-info-fg: 38 92 135;
-  --c-scrim: 40 25 5;
+  --c-background: 228 239 244; --c-surface: 255 255 255; --c-surface-2: 242 247 249;
+  --c-line: 211 220 225; --c-divider: 230 236 239;
+  --c-fg: 36 52 59; --c-fg-muted: 92 109 117; --c-fg-subtle: 66 83 91;
+  --c-primary: 15 74 90; --c-primary-hover: 10 60 74; --c-on-primary: 255 255 255;
+  --c-hero: 205 238 250; --c-on-hero: 36 52 59;
+  --c-accent: 43 184 232; --c-accent-hover: 30 160 210; --c-on-accent: 6 36 46; --c-accent-fg: 23 98 127;
+  --c-success: 61 181 145; --c-warning: 247 200 115; --c-error: 229 99 91; --c-info: 43 184 232;
+  --c-success-fg: 16 121 90; --c-warning-fg: 138 90 7; --c-error-fg: 190 52 44; --c-info-fg: 23 98 127;
+  --c-scrim: 4 20 26;
+  /* shell */
+  --c-side: 14 76 92; --c-side-2: 10 60 74; --c-side-tile: 23 96 111; --c-side-fg: 213 232 236; --c-side-on: 255 255 255;
+  --c-ctl: 205 223 231; --c-ctl-fg: 43 93 108;
+  --c-frame-a: 18 79 97; --c-frame-b: 43 184 232;
+  --c-page-a: 228 239 244; --c-page-b: 233 233 246; --c-page-c: 243 235 231;
+  --c-glass-a: 247 249 248; --c-glass-b: 222 236 245; --c-glass-c: 229 230 246; --c-glass-line: 255 255 255;
+  /* logo (sama di kedua tema) */
+  --c-logo-a: 20 102 122; --c-logo-b: 10 60 74; --c-logo-ring: 14 76 92; --c-logo-c1: 61 181 145; --c-logo-c2: 43 184 232; --c-logo-arrow: 255 255 255;
 }
 [data-theme='dark'] {
   color-scheme: dark;
-  --c-background: 30 23 14; --c-surface: 42 33 21; --c-surface-2: 58 46 29;
-  --c-line: 82 66 42; --c-divider: 58 46 29;
-  --c-fg: 255 244 220; --c-fg-muted: 207 190 150; --c-fg-subtle: 230 215 180;
-  --c-primary: 255 147 62; --c-primary-hover: 255 170 100; --c-on-primary: 40 22 4;
-  --c-hero: 255 203 86; --c-on-hero: 52 36 14;
-  --c-accent: 115 165 202; --c-accent-hover: 150 190 220; --c-on-accent: 20 35 50; --c-accent-fg: 150 190 220;
-  --c-success: 34 197 94; --c-warning: 255 203 86; --c-error: 248 113 113; --c-info: 115 165 202;
-  --c-success-fg: 74 222 128; --c-warning-fg: 255 203 86; --c-error-fg: 248 113 113; --c-info-fg: 150 190 220;
+  --c-background: 10 31 39; --c-surface: 18 54 66; --c-surface-2: 14 44 55;
+  --c-line: 35 80 94; --c-divider: 31 69 83;
+  --c-fg: 234 244 246; --c-fg-muted: 165 189 197; --c-fg-subtle: 200 220 226;
+  --c-primary: 43 184 232; --c-primary-hover: 78 200 240; --c-on-primary: 6 36 46;
+  --c-hero: 21 78 99; --c-on-hero: 234 244 246;
+  --c-accent: 43 184 232; --c-accent-hover: 78 200 240; --c-on-accent: 6 36 46; --c-accent-fg: 169 227 247;
+  --c-success: 61 181 145; --c-warning: 247 200 115; --c-error: 229 99 91; --c-info: 43 184 232;
+  --c-success-fg: 111 221 185; --c-warning-fg: 247 200 115; --c-error-fg: 245 154 147; --c-info-fg: 169 227 247;
   --c-scrim: 0 0 0;
+  --c-side: 7 48 59; --c-side-2: 5 38 48; --c-side-tile: 16 80 95; --c-side-fg: 188 214 220; --c-side-on: 255 255 255;
+  --c-ctl: 33 74 88; --c-ctl-fg: 189 227 238;
+  --c-frame-a: 23 100 122; --c-frame-b: 43 184 232;
+  --c-page-a: 10 31 39; --c-page-b: 16 34 47; --c-page-c: 20 33 42;
+  --c-glass-a: 15 44 54; --c-glass-b: 13 48 62; --c-glass-c: 24 40 66; --c-glass-line: 80 140 160;
+  --c-logo-a: 20 102 122; --c-logo-b: 10 60 74; --c-logo-ring: 14 76 92; --c-logo-c1: 61 181 145; --c-logo-c2: 43 184 232; --c-logo-arrow: 255 255 255;
 }

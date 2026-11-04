@@ -75,19 +75,19 @@ export function TransactionsPage() {
     { key: 'amount', header: 'Jumlah', sortable: true, align: 'right', width: '160px', cell: (r) => {
       const inc = r.type === 'INCOME' || r.type === 'CAPITAL'; const out = r.type === 'EXPENSE' || r.type === 'DRAWING';
       const text = inc ? formatIDR(r.amount, { showSign: true }) : out ? formatIDR(-r.amount) : formatIDR(r.amount);
-      const color = r.status === 'REVERSED' ? 'text-fg-muted line-through' : inc ? 'text-accent-fg' : out ? 'text-status-error-fg' : 'text-fg';
+      const color = r.status === 'REVERSED' ? 'text-fg-muted line-through' : inc ? 'text-status-success-fg' : out ? 'text-status-error-fg' : 'text-fg';
       return <span className={color}>{text}</span>;
     } },
     { key: 'action', header: 'Aksi', width: '150px', cell: (r) => (r.status !== 'REVERSED' && r.type !== 'OPENING_BALANCE'
       ? <button type="button" onClick={() => { setToCancel(r); setReason(''); setCancelError(null); }} className="text-sm font-semibold text-fg-subtle underline hover:text-fg">Batalkan catatan</button> : null) }
   ];
 
-  const big = 'min-h-[44px] rounded-md px-5 text-[15px] font-semibold';
+  const big = 'flex h-9 items-center gap-1.5 whitespace-nowrap rounded-md px-3.5 text-[11.5px] font-bold uppercase tracking-[0.04em]';
   const actions = (
-    <div className="flex gap-3">
-      <button type="button" onClick={() => openQuickEntry('in')} className={`${big} bg-accent text-on-accent hover:bg-accent-hover`}>Catat Uang Masuk</button>
-      <button type="button" onClick={() => openQuickEntry('out')} className={`${big} border border-line bg-surface hover:border-fg`}>Catat Uang Keluar</button>
-      <button type="button" onClick={() => setTransferOpen(true)} className={`${big} border border-line bg-surface hover:border-fg`}>Pindah Uang</button>
+    <div className="flex gap-2">
+      <button type="button" onClick={() => openQuickEntry('in')} className={`${big} bg-primary text-on-primary hover:bg-primary-hover`}>Catat Uang Masuk</button>
+      <button type="button" onClick={() => openQuickEntry('out')} className={`${big} bg-ctl text-ctl-fg hover:brightness-95`}>Catat Uang Keluar</button>
+      <button type="button" onClick={() => setTransferOpen(true)} className={`${big} bg-ctl text-ctl-fg hover:brightness-95`}>Pindah Uang</button>
     </div>
   );
   const toolbar = (
@@ -101,7 +101,7 @@ export function TransactionsPage() {
     <PageContainer title="Uang Masuk & Keluar" subtitle="Semua catatan uang masuk, keluar, dan pindah uang" actions={actions} fit>
       <DataTable caption="Daftar catatan" mode="server" columns={columns} rows={rows} rowKey={(r) => r.id} pageSize="fit"
         emptyText="Belum ada catatan. Mulai dengan mencatat uang masuk atau uang keluar." toolbar={toolbar}
-        emptyAction={<button type="button" onClick={() => openQuickEntry('in')} className="min-h-[40px] rounded-md bg-accent px-4 font-semibold text-on-accent hover:bg-accent-hover">Catat uang masuk pertama</button>}
+        emptyAction={<button type="button" onClick={() => openQuickEntry('in')} className="min-h-[40px] rounded-md bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover">Catat uang masuk pertama</button>}
         server={{ total, page: query?.page ?? 0, sort: query?.sort, search: query?.search ?? '', onChange: setQuery }} />
       <TransferModal open={transferOpen} onClose={() => setTransferOpen(false)} />
       <ConfirmDialog open={!!toCancel} title="Batalkan catatan ini?" confirmLabel="Ya, batalkan" onConfirm={confirmCancel}

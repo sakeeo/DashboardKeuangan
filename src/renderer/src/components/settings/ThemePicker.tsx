@@ -9,7 +9,7 @@ export function ThemePicker() {
   const pref = useTheme((s) => s.pref);
   const setPref = useTheme((s) => s.setPref);
   return (
-    <section aria-labelledby="theme-t" className="rounded-md border border-line bg-surface p-5">
+    <section aria-labelledby="theme-t" className="rounded-xl border border-line bg-surface shadow-card p-5">
       <h2 id="theme-t" className="text-lg">Tampilan</h2>
       <p className="mb-4 text-sm text-fg-muted">Pilih tema terang atau gelap. Pilihan disimpan di perangkat ini.</p>
       <ChipGroup ariaLabel="Tema tampilan" items={ITEMS} value={pref} onChange={setPref} />

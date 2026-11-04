@@ -37,7 +37,7 @@ Rencana ini menggantikan `P.1.md`–`P.8.md` (sudah dihapus; riwayatnya ada di g
 - Semua laporan dan dashboard dihitung dari jurnal, tidak pernah dari tabel `transactions`/`invoices`/`bills`.
 - Target kinerja: laporan L/R & Neraca untuk 10.000 jurnal < 500 ms; render transaksi < 100 ms; cold start < 2,5 s.
 - Cakupan tes minimal 95% line pada `src/main/services/accounting/**`.
-- Desain visual: `docs/DESIGN_SYSTEM.md` (token) dan `docs/mockups/dashboard2.html` (acuan tata letak + bahasa owner).
+- Desain visual: `docs/DESIGN_SYSTEM_V2.md` (satu-satunya aturan tampilan) dan `docs/mockups/dashboard6-glass.html` (rujukan visual).
 
 ---
 

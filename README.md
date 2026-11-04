@@ -54,7 +54,7 @@ Seluruh dokumen spesifikasi teknis dan rencana implementasi tersimpan rapi di da
 | [**`docs/PRD.md`**](./docs/PRD.md) | **Product Requirements Document**: Visi produk, profil persona, modul fungsional, NFR, alur pengguna, dan acceptance criteria. |
 | [**`docs/ARCHITECTURE.md`**](./docs/ARCHITECTURE.md) | **Arsitektur Sistem**: Desain Modular Monolith, isolasi proses Electron, Single Source of Truth, klasifikasi aktivitas arus kas, dan diagram sekuens. |
 | [**`docs/DATABASES.md`**](./docs/DATABASES.md) | **Spesifikasi Basis Data**: Skema DDL SQLite lengkap 17 tabel, konfigurasi PRAGMA WAL, ERD Mermaid, indeks performa, dan seed data COA SAK EMKM. |
-| [**`docs/DESIGN_SYSTEM.md`**](./docs/DESIGN_SYSTEM.md) | **Sistem Desain UI/UX**: Palet warna semantik finansial, tipografi angka monospaced (`tabular-nums`), format mata uang IDR terpusat, dan pintasan keyboard desktop. |
+| [**`docs/DESIGN_SYSTEM_V2.md`**](./docs/DESIGN_SYSTEM_V2.md) | **Design System v2 "Glass Teal"**: satu-satunya aturan tampilan (token warna terang/gelap, tipografi, radius, shell, komponen, larangan). Rujukan visual: `docs/mockups/dashboard6-glass.html`. |
 | [**`docs/ROADMAP.md`**](./docs/ROADMAP.md) | **Peta Jalan Pengembangan**: Rincian 3 Milestone (M1: Accounting Engine, M2: Business Operations, M3: Reporting & Release). |
 | [**`docs/SECURITY.md`**](./docs/SECURITY.md) | **Keamanan & Privasi**: Proteksi isolasi Electron, validasi IPC dengan Zod, parameterised queries, hashing password, dan proteksi Full Offline. |
 | [**`docs/TESTING.md`**](./docs/TESTING.md) | **Strategi Pengujian**: 8 Invarian matematika akuntansi wajib uji, pengujian unit mesin akuntansi dengan SQLite *in-memory*, dan skenario uji regresi. |

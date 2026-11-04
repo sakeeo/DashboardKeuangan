@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { APP_NAME, CREDIT, TAGLINE } from '@shared/brand';
+import { BrandLogo } from '@renderer/components/brand/BrandLogo';
 import { call } from '@renderer/lib/api';
 import type { AppError } from '@shared/errors';
 
@@ -19,8 +20,8 @@ export function LockScreen({ onUnlocked }: { onUnlocked: () => void }) {
 
   return (
     <main className="grid min-h-screen place-items-center p-8">
-      <form onSubmit={submit} className="w-full max-w-[400px] rounded-md border border-line bg-surface p-8 shadow-md">
-        <b className="font-headline text-lg">{APP_NAME}</b>
+      <form onSubmit={submit} className="w-full max-w-[400px] rounded-2xl border border-line bg-surface p-8 shadow-lg">
+        <div className="mb-3 flex items-center gap-3"><BrandLogo size={36} /><b className="font-headline text-lg">{APP_NAME}</b></div>
         <h1 className="mb-1 text-[26px]">Aplikasi terkunci</h1>
         <p className="mb-6 text-fg-muted">Masukkan PIN atau kata sandi untuk membuka data usaha Anda.</p>
         <label htmlFor="lock-pin" className="mb-2 block text-[15px] font-semibold">PIN atau kata sandi</label>

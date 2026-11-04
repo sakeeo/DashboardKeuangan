@@ -44,7 +44,7 @@ export function BillsPage() {
     { key: 'amount', header: 'Sisa', sortable: true, align: 'right', width: '160px', sortValue: (r) => (isOpen(r) ? r.outstanding : r.total), cell: (r) => formatIDR(isOpen(r) ? r.outstanding : r.total) },
     { key: 'action', header: 'Aksi', width: '150px', cell: (r) => (isOpen(r)
       ? <button type="button" onClick={() => setPayDoc({ id: r.id, type: isInvoice ? 'INVOICE' : 'BILL', number: r.number, partyName: r.partyName, outstanding: r.outstanding })}
-          className="rounded-md bg-accent px-3 py-1 text-sm font-semibold text-on-accent hover:bg-accent-hover">{isInvoice ? 'Tandai Lunas' : 'Bayar Sekarang'}</button> : null) }
+          className="rounded-md bg-primary px-3 py-1 text-sm font-semibold text-on-primary hover:bg-primary-hover">{isInvoice ? 'Tandai Lunas' : 'Bayar Sekarang'}</button> : null) }
   ];
 
   const actions = <button type="button" onClick={() => setNewOpen(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Tambah tagihan</button>;

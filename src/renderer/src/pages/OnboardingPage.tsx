@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ChipGroup } from '@renderer/components/shared/ChipGroup';
 import { CurrencyInput } from '@renderer/components/shared/CurrencyInput';
 import { APP_NAME, CREDIT, TAGLINE } from '@shared/brand';
+import { BrandLogo } from '@renderer/components/brand/BrandLogo';
 import { call } from '@renderer/lib/api';
 import { computeOpening } from '@renderer/lib/onboarding';
 import { todayLocal } from '@renderer/lib/today';
@@ -88,7 +89,7 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-[640px] flex-col justify-center p-8">
-      <div className="mb-6"><b className="font-headline text-2xl">{APP_NAME}</b><p className="text-sm text-fg-muted">{TAGLINE}</p></div>
+      <div className="mb-6 flex items-center gap-3"><BrandLogo size={48} className="shrink-0" /><div><b className="font-headline text-2xl">{APP_NAME}</b><p className="text-sm text-fg-muted">{TAGLINE}</p></div></div>
       <p className="mb-2 text-sm text-fg-muted">Langkah {Math.min(step, 3)} dari 3</p>
 
       {step === 1 && (
@@ -142,7 +143,7 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
             ))}
             <CurrencyInput label="Utang ke pemasok (kosongkan jika tidak ada)" value={debt} onChange={setDebt} />
           </div>
-          <div className="mt-6 rounded-md bg-background p-4 text-[15px]" role="status">
+          <div className="mt-6 rounded-md bg-surface-2 p-4 text-[15px]" role="status">
             Modal awal Anda otomatis dihitung dari uang dikurangi utang:{' '}
             <b className="font-mono">{formatIDR(calc.equity > 0 ? calc.equity : 0)}</b>
             {!canSave && <p className="mt-1 text-status-error-fg">Utang tidak boleh lebih besar dari uang yang Anda punya.</p>}
@@ -150,7 +151,7 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
           {error && <p role="alert" className="mt-4 text-status-error-fg">{error}</p>}
           <div className="mt-8 flex gap-3">
             <button type="button" className={`${btn} border border-line`} onClick={() => setStep(2)}>Kembali</button>
-            <button type="button" className={`${btn} bg-accent text-on-accent`} disabled={!canSave || saving} onClick={save}>Simpan & Mulai</button>
+            <button type="button" className={`${btn} bg-primary text-on-primary`} disabled={!canSave || saving} onClick={save}>Simpan & Mulai</button>
           </div>
         </section>
       )}

@@ -3,7 +3,6 @@ import type { AccountRow } from '@main/services/accounting/account.service';
 import type { AssetRow } from '@main/services/asset.service';
 import type { BudgetRow } from '@main/services/budget.service';
 import type { FinancialAccountRow } from '@main/services/financial-account.service';
-import { Boxes, PiggyBank, Receipt, TrendingDown } from 'lucide-react';
 import { FinancialSummaryCard } from '@renderer/components/dashboard/FinancialSummaryCard';
 import { PageContainer } from '@renderer/components/layout/PageContainer';
 import { ChipGroup } from '@renderer/components/shared/ChipGroup';
@@ -22,7 +21,7 @@ import { Modal } from '@renderer/components/shared/Modal';
 const STATUS: Record<AssetRow['status'], { label: string; tone: 'success' | 'warning' | 'info' }> = {
   ACTIVE: { label: 'Dipakai', tone: 'success' }, FULLY_DEPRECIATED: { label: 'Nilai buku habis', tone: 'info' }, DISPOSED: { label: 'Sudah dijual', tone: 'warning' }
 };
-const BAR: Record<'success' | 'warning' | 'error', string> = { success: 'bg-accent', warning: 'bg-status-warning', error: 'bg-status-error' };
+const BAR: Record<'success' | 'warning' | 'error', string> = { success: 'bg-status-success', warning: 'bg-status-warning', error: 'bg-status-error' };
 
 export function AssetsPage() {
   const version = useDataVersion((s) => s.version);
@@ -119,10 +118,10 @@ export function AssetsPage() {
       {tab === 'asset' && (
         <div className="flex h-full min-h-0 flex-col gap-3">
           <div className="grid shrink-0 grid-cols-2 gap-4 lg:grid-cols-4">
-            <FinancialSummaryCard label="Nilai Buku Aset" value={formatIDR(assets.reduce((s, a) => s + a.bookValue, 0))} icon={PiggyBank} emphasis hint="Harga beli dikurangi penyusutan" />
-            <FinancialSummaryCard label="Total Harga Beli" value={formatIDR(assets.reduce((s, a) => s + a.cost, 0))} icon={Receipt} />
-            <FinancialSummaryCard label="Penyusutan Terkumpul" value={formatIDR(assets.reduce((s, a) => s + a.accumulated, 0))} icon={TrendingDown} />
-            <FinancialSummaryCard label="Aset Dipakai" value={String(assets.filter((a) => a.status !== 'DISPOSED').length)} icon={Boxes} hint={`${assets.length} aset tercatat`} />
+            <FinancialSummaryCard label="Nilai Buku Aset" value={formatIDR(assets.reduce((s, a) => s + a.bookValue, 0))} thumb="blue" hint="Harga beli dikurangi penyusutan" />
+            <FinancialSummaryCard label="Total Harga Beli" value={formatIDR(assets.reduce((s, a) => s + a.cost, 0))} thumb="teal" />
+            <FinancialSummaryCard label="Penyusutan Terkumpul" value={formatIDR(assets.reduce((s, a) => s + a.accumulated, 0))} thumb="coral" />
+            <FinancialSummaryCard label="Aset Dipakai" value={String(assets.filter((a) => a.status !== 'DISPOSED').length)} thumb="amber" hint={`${assets.length} aset tercatat`} />
           </div>
         <div className="flex min-h-0 flex-1 gap-4">
           <div className="min-w-0 flex-1">
@@ -133,7 +132,7 @@ export function AssetsPage() {
             <button type="button" className={btn} onClick={() => setAdding((v) => !v)}>Tambah aset</button>
             <button type="button" className={btn} onClick={runDepreciation}>Hitung penyusutan sampai bulan ini</button>
             {adding && (
-              <div className="space-y-3 rounded-md border border-line bg-surface p-4">
+              <div className="space-y-3 rounded-xl border border-line bg-surface shadow-card p-4">
                 <div>
                   <label htmlFor="as-name" className="mb-1 block text-[15px] font-semibold">Nama aset</label>
                   <input id="as-name" value={name} onChange={(e) => setName(e.target.value)} className="min-h-[44px] w-full rounded-md border border-line px-3" />
@@ -171,17 +170,17 @@ export function AssetsPage() {
       {tab === 'budget' && (
         <div className="flex h-full min-h-0 flex-col gap-3">
           <div className="grid shrink-0 grid-cols-2 gap-4 lg:grid-cols-4">
-            <FinancialSummaryCard label="Total Batas Biaya" value={formatIDR(budgets.reduce((s, b) => s + b.budget, 0))} icon={PiggyBank} emphasis />
-            <FinancialSummaryCard label="Terpakai" value={formatIDR(budgets.reduce((s, b) => s + b.actual, 0))} icon={Receipt} />
-            <FinancialSummaryCard label="Sisa" value={formatIDR(budgets.reduce((s, b) => s + b.remaining, 0))} tone="positive" icon={TrendingDown} />
-            <FinancialSummaryCard label="Melebihi Batas" value={String(budgets.filter((b) => b.level === 'OVER').length)} tone={budgets.some((b) => b.level === 'OVER') ? 'negative' : 'neutral'} icon={Boxes} hint="Jenis biaya" />
+            <FinancialSummaryCard label="Total Batas Biaya" value={formatIDR(budgets.reduce((s, b) => s + b.budget, 0))} thumb="blue" />
+            <FinancialSummaryCard label="Terpakai" value={formatIDR(budgets.reduce((s, b) => s + b.actual, 0))} thumb="teal" />
+            <FinancialSummaryCard label="Sisa" value={formatIDR(budgets.reduce((s, b) => s + b.remaining, 0))} tone="positive" thumb="coral" />
+            <FinancialSummaryCard label="Melebihi Batas" value={String(budgets.filter((b) => b.level === 'OVER').length)} tone={budgets.some((b) => b.level === 'OVER') ? 'negative' : 'neutral'} thumb="amber" hint="Jenis biaya" />
           </div>
         <div className="flex min-h-0 flex-1 gap-4">
           <div className="min-w-0 flex-1">
             <DataTable caption="Anggaran bulan ini" columns={budgetColumns} rows={budgets} rowKey={(b) => b.accountId} pageSize="fit"
               searchText={(b) => b.name} emptyText="Belum ada anggaran bulan ini." />
           </div>
-          <aside className="w-[340px] shrink-0 space-y-3 overflow-y-auto rounded-md border border-line bg-surface p-4">
+          <aside className="w-[340px] shrink-0 space-y-3 overflow-y-auto rounded-xl border border-line bg-surface shadow-card p-4">
             <p className="text-[15px] font-semibold">Batasi biaya bulan ini</p>
             <ChipGroup ariaLabel="Jenis biaya" items={expenseAccounts.map((a) => ({ value: a.id, label: a.name }))} value={budAcc} onChange={setBudAcc} />
             <CurrencyInput label="Batas biaya sebulan" value={budAmount} onChange={setBudAmount} />

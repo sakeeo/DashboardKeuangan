@@ -57,7 +57,7 @@ export function PayModal({ open, doc, onClose }: { open: boolean; doc: PayDoc | 
         </div>
         <div className="mt-6 flex justify-end gap-3">
           <button type="button" onClick={onClose} className="min-h-[44px] rounded-md border border-line px-5 font-semibold hover:border-fg">Batal</button>
-          <button type="button" disabled={saving} onClick={save} className="min-h-[44px] rounded-md bg-accent px-5 font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-40">Simpan</button>
+          <button type="button" disabled={saving} onClick={save} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-40">Simpan</button>
         </div>
     </Modal>
   );

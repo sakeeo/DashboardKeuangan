@@ -30,6 +30,13 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
   const [debt, setDebt] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadingSample, setLoadingSample] = useState(false);
+
+  async function useSample() {
+    setLoadingSample(true); setError(null);
+    try { await call('business:loadSampleData'); onDone(); }
+    catch (e) { setError((e as Error).message); setLoadingSample(false); }
+  }
 
   const places = useMemo<Place[]>(() => {
     const p: Place[] = [];
@@ -94,7 +101,12 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
             className="mb-8 min-h-[48px] w-full rounded-md border border-line px-3.5 text-base">
             {MONTHS.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
           </select>
-          <button type="button" className={`${btn} bg-primary text-on-primary`} disabled={!name.trim()} onClick={() => setStep(2)}>Lanjut</button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="button" className={`${btn} bg-primary text-on-primary`} disabled={!name.trim()} onClick={() => setStep(2)}>Lanjut</button>
+            <button type="button" className={`${btn} border border-line bg-surface hover:border-fg`} disabled={loadingSample} onClick={useSample}>{loadingSample ? 'Menyiapkan data…' : 'Gunakan sample data'}</button>
+          </div>
+          <p className="mt-3 text-sm text-fg-muted">Sample data mengisi aplikasi dengan usaha contoh lengkap (transaksi 6 bulan, tagihan, aset, anggaran) untuk mencoba atau presentasi. Data dapat dihapus lewat Pengaturan → Reset data.</p>
+          {error && <p role="alert" className="mt-3 text-status-error-fg">{error}</p>}
         </section>
       )}
 

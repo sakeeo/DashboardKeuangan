@@ -25,6 +25,7 @@ export const cashApi = {
   'business:getProfile': out<BusinessProfile | null>()(z.undefined()),
   'business:setup': out<{ businessId: string }>()(SetupBusinessSchema),
   'business:completeSetup': out<null>()(z.undefined()),
+  'business:loadSampleData': out<{ businessName: string; transactions: number }>()(z.undefined()),
   'business:updateProfile': out<BusinessProfile>()(UpdateProfileSchema),
   'business:setLogo': out<BusinessProfile>()(z.object({ dataUrl: z.string().nullable() })),
   'coa:getAccounts': out<AccountRow[]>()(z.undefined()),

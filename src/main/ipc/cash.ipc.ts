@@ -1,6 +1,7 @@
 import type Database from 'better-sqlite3';
 import { requireCtx } from '../context';
 import type { Services } from '../services/container';
+import { SampleDataService } from '../services/sample-data.service';
 import { todayLocal } from '../utils/clock';
 import type { Register } from './router';
 
@@ -11,6 +12,7 @@ export function registerCash(register: Register, s: Services, db: Database.Datab
   register('business:setup', (input) => ({ businessId: s.business.setup(input).businessId }));
   register('business:updateProfile', (input) => s.business.updateProfile(ctx(), input));
   register('business:setLogo', (input) => s.business.setLogo(ctx(), input.dataUrl));
+  register('business:loadSampleData', () => new SampleDataService(db, s).load(todayLocal()));
   register('business:completeSetup', () => { s.business.completeSetup(ctx()); return null; });
   register('coa:getAccounts', () => s.accounts.list(ctx()));
   register('category:list', (input) => s.transactions.listCategories(ctx(), input?.type));

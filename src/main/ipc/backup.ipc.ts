@@ -1,7 +1,8 @@
+import { rmSync } from 'node:fs';
 import type Database from 'better-sqlite3';
 import { AppError } from '@shared/errors';
 import type { BackupSettings } from '@shared/ipc/backup';
-import { requireCtx } from '../context';
+import { currentCtx, requireCtx } from '../context';
 import type { DbHolder } from '../database/holder';
 import { AutoBackupService } from '../services/auto-backup.service';
 import { BackupService } from '../services/backup.service';
@@ -56,6 +57,17 @@ export function registerBackup(register: Register, getDb: () => Database.Databas
     const r = await restore.restore(ctx(), file, stampNow());
     deps.relaunch();
     return { restored: true, safetyBackupPath: r.safetyBackupPath };
+  });
+
+  // Hapus seluruh data: cadangan pengaman dibuat dulu, lalu berkas database dihapus dan aplikasi dimulai ulang (kembali ke halaman setup).
+  register('data:reset', async () => {
+    const c = currentCtx(db);
+    const safety = c ? backup.create(c, 'MANUAL', stampNow()) : null;
+    const safetyBackupPath = safety ? (await safety).filePath : null;
+    deps.holder.close();
+    for (const f of [deps.holder.file, `${deps.holder.file}-wal`, `${deps.holder.file}-shm`]) rmSync(f, { force: true });
+    deps.relaunch();
+    return { safetyBackupPath };
   });
 
   return { auto };

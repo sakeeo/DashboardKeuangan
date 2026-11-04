@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { BusinessProfile } from '@main/services/business.service';
 import { PageContainer } from '@renderer/components/layout/PageContainer';
+import { DataResetCard } from '@renderer/components/settings/DataResetCard';
 import { LogoUploader } from '@renderer/components/settings/LogoUploader';
 import { ProfileForm } from '@renderer/components/settings/ProfileForm';
 import { SecuritySettings } from '@renderer/components/settings/SecuritySettings';
@@ -38,10 +39,7 @@ export function SettingsPage() {
         <div className="space-y-4">
           <ThemePicker />
           <SecuritySettings />
-          <section aria-labelledby="sys-t" className="rounded-xl border border-line bg-surface p-5">
-            <h2 id="sys-t" className="text-lg">Info sistem</h2>
-            {info && <p className="text-fg-subtle">Skema versi {info.version}, {info.tableCount} tabel</p>}
-          </section>
+          <DataResetCard info={info} />
         </div>
       </div>
     </PageContainer>

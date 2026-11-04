@@ -14,5 +14,6 @@ export const backupApi = {
   'backup:setSettings': out<BackupSettings>()(z.object(settings)),
   'backup:verify': out<VerifyResult>()(z.object({ filePath: z.string() })),
   'backup:restore': out<RestoreOutcome>()(z.object({ filePath: z.string().optional() })),
-  'backup:restoreLatest': out<RestoreOutcome>()(z.undefined())
+  'backup:restoreLatest': out<RestoreOutcome>()(z.undefined()),
+  'data:reset': out<{ safetyBackupPath: string | null }>()(z.undefined())
 };

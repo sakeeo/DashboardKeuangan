@@ -1,5 +1,5 @@
 # Spesifikasi Basis Data (DATABASES.md)
-## KasFlow
+## Kerabat Jurnal
 
 **Nama Berkas Database:** `umkm_finance.db`  
 **Mesin Basis Data:** SQLite 3 (melalui driver `better-sqlite3`)  

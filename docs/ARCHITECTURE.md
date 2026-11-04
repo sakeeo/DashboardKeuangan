@@ -1,5 +1,5 @@
 # Arsitektur Sistem (ARCHITECTURE.md)
-## KasFlow
+## Kerabat Jurnal
 
 **Platform:** Electron + React + TypeScript + SQLite  
 **Pola Arsitektur:** Modular Monolith (Layered Hexagonal / Clean Architecture)  

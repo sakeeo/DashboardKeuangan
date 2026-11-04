@@ -50,6 +50,10 @@ function createWindow(): void {
   else void win.loadFile(join(__dirname, '../renderer/index.html'));
 }
 
+// Folder data tetap `KasFlow` (nama produk lama) agar data pengguna yang sudah ada tidak berpindah saat nama produk berganti.
+// Tes e2e memakai --user-data-dir sendiri, jadi jangan ditimpa.
+if (!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', join(app.getPath('appData'), 'KasFlow'));
+
 // Satu instans saja: SQLite memakai satu koneksi tulis.
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) app.quit();

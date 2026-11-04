@@ -1,5 +1,5 @@
 # Product Requirements Document (PRD)
-## KasFlow
+## Kerabat Jurnal
 
 **Versi:** 1.0  
 **Status:** Disetujui untuk Implementasi  
@@ -12,7 +12,7 @@
 ## 1. Pendahuluan & Visi Produk
 
 ### 1.1 Visi Produk
-KasFlow adalah perangkat lunak akuntansi berbasis desktop yang dirancang untuk memberdayakan pemilik Usaha Mikro, Kecil, dan Menengah (UMKM) dalam mengelola, mencatat, mengontrol, dan menganalisis kesehatan keuangan bisnis mereka secara independen. 
+Kerabat Jurnal adalah perangkat lunak akuntansi berbasis desktop yang dirancang untuk memberdayakan pemilik Usaha Mikro, Kecil, dan Menengah (UMKM) dalam mengelola, mencatat, mengontrol, dan menganalisis kesehatan keuangan bisnis mereka secara independen. 
 
 Aplikasi ini menggabungkan kemudahan antarmuka transaksi modern dengan kepatuhan sistem pembukuan berpasangan (*double-entry bookkeeping*), sehingga memastikan setiap transaksi terverifikasi matematis, seimbang, dan bebas dari selisih saldo.
 

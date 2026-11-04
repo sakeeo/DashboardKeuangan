@@ -1,6 +1,6 @@
-# Design System v2 — KasFlow "Glass Teal"
+# Design System v2 — Kerabat Jurnal "Glass Teal"
 
-**Ini satu-satunya aturan tampilan KasFlow.** Dokumen lama (`DESIGN_SYSTEM.md`, Verdana Health) sudah tidak berlaku. Bila kode, mockup, dan dokumen ini berbeda, dokumen ini yang benar; ubah dokumen ini lebih dulu, baru kodenya.
+**Ini satu-satunya aturan tampilan Kerabat Jurnal.** Dokumen lama (`DESIGN_SYSTEM.md`, Verdana Health) sudah tidak berlaku. Bila kode, mockup, dan dokumen ini berbeda, dokumen ini yang benar; ubah dokumen ini lebih dulu, baru kodenya.
 
 Rujukan visual: [`docs/mockups/dashboard6-glass.html`](mockups/dashboard6-glass.html). Sumber token: `src/renderer/src/theme/tokens.css`. Pemetaan Tailwind: `tailwind.config.js`. Kelas bersama: `src/renderer/src/styles.css`.
 
@@ -9,7 +9,7 @@ Rujukan visual: [`docs/mockups/dashboard6-glass.html`](mockups/dashboard6-glass.
 ## 1. Prinsip
 
 1. **Tenang dan terang.** Panel kaca pucat di atas bingkai teal gelap. Angka jadi pusat perhatian, hiasan tidak boleh bersaing.
-2. **Teal = struktur, hijau = untung, merah = rugi/terlambat, kuning = segera.** Warna status selalu disertai teks atau ikon, tidak pernah warna saja.
+2. **Teal = struktur, hijau = laba, merah = rugi/terlambat, kuning = segera.** Warna status selalu disertai teks atau ikon, tidak pernah warna saja.
 3. **Bulat dan lapang.** Sudut besar (12–28 px), jarak 8 px kelipatan, kartu putih bersih di atas kaca.
 4. **Satu bahasa untuk semua halaman.** Halaman baru memakai komponen di bagian 7; jangan membuat gaya baru.
 5. **Terbaca di dua tema.** Tema terang dan gelap memakai token yang sama; kontras teks ≥ 4,5:1.
@@ -32,7 +32,7 @@ Dipakai lewat kelas semantik Tailwind (`bg-surface`, `text-fg`, ...), **bukan he
 | `primary` / `-hover` / `on-primary` | 15 74 90 / 10 60 74 / 255 255 255 | 43 184 232 / 78 200 240 / 6 36 46 | Tombol utama, segmen aktif |
 | `accent` / `-hover` / `on-accent` / `accent-fg` | 43 184 232 / 30 160 210 / 6 36 46 / 23 98 127 | 43 184 232 / 78 200 240 / 6 36 46 / 169 227 247 | Fokus, sorotan biru langit, tautan |
 | `hero` / `on-hero` | 205 238 250 / 36 52 59 | 21 78 99 / 234 244 246 | Sorotan lembut |
-| `status-success` / `-fg` | 61 181 145 / 16 121 90 | 61 181 145 / 111 221 185 | Uang masuk, untung, lunas |
+| `status-success` / `-fg` | 61 181 145 / 16 121 90 | 61 181 145 / 111 221 185 | Uang masuk, laba, lunas |
 | `status-warning` / `-fg` | 247 200 115 / 138 90 7 | 247 200 115 / 247 200 115 | Segera jatuh tempo, hampir habis |
 | `status-error` / `-fg` | 229 99 91 / 190 52 44 | 229 99 91 / 245 154 147 | Uang keluar, rugi, terlambat |
 | `status-info` / `-fg` | 43 184 232 / 23 98 127 | 43 184 232 / 169 227 247 | Informasi netral |
@@ -123,7 +123,7 @@ app-frame (bingkai gradien)
 └─ lapisan dalam (padding 20 px)
    ├─ Sidebar (absolut, kiri, teal, ditimpa panel)
    └─ Panel kaca (margin-kiri 240 px terbuka / 64 px ikon saja)
-      ├─ Topbar: logo · KasFlow by Kerabat Koding · tagline · tema · pengguna
+      ├─ Topbar: logo · Kerabat Jurnal by Kerabat Koding · tagline · tema · pengguna
       └─ Area isi (bergulir bila panjang)
 ```
 
@@ -136,7 +136,7 @@ app-frame (bingkai gradien)
 - Kaki sidebar: "Data aman" (titik hijau) + keterangan cadangan, tombol Kunci aplikasi (bila PIN aktif), tombol **Kecilkan menu / Perluas menu**. Tidak ada tulisan kredit di sini.
 
 ### 6.2 Topbar
-- Kiri: logo 36 px, **KasFlow** + `by Kerabat Koding` (12 px, `fg-muted`) satu baris, tagline 11 px di bawahnya.
+- Kiri: logo 36 px, **Kerabat Jurnal** + `by Kerabat Koding` (12 px, `fg-muted`) satu baris, tagline 11 px di bawahnya.
 - Kanan: tombol bulat ganti tema (34 px, `ctl`), chip pengguna (avatar/logo usaha 26 px + nama usaha, radius 12 px, `ctl`).
 - Di bawah 1024 px ada tombol buka menu di kiri.
 
@@ -171,7 +171,7 @@ Kelompok tombol 32 px, `rounded-md`, jarak 4 px. Tidak aktif `bg-ctl text-ctl-fg
 - Judul kartu H3, tautan "Lihat Semua" di kanan 12.5 px `accent-fg` bergaris bawah saat hover.
 
 ### 7.4 Thumb (ubin lengkung)
-Ubin bulat berhiaskan lengkung gradien, ciri khas KasFlow. Ukuran 92 px (hero) dan 46 px (kartu), radius 20 / 12 px. Warna: `blue`, `green`, `teal`, `coral`, `amber`, `orange`. Dekoratif (`aria-hidden`). Pemakaian: hero Saldo = `blue`, hero Untung = `green`, Uang Masuk = `teal`, Uang Keluar = `coral`, tagihan terlambat = `orange`, segera = `amber`.
+Ubin bulat berhiaskan lengkung gradien, ciri khas Kerabat Jurnal. Ukuran 92 px (hero) dan 46 px (kartu), radius 20 / 12 px. Warna: `blue`, `green`, `teal`, `coral`, `amber`, `orange`. Dekoratif (`aria-hidden`). Pemakaian: hero Saldo = `blue`, hero Laba = `green`, Uang Masuk = `teal`, Uang Keluar = `coral`, tagihan terlambat = `orange`, segera = `amber`.
 
 ### 7.5 Penanda status
 - **Titik status**: lingkaran 26 px `surface-2` berisi titik 9 px: hijau aman, kuning segera, merah terlambat. Selalu dengan `title`.
@@ -203,7 +203,7 @@ Toast dan pesan galat memakai kartu (7.3) dengan warna status. Keadaan kosong: t
 
 | Halaman | Susunan |
 |---|---|
-| **Beranda** | Kepala (sapaan, periode, segmen, Catat Uang Masuk/Keluar) → 2 hero (Saldo, Untung) → "Bulan Ini" (2 kartu) + "Perlu Diurus" (kartu status) → Grafik + Catatan Terakhir |
+| **Beranda** | Kepala (sapaan, periode, segmen, Catat Uang Masuk/Keluar) → 2 hero (Saldo, Laba) → "Bulan Ini" (2 kartu) + "Perlu Diurus" (kartu status) → Grafik + Catatan Terakhir |
 | **Uang Masuk & Keluar** | Kepala + aksi → chip filter → `DataTable` dalam kartu |
 | **Tagihan** | Kepala + aksi → kartu umur (`AgingCards`) → `DataTable` |
 | **Kas & Rekening** | Kepala + aksi → kartu rekening → riwayat |

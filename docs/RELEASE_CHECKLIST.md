@@ -1,5 +1,5 @@
 # Checklist Rilis (RELEASE_CHECKLIST.md)
-## KasFlow
+## Kerabat Jurnal
 
 Uji di bawah **tidak dapat diotomasi** dan harus dilakukan manusia di komputer Windows yang nyata sebelum installer dibagikan. Centang setiap butir dan tulis catatan bila ada temuan.
 

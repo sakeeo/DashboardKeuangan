@@ -1,5 +1,5 @@
 # Kebijakan Keamanan & Privasi (SECURITY.md)
-## KasFlow
+## Kerabat Jurnal
 
 **Klasifikasi Data:** Data Finansial Bisnis Rahasia (*Confidential Business Financial Data*)  
 **Prinsip Desain Keamanan:** Zero-Trust IPC, Defense in Depth, Prinsip Hak Akses Terkecil (*Least Privilege*), Privasi Penuh Tanpa Telemetri.

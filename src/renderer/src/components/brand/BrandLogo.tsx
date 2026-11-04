@@ -2,7 +2,7 @@ import { useId } from 'react';
 
 const c = (n: string) => `rgb(var(--c-${n}))`;
 
-// Logo KasFlow tanpa tulisan: koin dilintasi panah naik. Warna dari token --c-logo-*; sumber SVG: build/icon.svg.
+// Logo Kerabat Jurnal tanpa tulisan: koin dilintasi panah naik. Warna dari token --c-logo-*; sumber SVG: build/icon.svg.
 export function BrandLogo({ size = 40, className }: { size?: number; className?: string }) {
   const id = useId();
   const bg = `${id}-bg`;

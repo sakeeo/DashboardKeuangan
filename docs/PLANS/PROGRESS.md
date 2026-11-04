@@ -12,7 +12,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] Gate T1 — vitest 5 berkas 15 tes lulus, typecheck bersih, electron-vite build sukses
 
 ## T2 Mesin Akuntansi
-- [ ] T2.1 AccountService
+- [x] T2.1 AccountService — 9f6b9f9 — vitest tests/accounting/account.service.test.ts — 6 lulus
 - [ ] T2.2 PeriodService
 - [ ] T2.3 AccountingEngine
 - [ ] T2.4 LedgerService

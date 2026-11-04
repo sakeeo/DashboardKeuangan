@@ -1,6 +1,6 @@
 # Superpowers Engineering Rules & Standards
 
-Proyek **UMKM Finance Desktop** menerapkan protokol rekayasa perangkat lunak ketat berbasis **Superpowers**:
+Proyek **KasFlow** menerapkan protokol rekayasa perangkat lunak ketat berbasis **Superpowers**:
 
 ---
 

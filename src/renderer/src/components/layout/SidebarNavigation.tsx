@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeftRight, BarChart3, ChevronsLeft, ChevronsRight, FileText, HardDrive, Home, Lock, Package, Settings, Wallet, DollarSign, type LucideIcon } from 'lucide-react';
+import { APP_NAME, CREDIT, TAGLINE } from '@shared/brand';
 import { call } from '@renderer/lib/api';
 import { backupStatus } from '@renderer/lib/backup-copy';
 import { useLock } from '@renderer/stores/lock';
@@ -35,8 +36,8 @@ export function SidebarNavigation({ variant = 'static' }: { variant?: 'static' |
         <div className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-primary text-on-primary" aria-hidden="true"><DollarSign size={22} /></div>
         {!collapsed && (
           <div className="min-w-0">
-            <b className="block truncate font-headline text-base leading-tight">UMKM Finance</b>
-            <small className="text-xs text-fg-muted">Berjalan tanpa internet</small>
+            <b className="block truncate font-headline text-lg leading-tight">{APP_NAME}</b>
+            <small className="block text-[11px] leading-tight text-fg-muted">{TAGLINE}</small>
           </div>
         )}
       </div>
@@ -72,6 +73,7 @@ export function SidebarNavigation({ variant = 'static' }: { variant?: 'static' |
         className={`mb-3 flex min-h-[40px] items-center rounded-md text-sm text-fg-muted hover:bg-background hover:text-fg ${collapsed ? 'mx-2 justify-center' : 'mx-3 gap-2 px-3.5'}`}>
         {collapsed ? <ChevronsRight size={18} aria-hidden="true" /> : <><ChevronsLeft size={18} aria-hidden="true" />Ciutkan menu</>}
       </button>}
+      {!collapsed && <p className="px-5 pb-3 text-[11px] text-fg-muted">{CREDIT}</p>}
     </aside>
   );
 }

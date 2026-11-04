@@ -1,5 +1,5 @@
 # Arsitektur Sistem (ARCHITECTURE.md)
-## UMKM Finance Desktop
+## KasFlow
 
 **Platform:** Electron + React + TypeScript + SQLite  
 **Pola Arsitektur:** Modular Monolith (Layered Hexagonal / Clean Architecture)  

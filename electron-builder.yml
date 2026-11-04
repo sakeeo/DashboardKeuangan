@@ -1,6 +1,6 @@
 appId: id.umkm.finance
-productName: UMKM Finance
-copyright: UMKM Finance
+productName: KasFlow
+copyright: Kerabat Koding
 directories:
   buildResources: build
   output: dist

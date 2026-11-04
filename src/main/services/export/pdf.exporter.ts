@@ -1,4 +1,5 @@
 import PDFDocument from 'pdfkit';
+import { APP_NAME, CREDIT } from '@shared/brand';
 import { formatIDR } from '@shared/money';
 import { decodeLogo, headerLines } from './header';
 import type { ExportTable } from './table';
@@ -9,7 +10,7 @@ const ROW_H = 18;
 const NAVY = '#0F172A';
 
 export async function toPdf(table: ExportTable): Promise<Buffer> {
-  const doc = new PDFDocument({ size: 'A4', margin: MARGIN, bufferPages: true, info: { Title: table.title, Author: 'UMKM Finance' } });
+  const doc = new PDFDocument({ size: 'A4', margin: MARGIN, bufferPages: true, info: { Title: table.title, Author: `${APP_NAME} ${CREDIT}` } });
   const chunks: Buffer[] = [];
   doc.on('data', (c: Buffer) => chunks.push(c));
   const done = new Promise<Buffer>((resolve) => doc.on('end', () => resolve(Buffer.concat(chunks))));
@@ -60,7 +61,7 @@ export async function toPdf(table: ExportTable): Promise<Buffer> {
     const bottom = doc.page.margins.bottom;
     doc.page.margins.bottom = 0;
     doc.font('Helvetica').fontSize(8).fillColor('#64748B')
-      .text(`Dibuat dengan UMKM Finance · Halaman ${i + 1} dari ${range.count}`, MARGIN, PAGE_H - 30, { width: usable, align: 'center', lineBreak: false });
+      .text(`Dibuat dengan ${APP_NAME} ${CREDIT} · Halaman ${i + 1} dari ${range.count}`, MARGIN, PAGE_H - 30, { width: usable, align: 'center', lineBreak: false });
     doc.page.margins.bottom = bottom;
   }
 

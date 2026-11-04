@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Menu } from 'lucide-react';
 import { useSidebar } from '@renderer/stores/sidebar';
+import { APP_NAME } from '@shared/brand';
 import { call } from '@renderer/lib/api';
 import { useDataVersion } from '@renderer/stores/data';
 
@@ -15,7 +16,7 @@ export function Header() {
         {biz?.logoDataUrl
           ? <img src={biz.logoDataUrl} alt="Logo usaha" className="h-9 w-9 rounded-md object-contain" />
           : <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-primary font-headline text-sm font-bold text-on-primary">{(biz?.name ?? 'U').charAt(0).toUpperCase()}</span>}
-        <b className="truncate font-headline text-base">{biz?.name ?? 'UMKM Finance'}</b>
+        <b className="truncate font-headline text-base">{biz?.name ?? APP_NAME}</b>
       </div>
     </header>
   );

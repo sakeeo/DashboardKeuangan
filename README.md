@@ -1,4 +1,6 @@
-# UMKM Finance Desktop
+# KasFlow
+
+> **Kendalikan Arus Keuangan Usaha.** — by Kerabat Koding
 
 Aplikasi desktop akuntansi profesional berbasis **Double-Entry Bookkeeping** yang dirancang khusus untuk pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) di Indonesia. Aplikasi ini mengusung arsitektur **Full Offline Electron**, mengutamakan kedaulatan data finansial, privasi mutlak, serta menjamin keakuratan laporan keuangan berdasarkan standar akuntansi SAK EMKM.
 
@@ -96,4 +98,4 @@ npm run build:win
 ---
 
 ## ⚖️ Lisensi
-Hak Cipta © 2026 UMKM Finance Desktop. Dilindungi Undang-Undang.
+Hak Cipta © 2026 KasFlow by Kerabat Koding. Dilindungi Undang-Undang.

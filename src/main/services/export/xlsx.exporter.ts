@@ -1,4 +1,5 @@
 import ExcelJS from 'exceljs';
+import { APP_NAME, CREDIT } from '@shared/brand';
 import { decodeLogo, headerLines } from './header';
 import type { ExportTable } from './table';
 
@@ -13,7 +14,7 @@ function colLetter(index: number): string {
 
 export async function toXlsx(table: ExportTable): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'UMKM Finance';
+  wb.creator = `${APP_NAME} ${CREDIT}`;
   const ws = wb.addWorksheet(table.title.replace(/[\\/*?:[\]]/g, '').slice(0, 31) || 'Laporan');
 
   // Kop: baris 1–3 (logo di A1 bila ada, teks mulai kolom B), judul baris 4, periode baris 5.

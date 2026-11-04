@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 
 const need = [
-  'dist/win-unpacked/UMKM Finance.exe',
+  'dist/win-unpacked/KasFlow.exe',
   'dist/win-unpacked/resources/app.asar.unpacked/node_modules/better-sqlite3/prebuilds/win32-x64.node'
 ];
 const missing = need.filter((p) => !existsSync(p));

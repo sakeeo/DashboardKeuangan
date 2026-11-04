@@ -1,5 +1,5 @@
 # Sistem Desain UI/UX (DESIGN_SYSTEM.md)
-## Verdana Health Design System — Edisi UMKM Finance Desktop
+## Verdana Health Design System — Edisi KasFlow
 
 **Sistem Desain:** Verdana Health Design System  
 **Karakter Visual:** Tenang, Presisi Klinis, Terpercaya, dan Menenangkan (*Calm, Trustworthy, Precision Tempered by Warmth*).  

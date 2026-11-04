@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ChipGroup } from '@renderer/components/shared/ChipGroup';
 import { CurrencyInput } from '@renderer/components/shared/CurrencyInput';
+import { APP_NAME, CREDIT, TAGLINE } from '@shared/brand';
 import { call } from '@renderer/lib/api';
 import { computeOpening } from '@renderer/lib/onboarding';
 import { todayLocal } from '@renderer/lib/today';
@@ -87,6 +88,7 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-[640px] flex-col justify-center p-8">
+      <div className="mb-6"><b className="font-headline text-2xl">{APP_NAME}</b><p className="text-sm text-fg-muted">{TAGLINE}</p></div>
       <p className="mb-2 text-sm text-fg-muted">Langkah {Math.min(step, 3)} dari 3</p>
 
       {step === 1 && (
@@ -160,6 +162,7 @@ export function OnboardingPage({ onDone }: { onDone: () => void }) {
           <button type="button" className={`${btn} bg-primary text-on-primary`} onClick={onDone}>Mulai pakai</button>
         </section>
       )}
+      <p className="mt-8 text-xs text-fg-muted">{CREDIT}</p>
     </main>
   );
 }

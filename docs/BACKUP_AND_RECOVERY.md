@@ -1,5 +1,5 @@
 # Protokol Cadangan & Pemulihan (BACKUP_AND_RECOVERY.md)
-## UMKM Finance Desktop
+## KasFlow
 
 **Tujuan:** Mencegah kehilangan data finansial akibat kerusakan perangkat keras, mati listrik mendadak, atau serangan perangkat perusak (*ransomware*).  
 **Standar Keandalan:** RPO (*Recovery Point Objective*) < 24 Jam, RTO (*Recovery Time Objective*) < 5 Menit.

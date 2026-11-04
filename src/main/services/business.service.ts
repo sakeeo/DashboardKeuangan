@@ -2,18 +2,12 @@ import type Database from 'better-sqlite3';
 import { z } from 'zod';
 import { AppError } from '@shared/errors';
 import type { Ctx } from '@shared/types';
+import { SetupBusinessSchema } from '@shared/schemas/business';
 import { newId } from '@main/utils/id';
 import { DEFAULT_COA } from '@main/database/seed/default-coa';
 import { DEFAULT_CATEGORIES } from '@main/database/seed/default-categories';
 
-export const SetupBusinessSchema = z.object({
-  name: z.string().trim().min(1),
-  businessType: z.enum(['RETAIL', 'SERVICE', 'F&B', 'OTHER']),
-  address: z.string().optional(),
-  phone: z.string().optional(),
-  fiscalYearStart: z.number().int().min(1).max(12).default(1),
-  ownerUsername: z.string().trim().min(1).default('owner')
-});
+export { SetupBusinessSchema };
 
 export interface BusinessProfile {
   id: string; name: string; businessType: string; address: string | null; phone: string | null;

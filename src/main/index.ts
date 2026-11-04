@@ -3,8 +3,10 @@ import { join } from 'node:path';
 import type Database from 'better-sqlite3';
 import { openDatabase } from './database/connection';
 import { runMigrations } from './database/migrator';
+import { registerCash } from './ipc/cash.ipc';
 import { createRouter } from './ipc/router';
 import { registerSystem } from './ipc/system.ipc';
+import { createServices } from './services/container';
 
 let db: Database.Database;
 
@@ -26,7 +28,9 @@ app.whenReady().then(() => {
   db = openDatabase(join(app.getPath('userData'), 'umkm_finance.db'));
   runMigrations(db);
   const register = createRouter({ handle: (channel, fn) => ipcMain.handle(channel, fn as never) });
+  const services = createServices(db);
   registerSystem(register, db);
+  registerCash(register, services, db);
   createWindow();
 });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

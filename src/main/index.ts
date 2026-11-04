@@ -11,6 +11,7 @@ import { registerBrands } from './ipc/brands.ipc';
 import { registerCash } from './ipc/cash.ipc';
 import { registerDashboard } from './ipc/dashboard.ipc';
 import { registerEquityAssets } from './ipc/equity-assets.ipc';
+import { registerLicense } from './ipc/license.ipc';
 import { registerReports } from './ipc/reports.ipc';
 import { createRouter } from './ipc/router';
 import { registerSystem } from './ipc/system.ipc';
@@ -19,6 +20,9 @@ import { AuthSession } from './services/auth-session';
 import { setBusinessNameInFile } from './services/brands/brand-db';
 import { BrandRegistry } from './services/brands/brand-registry';
 import { createServices } from './services/container';
+import { LicenseManager } from './services/license/license-manager';
+import { LicenseStore } from './services/license/license-store';
+import { LICENSE_PUBLIC_KEY } from './services/license/public-key';
 import { stampNow, todayLocal } from './utils/clock';
 
 function createWindow(): void {
@@ -73,13 +77,23 @@ app.whenReady().then(() => {
   const backupDir = registry.backupDir(brand);
   const auth = new AuthService(db);
   const session = new AuthSession();
+  // Penggantian kunci publik hanya untuk E2E pada build belum dikemas. Build rilis selalu memakai konstanta.
+  const testPublicKey = app.isPackaged ? undefined : process.env['KASFLOW_TEST_LICENSE_PUBLIC_KEY'];
+  const license = new LicenseManager({
+    store: new LicenseStore(join(app.getPath('userData'), 'license.json')),
+    publicKey: testPublicKey ?? LICENSE_PUBLIC_KEY,
+    activeBrandId: brand.id,
+    brandIds: () => registry.list().map((b) => b.id),
+    now: () => new Date()
+  });
   const register = createRouter({ handle: (channel, fn) => ipcMain.handle(channel, fn as never) }, {
     isLocked: () => { const c = currentCtx(db); return !!c && auth.isEnabled(c) && !session.unlocked; },
-    openPrefixes: ['auth:', 'system:', 'brands:list', 'brands:switch']
-  });
+    openPrefixes: ['auth:', 'system:', 'brands:list', 'brands:switch', 'license:']
+  }, { check: (channel, payload) => license.check(channel, payload) });
   const services = createServices(db);
   registerAuth(register, db, session, auth);
   registerSystem(register, db);
+  registerLicense(register, license);
   registerBrands(register, registry, {
     currentName: () => services.business.getHeader()?.name,
     setBusinessName: (file, name, isActive) => {

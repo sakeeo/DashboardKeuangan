@@ -8,9 +8,12 @@ import { call } from '@renderer/lib/api';
 import { formatAmountCell } from '@renderer/lib/report-format';
 import { todayLocal } from '@renderer/lib/today';
 import { useDataVersion } from '@renderer/stores/data';
+import { useIsBasic, useLicense, useReadOnly } from '@renderer/stores/license';
 
 export function ClosingTab() {
   const version = useDataVersion((s) => s.version);
+  const basic = useIsBasic();
+  const readOnly = useReadOnly();
   const [year, setYear] = useState(Number(todayLocal().slice(0, 4)));
   const [periods, setPeriods] = useState<PeriodRow[]>([]);
   const [closings, setClosings] = useState<FiscalClosingRow[]>([]);
@@ -23,6 +26,7 @@ export function ClosingTab() {
   }, [year, version]);
 
   async function toggle(p: PeriodRow) {
+    if (basic) { useLicense.getState().openUpgrade(); return; }
     try { await call(p.status === 'OPEN' ? 'period:lock' : 'period:unlock', { periodKey: p.periodKey }); setError(null); useDataVersion.getState().bump(); }
     catch (e) { setError((e as Error).message); }
   }
@@ -35,7 +39,7 @@ export function ClosingTab() {
   const columns: Column<PeriodRow>[] = [
     { key: 'period', header: 'Periode', sortable: true, sortValue: (p) => p.periodKey, cell: (p) => p.periodKey },
     { key: 'status', header: 'Status', sortable: true, width: '160px', sortValue: (p) => p.status, cell: (p) => (p.status === 'LOCKED' ? 'Terkunci' : 'Terbuka') },
-    { key: 'action', header: 'Aksi', width: '160px', cell: (p) => <button type="button" className="underline" onClick={() => toggle(p)}>{p.status === 'OPEN' ? 'Kunci' : 'Buka kunci'}</button> }
+    { key: 'action', header: 'Aksi', width: '160px', cell: (p) => <button type="button" className="underline disabled:opacity-60" disabled={readOnly} onClick={() => toggle(p)}>{p.status === 'OPEN' ? 'Kunci' : 'Buka kunci'}{basic ? ' · Advance' : ''}</button> }
   ];
 
   return (
@@ -49,7 +53,7 @@ export function ClosingTab() {
           <label htmlFor="cl-year" className="font-semibold">Tahun</label>
           <input id="cl-year" type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} className="min-h-[40px] w-28 rounded-md border border-line bg-surface px-2" />
         </div>
-        <button type="button" onClick={() => setConfirm(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary">Tutup buku {year}</button>
+        <button type="button" disabled={readOnly} onClick={() => setConfirm(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary disabled:opacity-60">Tutup buku {year}</button>
         {error && <p role="alert" className="text-status-error-fg">{error}</p>}
         {closings.length > 0 && <p className="text-sm">Tahun yang sudah ditutup: {closings.map((c) => c.fiscalYear).join(', ')}</p>}
       </aside>

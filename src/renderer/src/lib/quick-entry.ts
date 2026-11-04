@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import { useToast } from '@renderer/components/shared/Toast';
+import { useLicense } from '@renderer/stores/license';
 
 export interface QuickEntryDraft { amount: number; categoryId: string | null; financialAccountId: string | null }
 
@@ -18,6 +20,7 @@ export const useQuickEntry = create<{ open: boolean; mode: 'in' | 'out'; openMod
 }));
 
 export function openQuickEntry(mode: 'in' | 'out'): void {
+  if (useLicense.getState().view?.readOnly) { useToast.getState().show('Data hanya bisa dibaca. Masukkan kunci lisensi di Pengaturan.'); return; }
   useQuickEntry.getState().openModal(mode);
 }
 

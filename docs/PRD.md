@@ -251,3 +251,13 @@ Aplikasi dinyatakan lolos uji kelayakan produksi jika:
 7. [x] Laporan Arus Kas memisahkan transaksi operasi, investasi (pembelian aset tetap tunai), dan pendanaan (prive/modal) secara presisi.
 8. [x] Fitur backup dan restore terbukti mampu memulihkan database tanpa kehilangan atau kerusakan data.
 9. [x] Aplikasi dapat dimatikan mendadak saat transaksi berlangsung tanpa menyebabkan korupsi berkas database.
+
+## 8. Paket dan Lisensi
+
+Rancangan lengkap: [`docs/superpowers/specs/2026-11-04-license-plans-design.md`](./superpowers/specs/2026-11-04-license-plans-design.md).
+
+| Paket | Isi |
+|---|---|
+| **Free 14 hari** | Semua fitur Advance. Setelah 14 hari, data hanya bisa dibaca sampai kunci diaktifkan. |
+| **Basic** | Pembukuan harian, tagihan, laporan inti, ekspor, tutup buku, cadangan. 1 usaha. |
+| **Advance** | Semua fitur Basic, banyak usaha, aset baru, anggaran, rekonsiliasi bank, Buku Besar, Neraca Saldo, jurnal manual, kelola akun, kunci periode. |

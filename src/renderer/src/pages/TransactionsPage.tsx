@@ -11,6 +11,7 @@ import { call } from '@renderer/lib/api';
 import { openQuickEntry } from '@renderer/lib/quick-entry';
 import { todayLocal } from '@renderer/lib/today';
 import { useDataVersion } from '@renderer/stores/data';
+import { useReadOnly } from '@renderer/stores/license';
 import { formatIDR } from '@shared/money';
 
 type TypeFilter = 'ALL' | 'INCOME' | 'EXPENSE' | 'TRANSFER';
@@ -34,6 +35,7 @@ function monthBounds(today: string): { from: string; to: string } {
 
 export function TransactionsPage() {
   const version = useDataVersion((s) => s.version);
+  const readOnly = useReadOnly();
   const [type, setType] = useState<TypeFilter>('ALL');
   const [range, setRange] = useState('month');
   const [query, setQuery] = useState<Query | null>(null);
@@ -85,9 +87,9 @@ export function TransactionsPage() {
   const big = 'flex h-9 items-center gap-1.5 whitespace-nowrap rounded-md px-3.5 text-[11.5px] font-bold uppercase tracking-[0.04em]';
   const actions = (
     <div className="flex gap-2">
-      <button type="button" onClick={() => openQuickEntry('in')} className={`${big} bg-primary text-on-primary hover:bg-primary-hover`}>Catat Uang Masuk</button>
-      <button type="button" onClick={() => openQuickEntry('out')} className={`${big} bg-ctl text-ctl-fg hover:brightness-95`}>Catat Uang Keluar</button>
-      <button type="button" onClick={() => setTransferOpen(true)} className={`${big} bg-ctl text-ctl-fg hover:brightness-95`}>Pindah Uang</button>
+      <button type="button" disabled={readOnly} onClick={() => openQuickEntry('in')} className={`${big} bg-primary text-on-primary hover:bg-primary-hover disabled:opacity-60`}>Catat Uang Masuk</button>
+      <button type="button" disabled={readOnly} onClick={() => openQuickEntry('out')} className={`${big} bg-ctl text-ctl-fg hover:brightness-95 disabled:opacity-60`}>Catat Uang Keluar</button>
+      <button type="button" disabled={readOnly} onClick={() => setTransferOpen(true)} className={`${big} bg-ctl text-ctl-fg hover:brightness-95 disabled:opacity-60`}>Pindah Uang</button>
     </div>
   );
   const toolbar = (
@@ -101,7 +103,7 @@ export function TransactionsPage() {
     <PageContainer title="Uang Masuk & Keluar" subtitle="Semua catatan uang masuk, keluar, dan pindah uang" actions={actions} fit>
       <DataTable caption="Daftar catatan" mode="server" columns={columns} rows={rows} rowKey={(r) => r.id} pageSize="fit"
         emptyText="Belum ada catatan. Mulai dengan mencatat uang masuk atau uang keluar." toolbar={toolbar}
-        emptyAction={<button type="button" onClick={() => openQuickEntry('in')} className="min-h-[40px] rounded-md bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover">Catat uang masuk pertama</button>}
+        emptyAction={<button type="button" disabled={readOnly} onClick={() => openQuickEntry('in')} className="min-h-[40px] rounded-md bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60">Catat uang masuk pertama</button>}
         server={{ total, page: query?.page ?? 0, sort: query?.sort, search: query?.search ?? '', onChange: setQuery }} />
       <TransferModal open={transferOpen} onClose={() => setTransferOpen(false)} />
       <ConfirmDialog open={!!toCancel} title="Batalkan catatan ini?" confirmLabel="Ya, batalkan" onConfirm={confirmCancel}

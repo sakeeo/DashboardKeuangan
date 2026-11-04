@@ -32,6 +32,16 @@ Aplikasi desktop akuntansi profesional berbasis **Double-Entry Bookkeeping** yan
 - **Kop laporan** dari profil usaha (logo, nama, alamat, kontak) pada tampilan layar, Excel, dan PDF.
 - Sidebar dapat diciutkan menjadi ikon; dialog memakai komponen `Modal` yang ramah keyboard.
 
+## 🎟️ Paket
+
+| Paket | Isi |
+|---|---|
+| **Free 14 hari** | Semua fitur Advance. Setelah 14 hari, data hanya bisa dibaca sampai kunci diaktifkan. |
+| **Basic** | Pembukuan harian, tagihan, laporan inti, ekspor, tutup buku, cadangan. 1 usaha. |
+| **Advance** | Semua fitur Basic, banyak usaha, aset baru, anggaran, rekonsiliasi bank, Buku Besar, Neraca Saldo, jurnal manual, kelola akun, kunci periode. |
+
+Lisensi sekali bayar dan diaktifkan dengan kunci tanpa internet. Klaim tanpa login, tanpa cloud, dan tanpa telemetri tetap berlaku.
+
 ## 🎯 Nilai Utama & Filosofi Desain
 
 1. **100% Full Offline & Berdaulat**  

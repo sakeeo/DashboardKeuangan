@@ -32,4 +32,22 @@ describe('IPC router', () => {
     const res = await invoke('system:getSchemaVersion', { aneh: 1 });
     expect(res).toMatchObject({ success: false, error: { code: 'VALIDATION_ERROR' } });
   });
+  it('entitlement menolak sebelum validasi input dan handler', async () => {
+    const { registrar, invoke } = fakeRegistrar();
+    let called = false;
+    createRouter(registrar, undefined, { check: () => ({ code: 'PLAN_REQUIRED', message: 'perlu Advance' }) })('system:getSchemaVersion', () => { called = true; return { version: 1, tableCount: 1 }; });
+    expect(await invoke('system:getSchemaVersion', { aneh: 1 })).toEqual({ success: false, error: { code: 'PLAN_REQUIRED', message: 'perlu Advance' } });
+    expect(called).toBe(false);
+  });
+  it('kunci aplikasi diperiksa lebih dulu daripada entitlement', async () => {
+    const { registrar, invoke } = fakeRegistrar();
+    const check = () => ({ code: 'READ_ONLY' as const, message: 'x' });
+    createRouter(registrar, { isLocked: () => true, openPrefixes: [] }, { check })('system:getSchemaVersion', () => ({ version: 1, tableCount: 1 }));
+    expect(await invoke('system:getSchemaVersion')).toMatchObject({ error: { code: 'AUTH_LOCKED' } });
+  });
+  it('tanpa entitlement perilaku tidak berubah', async () => {
+    const { registrar, invoke } = fakeRegistrar();
+    registerSystem(createRouter(registrar), createTestDb());
+    expect((await invoke('system:getSchemaVersion')).success).toBe(true);
+  });
 });

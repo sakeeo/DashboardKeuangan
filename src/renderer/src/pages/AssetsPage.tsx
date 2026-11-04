@@ -15,6 +15,7 @@ import { validateAsset } from '@renderer/lib/asset-form';
 import { budgetColor, budgetLabel } from '@renderer/lib/budget';
 import { todayLocal } from '@renderer/lib/today';
 import { useDataVersion } from '@renderer/stores/data';
+import { useIsBasic, useLicense, useReadOnly } from '@renderer/stores/license';
 import { formatIDR } from '@shared/money';
 import { Modal } from '@renderer/components/shared/Modal';
 
@@ -25,6 +26,8 @@ const BAR: Record<'success' | 'warning' | 'error', string> = { success: 'bg-stat
 
 export function AssetsPage() {
   const version = useDataVersion((s) => s.version);
+  const basic = useIsBasic();
+  const readOnly = useReadOnly();
   const [tab, setTab] = useState<'asset' | 'budget'>('asset');
   const [assets, setAssets] = useState<AssetRow[]>([]);
   const [accounts, setAccounts] = useState<AccountRow[]>([]);
@@ -129,8 +132,8 @@ export function AssetsPage() {
               searchText={(a) => a.name} emptyText="Belum ada aset tetap." />
           </div>
           <aside className="flex w-[340px] shrink-0 flex-col gap-3 overflow-y-auto">
-            <button type="button" className={btn} onClick={() => setAdding((v) => !v)}>Tambah aset</button>
-            <button type="button" className={btn} onClick={runDepreciation}>Hitung penyusutan sampai bulan ini</button>
+            <button type="button" className={`${btn} disabled:opacity-60`} disabled={readOnly} onClick={() => { if (basic) useLicense.getState().openUpgrade(); else setAdding((v) => !v); }}>Tambah aset{basic ? ' · Advance' : ''}</button>
+            <button type="button" className={`${btn} disabled:opacity-60`} disabled={readOnly} onClick={runDepreciation}>Hitung penyusutan sampai bulan ini</button>
             {adding && (
               <div className="space-y-3 rounded-xl border border-line bg-surface shadow-card p-4">
                 <div>
@@ -180,12 +183,19 @@ export function AssetsPage() {
             <DataTable caption="Anggaran bulan ini" columns={budgetColumns} rows={budgets} rowKey={(b) => b.accountId} pageSize="fit"
               searchText={(b) => b.name} emptyText="Belum ada anggaran bulan ini." />
           </div>
-          <aside className="w-[340px] shrink-0 space-y-3 overflow-y-auto rounded-xl border border-line bg-surface shadow-card p-4">
-            <p className="text-[15px] font-semibold">Batasi biaya bulan ini</p>
-            <ChipGroup ariaLabel="Jenis biaya" items={expenseAccounts.map((a) => ({ value: a.id, label: a.name }))} value={budAcc} onChange={setBudAcc} />
-            <CurrencyInput label="Batas biaya sebulan" value={budAmount} onChange={setBudAmount} />
-            <button type="button" onClick={saveBudget} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Simpan anggaran</button>
-          </aside>
+          {basic ? (
+            <aside className="w-[340px] shrink-0 space-y-3 overflow-y-auto rounded-xl border border-line bg-surface shadow-card p-4">
+              <p className="text-[15px] font-semibold">{budgets.length > 0 ? 'Anggaran hanya bisa dibaca di paket Basic' : 'Atur batas biaya bulanan di paket Advance'}</p>
+              {budgets.length === 0 && <button type="button" className={btn} onClick={() => useLicense.getState().openUpgrade()}>Atur anggaran · Advance</button>}
+            </aside>
+          ) : (
+            <aside className="w-[340px] shrink-0 space-y-3 overflow-y-auto rounded-xl border border-line bg-surface shadow-card p-4">
+              <p className="text-[15px] font-semibold">Batasi biaya bulan ini</p>
+              <ChipGroup ariaLabel="Jenis biaya" items={expenseAccounts.map((a) => ({ value: a.id, label: a.name }))} value={budAcc} onChange={setBudAcc} />
+              <CurrencyInput label="Batas biaya sebulan" value={budAmount} onChange={setBudAmount} />
+              <button type="button" disabled={readOnly} onClick={saveBudget} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60">Simpan anggaran</button>
+            </aside>
+          )}
         </div>
         </div>
       )}

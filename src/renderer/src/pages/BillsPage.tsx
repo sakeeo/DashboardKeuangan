@@ -12,12 +12,14 @@ import { call } from '@renderer/lib/api';
 import { describeDue, statusLabel, statusTone } from '@renderer/lib/billing';
 import { todayLocal } from '@renderer/lib/today';
 import { useDataVersion } from '@renderer/stores/data';
+import { useReadOnly } from '@renderer/stores/license';
 import { formatIDR } from '@shared/money';
 
 type Tab = 'invoice' | 'bill';
 
 export function BillsPage() {
   const version = useDataVersion((s) => s.version);
+  const readOnly = useReadOnly();
   const [tab, setTab] = useState<Tab>('invoice');
   const [onlyOpen, setOnlyOpen] = useState('open');
   const [rows, setRows] = useState<DocRow[]>([]);
@@ -47,7 +49,7 @@ export function BillsPage() {
           className="rounded-md bg-primary px-3 py-1 text-sm font-semibold text-on-primary hover:bg-primary-hover">{isInvoice ? 'Tandai Lunas' : 'Bayar Sekarang'}</button> : null) }
   ];
 
-  const actions = <button type="button" onClick={() => setNewOpen(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Tambah tagihan</button>;
+  const actions = <button type="button" disabled={readOnly} onClick={() => setNewOpen(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60">Tambah tagihan</button>;
   return (
     <PageContainer title="Tagihan" subtitle="Pantau tagihan ke pelanggan dan dari pemasok" actions={actions} fit>
       <div className="flex h-full min-h-0 flex-col gap-3">
@@ -59,7 +61,7 @@ export function BillsPage() {
         <div className="min-h-0 flex-1">
           <DataTable caption="Daftar tagihan" columns={columns} rows={shown} rowKey={(r) => r.id} pageSize="fit" searchText={(r) => `${r.partyName} ${r.number}`}
             defaultSort={{ key: 'due', dir: 'asc' }} emptyText="Tidak ada tagihan yang perlu diurus."
-            emptyAction={<button type="button" onClick={() => setNewOpen(true)} className="min-h-[40px] rounded-md bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover">Tambah tagihan</button>} />
+            emptyAction={<button type="button" disabled={readOnly} onClick={() => setNewOpen(true)} className="min-h-[40px] rounded-md bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60">Tambah tagihan</button>} />
         </div>
       </div>
       <PayModal open={!!payDoc} doc={payDoc} onClose={() => setPayDoc(null)} />

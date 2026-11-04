@@ -1,5 +1,7 @@
 import { ErrorBoundary } from '@renderer/components/shared/ErrorBoundary';
 import { Header } from '@renderer/components/layout/Header';
+import { LicenseBanner } from '@renderer/components/license/LicenseBanner';
+import { UpgradeModal } from '@renderer/components/license/UpgradeModal';
 import { useGlobalShortcuts } from '@renderer/hooks/useGlobalShortcuts';
 import { SidebarNavigation } from '@renderer/components/layout/SidebarNavigation';
 import { useSidebar } from '@renderer/stores/sidebar';
@@ -35,11 +37,13 @@ export function App() {
           )}
           <div className={`glass-panel relative z-10 flex h-full min-w-0 flex-col overflow-hidden lg:rounded-3xl ${collapsed ? 'lg:ml-16' : 'lg:ml-60'} transition-[margin] duration-200`}>
             <Header />
+            <LicenseBanner />
             <ErrorBoundary key={page}>{page === 'dashboard' ? <DashboardPage /> : page === 'settings' ? <SettingsPage /> : page === 'transactions' ? <TransactionsPage /> : page === 'bills' ? <BillsPage /> : page === 'cash' ? <CashPage /> : page === 'assets' ? <AssetsPage /> : page === 'reports' ? <ReportsPage /> : page === 'backup' ? <BackupPage /> : <PlaceholderPage label={label} />}</ErrorBoundary>
           </div>
         </div>
       </div>
       <QuickEntryModal />
+      <UpgradeModal />
       <Toast />
     </div>
   );

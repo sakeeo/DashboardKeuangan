@@ -8,12 +8,14 @@ import { useToast } from '@renderer/components/shared/Toast';
 import { DataTable, type Column } from '@renderer/components/table/DataTable';
 import { call } from '@renderer/lib/api';
 import { useDataVersion } from '@renderer/stores/data';
+import { useReadOnly } from '@renderer/stores/license';
 import { formatIDR } from '@shared/money';
 
 const KIND_LABEL = { CASH: 'Uang tunai', BANK: 'Rekening bank', EWALLET: 'Dompet digital' } as const;
 
 export function CashPage() {
   const version = useDataVersion((s) => s.version);
+  const readOnly = useReadOnly();
   const [rows, setRows] = useState<FinancialAccountRow[]>([]);
   const [equity, setEquity] = useState<'capital' | 'drawing' | null>(null);
   const [adding, setAdding] = useState(false);
@@ -56,9 +58,9 @@ export function CashPage() {
             searchText={(r) => `${r.name} ${KIND_LABEL[r.kind]}`} emptyText="Belum ada rekening." />
         </div>
         <aside className="flex w-[340px] shrink-0 flex-col gap-3 overflow-y-auto">
-          <button type="button" className={btn} onClick={() => setEquity('capital')}>Tambah Modal</button>
-          <button type="button" className={btn} onClick={() => setEquity('drawing')}>Ambil Uang Pribadi</button>
-          <button type="button" className={btn} onClick={() => setAdding((v) => !v)}>Tambah rekening</button>
+          <button type="button" className={`${btn} disabled:opacity-60`} disabled={readOnly} onClick={() => setEquity('capital')}>Tambah Modal</button>
+          <button type="button" className={`${btn} disabled:opacity-60`} disabled={readOnly} onClick={() => setEquity('drawing')}>Ambil Uang Pribadi</button>
+          <button type="button" className={`${btn} disabled:opacity-60`} disabled={readOnly} onClick={() => setAdding((v) => !v)}>Tambah rekening</button>
           {adding && (
             <div className="rounded-xl border border-line bg-surface shadow-card p-4">
               <label htmlFor="fa-name" className="mb-2 block text-[15px] font-semibold">Nama rekening</label>

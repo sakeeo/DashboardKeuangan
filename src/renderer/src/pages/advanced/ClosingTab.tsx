@@ -3,6 +3,7 @@ import type { FiscalClosingRow } from '@main/services/accounting/fiscal-closing.
 import type { PeriodRow } from '@main/services/accounting/period.service';
 import { ConfirmDialog } from '@renderer/components/shared/ConfirmDialog';
 import { useToast } from '@renderer/components/shared/Toast';
+import { DataTable, type Column } from '@renderer/components/table/DataTable';
 import { call } from '@renderer/lib/api';
 import { formatAmountCell } from '@renderer/lib/report-format';
 import { todayLocal } from '@renderer/lib/today';
@@ -31,21 +32,27 @@ export function ClosingTab() {
     catch (e) { setConfirm(false); setError((e as Error).message); }
   }
 
+  const columns: Column<PeriodRow>[] = [
+    { key: 'period', header: 'Periode', sortable: true, sortValue: (p) => p.periodKey, cell: (p) => p.periodKey },
+    { key: 'status', header: 'Status', sortable: true, width: '160px', sortValue: (p) => p.status, cell: (p) => (p.status === 'LOCKED' ? 'Terkunci' : 'Terbuka') },
+    { key: 'action', header: 'Aksi', width: '160px', cell: (p) => <button type="button" className="underline" onClick={() => toggle(p)}>{p.status === 'OPEN' ? 'Kunci' : 'Buka kunci'}</button> }
+  ];
+
   return (
-    <div className="space-y-5">
-      <div className="flex items-center gap-3">
-        <label htmlFor="cl-year" className="font-semibold">Tahun</label>
-        <input id="cl-year" type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} className="min-h-[40px] w-28 rounded-md border border-line px-2" />
-        <button type="button" onClick={() => setConfirm(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary">Tutup buku {year}</button>
+    <div className="flex h-full min-h-0 gap-6">
+      <div className="min-w-0 flex-1">
+        <DataTable caption="Periode pembukuan" columns={columns} rows={periods} rowKey={(p) => p.id} pageSize="fit"
+          defaultSort={{ key: 'period', dir: 'asc' }} emptyText="Belum ada periode untuk tahun ini." />
       </div>
-      {error && <p role="alert" className="text-status-error-fg">{error}</p>}
-      <table className="w-full max-w-xl rounded-lg border border-line bg-surface text-sm">
-        <thead><tr className="bg-background text-left"><th className="p-2">Periode</th><th>Status</th><th /></tr></thead>
-        <tbody>{periods.map((p) => (
-          <tr key={p.id} className="border-t border-divider"><td className="p-2 font-mono">{p.periodKey}</td><td>{p.status === 'LOCKED' ? 'Terkunci' : 'Terbuka'}</td>
-            <td><button type="button" className="underline" onClick={() => toggle(p)}>{p.status === 'OPEN' ? 'Kunci' : 'Buka kunci'}</button></td></tr>))}</tbody>
-      </table>
-      {closings.length > 0 && <p className="text-sm">Tahun yang sudah ditutup: {closings.map((c) => c.fiscalYear).join(', ')}</p>}
+      <aside className="w-[320px] shrink-0 space-y-3 overflow-hidden rounded-lg border border-line bg-surface p-4">
+        <div className="flex items-center gap-3">
+          <label htmlFor="cl-year" className="font-semibold">Tahun</label>
+          <input id="cl-year" type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} className="min-h-[40px] w-28 rounded-md border border-line bg-surface px-2" />
+        </div>
+        <button type="button" onClick={() => setConfirm(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary">Tutup buku {year}</button>
+        {error && <p role="alert" className="text-status-error-fg">{error}</p>}
+        {closings.length > 0 && <p className="text-sm">Tahun yang sudah ditutup: {closings.map((c) => c.fiscalYear).join(', ')}</p>}
+      </aside>
       <ConfirmDialog open={confirm} title={`Tutup buku ${year}?`} confirmLabel="Ya, tutup buku" onConfirm={close} onCancel={() => setConfirm(false)}
         message="Saldo pendapatan dan beban dipindahkan ke Laba Ditahan, lalu seluruh periode tahun ini dikunci permanen." />
     </div>

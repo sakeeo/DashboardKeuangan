@@ -35,7 +35,8 @@ export const reportsApi = {
   'coa:setActive': out<AccountRow>()(z.object({ id: z.string(), active: z.boolean() })),
   'journal:list': out<{ rows: JournalListRow[]; total: number }>()(z.object({
     from: IsoDateSchema.optional(), to: IsoDateSchema.optional(), q: z.string().optional(),
-    limit: z.number().int().positive().max(500).optional(), offset: z.number().int().nonnegative().optional() }).optional()),
+    limit: z.number().int().positive().max(500).optional(), offset: z.number().int().nonnegative().optional(),
+    sort: z.object({ key: z.enum(['date', 'number', 'total', 'description']), dir: z.enum(['asc', 'desc']) }).optional() }).optional()),
   'journal:getLines': out<{ code: string; name: string; debit: number; credit: number }[]>()(z.object({ journalId: z.string() })),
   'journal:postManual': out<{ id: string; journalNumber: string }>()(z.object({ date: IsoDateSchema, description: z.string().trim().min(1), lines: z.array(manualLine).min(2) })),
   'journal:reverse': out<{ originalId: string; reversalId: string; journalNumber: string }>()(z.object({ journalId: z.string(), reason: z.string().trim().min(1) })),

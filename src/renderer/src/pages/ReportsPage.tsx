@@ -66,23 +66,24 @@ export function ReportsPage() {
     } catch (e) { setError((e as Error).message); }
   }
 
-  const btn = 'min-h-[44px] rounded-md border border-line bg-surface px-5 font-semibold hover:border-fg';
+  const btn = 'min-h-[40px] rounded-md border border-line bg-surface px-4 text-sm font-semibold hover:border-fg';
   return (
-    <PageContainer title="Laporan">
-      <div className="mb-5"><ChipGroup ariaLabel="Jenis laporan" items={TABS} value={tab} onChange={setTab} /></div>
+    <PageContainer title="Laporan" actions={<ChipGroup ariaLabel="Jenis laporan" items={TABS} value={tab} onChange={setTab} />} fit>
       {tab === 'advanced' ? <AdvancedAccountingPage /> : (
-        <>
-          <PeriodPicker onChange={setRange} />
-          <div className="mb-4 flex flex-wrap items-center gap-3">
-            <button type="button" className={btn} onClick={() => save('xlsx')}>Simpan Excel</button>
-            <button type="button" className={btn} onClick={() => save('pdf')}>Simpan PDF</button>
-            {balanceNote && (balanceNote.ok
-              ? <span className="rounded-sm bg-status-success/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-success-fg">✓ Seimbang</span>
-              : <span role="alert" className="rounded-sm bg-status-error/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-error-fg">⚠ Tidak seimbang, selisih {formatIDR(balanceNote.diff)}</span>)}
+        <div className="flex h-full min-h-0 flex-col">
+          <div className="flex shrink-0 flex-wrap items-start justify-between gap-3">
+            <PeriodPicker onChange={setRange} />
+            <div className="mb-3 flex flex-wrap items-center gap-3">
+              {balanceNote && (balanceNote.ok
+                ? <span className="rounded-sm bg-status-success/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-success-fg">✓ Seimbang</span>
+                : <span role="alert" className="rounded-sm bg-status-error/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-error-fg">⚠ Tidak seimbang, selisih {formatIDR(balanceNote.diff)}</span>)}
+              <button type="button" className={btn} onClick={() => save('xlsx')}>Simpan Excel</button>
+              <button type="button" className={btn} onClick={() => save('pdf')}>Simpan PDF</button>
+            </div>
           </div>
-          {error && <p role="alert" className="mb-3 text-status-error-fg">{error}</p>}
-          {table && <ReportTable table={table} />}
-        </>
+          {error && <p role="alert" className="mb-2 shrink-0 text-status-error-fg">{error}</p>}
+          <div className="min-h-0 flex-1">{table && <ReportTable table={table} />}</div>
+        </div>
       )}
     </PageContainer>
   );

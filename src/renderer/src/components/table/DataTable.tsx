@@ -15,12 +15,14 @@ export interface DataTableProps<T> {
   caption: string; columns: Column<T>[]; rows: T[]; rowKey: (r: T) => string;
   mode?: 'client' | 'server'; searchText?: (r: T) => string; defaultSort?: Sort;
   pageSize?: number | 'fit'; emptyText: string; toolbar?: ReactNode;
+  /** Baris footer tetap (mis. total) di bawah tabel; satu array sel per baris, sejajar dengan `columns`. */
+  footer?: ReactNode[][];
   server?: { total: number; page: number; sort?: Sort; search: string; onChange(q: { page: number; pageSize: number; sort?: Sort; search: string }): void };
 }
 
 export function DataTable<T>(p: DataTableProps<T>) {
   const isServer = p.mode === 'server';
-  const fit = useFitRows(ROW_H, CHROME_H + (p.toolbar || p.searchText || isServer ? TOOLBAR_H : 0));
+  const fit = useFitRows(ROW_H, CHROME_H + (p.toolbar || p.searchText || isServer ? TOOLBAR_H : 0) + (p.footer?.length ?? 0) * ROW_H);
   const pageSize = p.pageSize === 'fit' ? fit.rows : p.pageSize ?? 10;
   const [lPage, setLPage] = useState(0);
   const [lSort, setLSort] = useState<Sort | undefined>(p.defaultSort);
@@ -107,6 +109,20 @@ export function DataTable<T>(p: DataTableProps<T>) {
           </tbody>
         </table>
       </div>
+      {p.footer && p.footer.length > 0 && (
+        <table data-testid="report-footer" className="w-full shrink-0 table-fixed border-t border-line bg-background text-sm font-semibold">
+          <tbody>
+            {p.footer.map((cells, i) => (
+              <tr key={i} className="h-10">
+                {p.columns.map((c, ci) => (
+                  <td key={c.key} style={c.width && i === 0 ? { width: c.width } : undefined}
+                    className={`truncate px-4 ${c.align === 'right' ? 'text-right font-mono tabular-nums' : ''}`}>{cells[ci]}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
       <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-t border-divider px-4 text-sm text-fg-muted">
         <span>Menampilkan {start}–{end} dari {total}</span>
         <div className="flex items-center gap-3">

@@ -29,6 +29,33 @@ export function buildJournalLines(
     : [{ accountId: a.counterAccountId, debit: amount, credit: 0 }, { accountId: a.cashAccountId, debit: 0, credit: amount }];
 }
 
+export interface SourceTransactionParams {
+  type: 'INCOME' | 'EXPENSE' | 'TRANSFER' | 'CAPITAL' | 'DRAWING';
+  date: IsoDate; amount: number; description: string; referenceNumber?: string; idempotencyKey: string;
+  lines: JournalLineInput[]; counterAccountId: string;
+}
+export interface SourceTransactionResult { transactionId: string; journalId: string; transactionNumber: string; deduplicated: boolean }
+
+/** Menyimpan dokumen sumber + jurnalnya secara atomik; idempoten berdasarkan idempotencyKey. */
+export function recordSourceTransaction(db: Database.Database, engine: AccountingEngine, ctx: Ctx, p: SourceTransactionParams): SourceTransactionResult {
+  return db.transaction((): SourceTransactionResult => {
+    const dup = db.prepare('SELECT id, journal_entry_id, transaction_number FROM transactions WHERE business_id = ? AND idempotency_key = ?')
+      .get(ctx.businessId, p.idempotencyKey) as any;
+    if (dup) return { transactionId: dup.id, journalId: dup.journal_entry_id, transactionNumber: dup.transaction_number, deduplicated: true };
+    const txId = newId();
+    const number = nextNumber(db, 'transactions', 'transaction_number', ctx.businessId, 'TRX', p.date);
+    db.prepare(`INSERT INTO transactions (id, business_id, transaction_number, transaction_type, transaction_date, description, total_amount, status, reference_number, idempotency_key, created_by)
+      VALUES (?, ?, ?, ?, ?, ?, ?, 'POSTED', ?, ?, ?)`).run(txId, ctx.businessId, number, p.type, p.date, p.description, p.amount, p.referenceNumber ?? null, p.idempotencyKey, ctx.userId);
+    const journal = engine.post(
+      { businessId: ctx.businessId, date: p.date, description: p.description, sourceModule: 'TRANSACTION', transactionId: txId, createdBy: ctx.userId }, p.lines);
+    db.prepare('UPDATE transactions SET journal_entry_id = ? WHERE id = ?').run(journal.id, txId);
+    db.prepare('INSERT INTO transaction_lines (id, transaction_id, account_id, amount, description) VALUES (?, ?, ?, ?, ?)')
+      .run(newId(), txId, p.counterAccountId, p.amount, p.description);
+    writeAudit(db, ctx, 'CREATE', 'TRANSACTION', txId, undefined, { type: p.type, amount: p.amount, number });
+    return { transactionId: txId, journalId: journal.id, transactionNumber: number, deduplicated: false };
+  })();
+}
+
 export class TransactionService {
   private readonly financial: FinancialAccountService;
 
@@ -69,18 +96,11 @@ export class TransactionService {
         cashAccountId = fa.accountId; counterAccountId = cat.account_id; description = input.description ?? cat.name;
       }
 
-      const txId = newId();
-      const number = nextNumber(this.db, 'transactions', 'transaction_number', ctx.businessId, 'TRX', input.date);
-      this.db.prepare(`INSERT INTO transactions (id, business_id, transaction_number, transaction_type, transaction_date, description, total_amount, status, reference_number, idempotency_key, created_by)
-        VALUES (?, ?, ?, ?, ?, ?, ?, 'POSTED', ?, ?, ?)`).run(txId, ctx.businessId, number, input.type, input.date, description, input.amount, input.referenceNumber ?? null, input.idempotencyKey, ctx.userId);
-      const journal = this.engine.post(
-        { businessId: ctx.businessId, date: input.date, description, sourceModule: 'TRANSACTION', transactionId: txId, createdBy: ctx.userId },
-        buildJournalLines(input.type, input.amount, { cashAccountId, counterAccountId }));
-      this.db.prepare('UPDATE transactions SET journal_entry_id = ? WHERE id = ?').run(journal.id, txId);
-      this.db.prepare('INSERT INTO transaction_lines (id, transaction_id, account_id, amount, description) VALUES (?, ?, ?, ?, ?)')
-        .run(newId(), txId, counterAccountId, input.amount, description);
-      writeAudit(this.db, ctx, 'CREATE', 'TRANSACTION', txId, undefined, { type: input.type, amount: input.amount, number });
-      return { transactionId: txId, journalId: journal.id, transactionNumber: number, deduplicated: false };
+      return recordSourceTransaction(this.db, this.engine, ctx, {
+        type: input.type, date: input.date, amount: input.amount, description, referenceNumber: input.referenceNumber,
+        idempotencyKey: input.idempotencyKey, counterAccountId,
+        lines: buildJournalLines(input.type, input.amount, { cashAccountId, counterAccountId })
+      });
     })();
   }
 

@@ -11,3 +11,8 @@ export interface JournalEntryInput {
 }
 export interface PostedJournal { id: string; journalNumber: string }
 export interface IpcResponse<T> { success: boolean; data?: T; error?: { code: string; message: string; details?: unknown } }
+
+/** Data kop laporan dari profil usaha. */
+export interface BusinessHeader {
+  name: string; address: string | null; phone: string | null; email: string | null; logoDataUrl: string | null;
+}

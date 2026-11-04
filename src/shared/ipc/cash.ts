@@ -4,7 +4,7 @@ import type { BusinessProfile } from '../../main/services/business.service';
 import type { FinancialAccountRow } from '../../main/services/financial-account.service';
 import type { CategoryRow, TransactionListRow } from '../../main/services/transaction.service';
 import type { StatementRow } from '../../main/services/reconciliation.service';
-import { SetupBusinessSchema } from '../schemas/business';
+import { SetupBusinessSchema, UpdateProfileSchema } from '../schemas/business';
 import { IsoDateSchema } from '../schemas/common';
 import { CreateFinancialAccountSchema } from '../schemas/financial-account';
 import { OpeningBalanceSchema } from '../schemas/opening-balance';
@@ -24,6 +24,8 @@ export const cashApi = {
   'business:getProfile': out<BusinessProfile | null>()(z.undefined()),
   'business:setup': out<{ businessId: string }>()(SetupBusinessSchema),
   'business:completeSetup': out<null>()(z.undefined()),
+  'business:updateProfile': out<BusinessProfile>()(UpdateProfileSchema),
+  'business:setLogo': out<BusinessProfile>()(z.object({ dataUrl: z.string().nullable() })),
   'coa:getAccounts': out<AccountRow[]>()(z.undefined()),
   'category:list': out<CategoryRow[]>()(z.object({ type: z.enum(['INCOME', 'EXPENSE']).optional() }).optional()),
   'financialAccount:list': out<FinancialAccountRow[]>()(z.object({ includeInactive: z.boolean().optional() }).optional()),

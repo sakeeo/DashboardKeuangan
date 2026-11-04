@@ -9,6 +9,8 @@ export function registerCash(register: Register, s: Services, db: Database.Datab
 
   register('business:getProfile', () => s.business.getProfile());
   register('business:setup', (input) => ({ businessId: s.business.setup(input).businessId }));
+  register('business:updateProfile', (input) => s.business.updateProfile(ctx(), input));
+  register('business:setLogo', (input) => s.business.setLogo(ctx(), input.dataUrl));
   register('business:completeSetup', () => { s.business.completeSetup(ctx()); return null; });
   register('coa:getAccounts', () => s.accounts.list(ctx()));
   register('category:list', (input) => s.transactions.listCategories(ctx(), input?.type));

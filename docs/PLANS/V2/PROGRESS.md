@@ -8,7 +8,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] Gate U1 — `vitest tests/theme tests/copy` 38 pass + typecheck bersih
 
 ## U2 Profil Usaha
-- [ ] U2.1 Migrasi 005 + BusinessService + IPC
+- [x] U2.1 Migrasi 005 + profil + logo + IPC — `vitest tests/business tests/cash/ipc.test.ts tests/database tests/backup` pass
 - [ ] U2.2 Halaman Pengaturan + Header profil
 - [ ] Gate U2
 

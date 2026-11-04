@@ -7,6 +7,12 @@ import type { Ctx } from '@shared/types';
 import { newId } from '@main/utils/id';
 import { writeAudit } from '@main/utils/audit';
 
+/** Nama berkas cadangan: `<nama usaha>_backup_<stempel>.db`; karakter terlarang Windows dibuang, spasi jadi garis bawah. */
+export function backupFileName(businessName: string | null | undefined, stamp: string): string {
+  const slug = (businessName ?? '').replace(/[\\/:*?"<>|]/g, '').trim().replace(/\s+/g, '_').replace(/^[._]+|[._]+$/g, '').slice(0, 40);
+  return `${slug || 'usaha'}_backup_${stamp}.db`;
+}
+
 export interface BackupResult { id: string; filePath: string; fileSize: number; checksum: string }
 export interface BackupRow {
   id: string; filePath: string; fileSize: number; type: 'MANUAL' | 'AUTOMATIC'; status: 'SUCCESS' | 'FAILED'; checksum: string | null; createdAt: string;
@@ -17,7 +23,8 @@ export class BackupService {
 
   /** Cadangan lewat SQLite Online Backup API (aman terhadap mode WAL), diverifikasi integritasnya. */
   async create(ctx: Ctx, type: 'MANUAL' | 'AUTOMATIC', stamp: string): Promise<BackupResult> {
-    const filePath = join(this.backupDir, `umkm_backup_${stamp}.db`);
+    const businessName = this.db.prepare('SELECT name FROM businesses LIMIT 1').pluck().get() as string | undefined;
+    const filePath = join(this.backupDir, backupFileName(businessName, stamp));
     try {
       mkdirSync(this.backupDir, { recursive: true });
       this.db.pragma('wal_checkpoint(TRUNCATE)');

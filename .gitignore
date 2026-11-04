@@ -6,3 +6,5 @@ coverage
 *.db-wal
 *.db-shm
 .superpowers
+test-results
+playwright-report

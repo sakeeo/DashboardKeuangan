@@ -73,6 +73,6 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] T8.3 Cadangan otomatis — b3df8ce — vitest tests/backup (auto-backup, ipc) + renderer + ipc + copy — 66 lulus; retensi 30, nama umkm_backup_*.db sesuai BACKUP_AND_RECOVERY
 - [x] T8.4 Kunci aplikasi — b6f51b4 — vitest tests/auth (12 lulus) + renderer+copy+ipc; bcryptjs faktor 12 menggantikan scrypt sesuai SECURITY.md
 - [x] T8.5 Uji crash — e264197 — vitest tests/reliability/crash.test.ts — 1 lulus
-- [ ] T8.6 Installer
+- [x] T8.6 Installer — 7cf8a5d — npm run pack OK (exe + prebuild N-API better-sqlite3 ada di win-unpacked)
 - [ ] T8.7 Smoke E2E + checklist
 - [ ] Gate T8

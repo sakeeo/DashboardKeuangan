@@ -32,11 +32,11 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] Gate T3 — vitest tests/cash 27 tes lulus, typecheck bersih (setelah perbaikan tipe InOf/ParsedOf), impacted ipc+renderer 46 tes lulus
 
 ## T4 Piutang & Utang
-- [ ] T4.1 PartyService
-- [ ] T4.2 InvoiceService
-- [ ] T4.3 BillService
-- [ ] T4.4 SettlementService
-- [ ] T4.5 Overdue + aging
+- [x] T4.1 PartyService — 3b4b91b — vitest tests/billing/party.test.ts shared.test.ts — lulus
+- [x] T4.2 InvoiceService — a7e031a — vitest tests/billing/invoice.test.ts — 5 lulus
+- [x] T4.3 BillService — c2f22cb — vitest tests/billing/bill.test.ts — 5 lulus
+- [x] T4.4 SettlementService — 9e9f162 — vitest tests/billing/settlement.test.ts — 6 lulus
+- [x] T4.5 Overdue + aging — 8733715 — vitest tests/billing/aging.test.ts — 3 lulus
 - [ ] T4.6 IPC T4
 - [ ] T4.7 UI Tagihan
 - [ ] Gate T4

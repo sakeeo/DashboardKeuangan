@@ -7,6 +7,7 @@ import { PageContainer } from '@renderer/components/layout/PageContainer';
 import { ChipGroup } from '@renderer/components/shared/ChipGroup';
 import { CurrencyInput } from '@renderer/components/shared/CurrencyInput';
 import { StatusBadge } from '@renderer/components/shared/StatusBadge';
+import { DataTable, type Column } from '@renderer/components/table/DataTable';
 import { useToast } from '@renderer/components/shared/Toast';
 import { call } from '@renderer/lib/api';
 import { validateAsset } from '@renderer/lib/asset-form';
@@ -89,48 +90,58 @@ export function AssetsPage() {
     catch (e) { setServerError((e as Error).message); }
   }
 
-  const btn = 'min-h-[44px] rounded-md border border-line bg-surface px-5 font-semibold hover:border-fg';
-  return (
-    <PageContainer title="Aset & Anggaran">
-      <div className="mb-5"><ChipGroup ariaLabel="Bagian" items={[{ value: 'asset', label: 'Aset tetap' }, { value: 'budget', label: 'Anggaran biaya' }]} value={tab} onChange={setTab} /></div>
-      {serverError && <p role="alert" className="mb-4 text-status-error-fg">{serverError}</p>}
+  const assetColumns: Column<AssetRow>[] = [
+    { key: 'name', header: 'Aset', sortable: true, sortValue: (a) => a.name, cell: (a) => a.name },
+    { key: 'cost', header: 'Harga beli', sortable: true, align: 'right', width: '150px', sortValue: (a) => a.cost, cell: (a) => formatIDR(a.cost) },
+    { key: 'life', header: 'Umur (bulan)', sortable: true, align: 'right', width: '130px', sortValue: (a) => a.usefulLifeMonths, cell: (a) => String(a.usefulLifeMonths) },
+    { key: 'book', header: 'Nilai buku', sortable: true, align: 'right', width: '150px', sortValue: (a) => a.bookValue, cell: (a) => formatIDR(a.bookValue) },
+    { key: 'status', header: 'Status', width: '150px', cell: (a) => <StatusBadge tone={STATUS[a.status].tone}>{STATUS[a.status].label}</StatusBadge> },
+    { key: 'action', header: 'Aksi', width: '150px', cell: (a) => (a.status !== 'DISPOSED'
+      ? <button type="button" className="text-sm font-semibold underline" onClick={() => setDisposing(a)}>Jual / lepas aset</button> : null) }
+  ];
+  const budgetColumns: Column<BudgetRow>[] = [
+    { key: 'name', header: 'Jenis biaya', sortable: true, width: '220px', sortValue: (b) => b.name, cell: (b) => b.name },
+    { key: 'used', header: 'Pemakaian', cell: (b) => (
+      <span className="flex items-center gap-2"><span className="h-2 flex-1 overflow-hidden rounded bg-divider"><span className={`block h-full ${BAR[budgetColor(b.level)]}`} style={{ width: `${Math.min(100, b.percent)}%` }} /></span><span className="w-12 text-right text-xs">{b.percent}%</span></span>) },
+    { key: 'actual', header: 'Terpakai', sortable: true, align: 'right', width: '150px', sortValue: (b) => b.actual, cell: (b) => formatIDR(b.actual) },
+    { key: 'budget', header: 'Batas', sortable: true, align: 'right', width: '150px', sortValue: (b) => b.budget, cell: (b) => formatIDR(b.budget) },
+    { key: 'level', header: 'Status', width: '150px', cell: (b) => <StatusBadge tone={budgetColor(b.level)}>{budgetLabel(b.level)}</StatusBadge> }
+  ];
 
+  const btn = 'min-h-[44px] rounded-md border border-line bg-surface px-5 font-semibold hover:border-fg';
+  const actions = <ChipGroup ariaLabel="Bagian" items={[{ value: 'asset', label: 'Aset tetap' }, { value: 'budget', label: 'Anggaran biaya' }]} value={tab} onChange={setTab} />;
+  return (
+    <PageContainer title="Aset & Anggaran" actions={actions} fit>
+      {serverError && <p role="alert" className="mb-2 text-status-error-fg">{serverError}</p>}
       {tab === 'asset' && (
-        <>
-          <div className="mb-5 flex flex-wrap gap-3">
+        <div className="flex h-full min-h-0 gap-6">
+          <div className="min-w-0 flex-1">
+            <DataTable caption="Daftar aset" columns={assetColumns} rows={assets} rowKey={(a) => a.id} pageSize="fit"
+              searchText={(a) => a.name} emptyText="Belum ada aset tetap." />
+          </div>
+          <aside className="flex w-[340px] shrink-0 flex-col gap-3 overflow-hidden">
             <button type="button" className={btn} onClick={() => setAdding((v) => !v)}>Tambah aset</button>
             <button type="button" className={btn} onClick={runDepreciation}>Hitung penyusutan sampai bulan ini</button>
-          </div>
-          {adding && (
-            <div className="mb-6 space-y-4 rounded-lg border border-line bg-surface p-5">
-              <div>
-                <label htmlFor="as-name" className="mb-2 block text-[15px] font-semibold">Nama aset</label>
-                <input id="as-name" value={name} onChange={(e) => setName(e.target.value)} className="min-h-[44px] w-72 rounded-md border border-line px-3" />
-                {errors.name && <p role="alert" className="mt-1 text-[13px] text-status-error-fg">{errors.name}</p>}
+            {adding && (
+              <div className="space-y-3 rounded-lg border border-line bg-surface p-4">
+                <div>
+                  <label htmlFor="as-name" className="mb-1 block text-[15px] font-semibold">Nama aset</label>
+                  <input id="as-name" value={name} onChange={(e) => setName(e.target.value)} className="min-h-[44px] w-full rounded-md border border-line px-3" />
+                  {errors.name && <p role="alert" className="mt-1 text-[13px] text-status-error-fg">{errors.name}</p>}
+                </div>
+                <ChipGroup ariaLabel="Jenis aset" items={assetAccounts.map((a) => ({ value: a.id, label: a.name }))} value={assetAcc} onChange={setAssetAcc} />
+                {errors.assetAccountId && <p role="alert" className="text-[13px] text-status-error-fg">{errors.assetAccountId}</p>}
+                <CurrencyInput label="Harga beli" value={cost} onChange={setCost} error={errors.cost} />
+                <CurrencyInput label="Nilai sisa di akhir pemakaian (boleh 0)" value={residual} onChange={setResidual} error={errors.residual} />
+                <div>
+                  <label htmlFor="as-life" className="mb-1 block text-[15px] font-semibold">Umur pakai (bulan)</label>
+                  <input id="as-life" type="number" min={1} value={life} onChange={(e) => setLife(Number(e.target.value))} className="min-h-[44px] w-32 rounded-md border border-line px-3" />
+                  {errors.usefulLifeMonths && <p role="alert" className="mt-1 text-[13px] text-status-error-fg">{errors.usefulLifeMonths}</p>}
+                </div>
+                <button type="button" onClick={addAsset} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Simpan aset</button>
               </div>
-              <ChipGroup ariaLabel="Jenis aset" items={assetAccounts.map((a) => ({ value: a.id, label: a.name }))} value={assetAcc} onChange={setAssetAcc} />
-              {errors.assetAccountId && <p role="alert" className="text-[13px] text-status-error-fg">{errors.assetAccountId}</p>}
-              <CurrencyInput label="Harga beli" value={cost} onChange={setCost} error={errors.cost} />
-              <CurrencyInput label="Nilai sisa di akhir pemakaian (boleh 0)" value={residual} onChange={setResidual} error={errors.residual} />
-              <div>
-                <label htmlFor="as-life" className="mb-2 block text-[15px] font-semibold">Umur pakai (bulan)</label>
-                <input id="as-life" type="number" min={1} value={life} onChange={(e) => setLife(Number(e.target.value))} className="min-h-[44px] w-32 rounded-md border border-line px-3" />
-                {errors.usefulLifeMonths && <p role="alert" className="mt-1 text-[13px] text-status-error-fg">{errors.usefulLifeMonths}</p>}
-              </div>
-              <button type="button" onClick={addAsset} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Simpan aset</button>
-            </div>
-          )}
-          <section className="rounded-lg border border-line bg-surface p-6" aria-label="Daftar aset">
-            {assets.length === 0 && <p className="py-6 text-center text-fg-muted">Belum ada aset tetap.</p>}
-            {assets.map((a) => (
-              <div key={a.id} className="flex items-center gap-4 border-t border-divider py-3.5 first:border-t-0">
-                <div className="min-w-0 flex-1"><b className="block text-[15px]">{a.name}</b><small className="text-[13px] text-fg-muted">Harga beli {formatIDR(a.cost)} · umur {a.usefulLifeMonths} bulan</small></div>
-                <StatusBadge tone={STATUS[a.status].tone}>{STATUS[a.status].label}</StatusBadge>
-                <span className="font-mono text-[15px]">Nilai buku {formatIDR(a.bookValue)}</span>
-                {a.status !== 'DISPOSED' && <button type="button" className="min-h-[40px] text-sm font-semibold underline" onClick={() => setDisposing(a)}>Jual / lepas aset</button>}
-              </div>
-            ))}
-          </section>
+            )}
+          </aside>
           {disposing && (
             <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4">
               <div role="dialog" aria-modal="true" aria-labelledby="dp-title" className="w-full max-w-[480px] rounded-lg bg-surface p-7 shadow-lg">
@@ -146,31 +157,22 @@ export function AssetsPage() {
               </div>
             </div>
           )}
-        </>
+        </div>
       )}
 
       {tab === 'budget' && (
-        <>
-          <div className="mb-6 space-y-4 rounded-lg border border-line bg-surface p-5">
+        <div className="flex h-full min-h-0 gap-6">
+          <div className="min-w-0 flex-1">
+            <DataTable caption="Anggaran bulan ini" columns={budgetColumns} rows={budgets} rowKey={(b) => b.accountId} pageSize="fit"
+              searchText={(b) => b.name} emptyText="Belum ada anggaran bulan ini." />
+          </div>
+          <aside className="w-[340px] shrink-0 space-y-3 overflow-hidden rounded-lg border border-line bg-surface p-4">
             <p className="text-[15px] font-semibold">Batasi biaya bulan ini</p>
             <ChipGroup ariaLabel="Jenis biaya" items={expenseAccounts.map((a) => ({ value: a.id, label: a.name }))} value={budAcc} onChange={setBudAcc} />
             <CurrencyInput label="Batas biaya sebulan" value={budAmount} onChange={setBudAmount} />
             <button type="button" onClick={saveBudget} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Simpan anggaran</button>
-          </div>
-          <section className="rounded-lg border border-line bg-surface p-6" aria-label="Anggaran bulan ini">
-            {budgets.length === 0 && <p className="py-6 text-center text-fg-muted">Belum ada anggaran bulan ini.</p>}
-            {budgets.map((b) => {
-              const color = budgetColor(b.level);
-              return (
-                <div key={b.accountId} className="border-t border-divider py-4 first:border-t-0">
-                  <div className="mb-1.5 flex items-center justify-between"><b className="text-[15px]">{b.name}</b><StatusBadge tone={color}>{budgetLabel(b.level)}</StatusBadge></div>
-                  <div className="h-2 overflow-hidden rounded bg-divider"><div className={`h-full ${BAR[color]}`} style={{ width: `${Math.min(100, b.percent)}%` }} /></div>
-                  <div className="mt-1 flex justify-between text-[13px] text-fg-muted"><span>Terpakai {formatIDR(b.actual)}</span><span>Batas {formatIDR(b.budget)} ({b.percent}%)</span></div>
-                </div>
-              );
-            })}
-          </section>
-        </>
+          </aside>
+        </div>
       )}
     </PageContainer>
   );

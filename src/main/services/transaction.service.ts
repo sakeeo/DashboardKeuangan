@@ -15,7 +15,10 @@ export interface TransactionFilter {
   from?: IsoDate; to?: IsoDate;
   type?: 'INCOME' | 'EXPENSE' | 'TRANSFER' | 'CAPITAL' | 'DRAWING' | 'OPENING_BALANCE';
   financialAccountId?: string; status?: 'POSTED' | 'REVERSED'; q?: string; limit?: number; offset?: number;
+  sort?: { key: 'date' | 'amount' | 'description' | 'number'; dir: 'asc' | 'desc' };
 }
+
+const SORT_COLUMNS = { date: 't.transaction_date', amount: 't.total_amount', description: 't.description', number: 't.transaction_number' } as const;
 export interface TransactionListRow {
   id: string; number: string; type: string; date: IsoDate; description: string | null;
   amount: number; status: string; accountLabel: string;
@@ -133,8 +136,11 @@ export class TransactionService {
       params.push(f.financialAccountId);
     }
     const w = where.join(' AND ');
+    const order = f.sort && f.sort.key in SORT_COLUMNS
+      ? `${SORT_COLUMNS[f.sort.key]} ${f.sort.dir === 'asc' ? 'ASC' : 'DESC'}, t.transaction_number DESC`
+      : 't.transaction_date DESC, t.transaction_number DESC';
     const total = this.db.prepare(`SELECT COUNT(*) FROM transactions t WHERE ${w}`).pluck().get(...params) as number;
-    const rows = this.db.prepare(`SELECT t.* FROM transactions t WHERE ${w} ORDER BY t.transaction_date DESC, t.transaction_number DESC LIMIT ? OFFSET ?`)
+    const rows = this.db.prepare(`SELECT t.* FROM transactions t WHERE ${w} ORDER BY ${order} LIMIT ? OFFSET ?`)
       .all(...params, f.limit ?? 50, f.offset ?? 0) as any[];
     const labelStmt = this.db.prepare(`SELECT fa.name, jl.debit, jl.credit FROM journal_lines jl
       JOIN financial_accounts fa ON fa.account_id = jl.account_id WHERE jl.journal_entry_id = ? ORDER BY jl.rowid`);

@@ -7,6 +7,7 @@ import { PayModal, type PayDoc } from '@renderer/components/billing/PayModal';
 import { PageContainer } from '@renderer/components/layout/PageContainer';
 import { ChipGroup } from '@renderer/components/shared/ChipGroup';
 import { StatusBadge } from '@renderer/components/shared/StatusBadge';
+import { DataTable, type Column } from '@renderer/components/table/DataTable';
 import { call } from '@renderer/lib/api';
 import { describeDue, statusLabel, statusTone } from '@renderer/lib/billing';
 import { todayLocal } from '@renderer/lib/today';
@@ -32,36 +33,34 @@ export function BillsPage() {
   }, [isInvoice, version]);
 
   const today = todayLocal();
-  const shown = rows.filter((r) => onlyOpen === 'all' || (r.status !== 'PAID' && r.status !== 'VOID'));
+  const isOpen = (r: DocRow) => r.status !== 'PAID' && r.status !== 'VOID';
+  const shown = rows.filter((r) => onlyOpen === 'all' || isOpen(r));
 
+  const columns: Column<DocRow>[] = [
+    { key: 'party', header: 'Pihak', sortable: true, sortValue: (r) => r.partyName, cell: (r) => r.partyName },
+    { key: 'number', header: 'No.', sortable: true, width: '150px', sortValue: (r) => r.number, cell: (r) => r.number },
+    { key: 'due', header: 'Jatuh tempo', sortable: true, width: '230px', sortValue: (r) => r.dueDate, cell: (r) => (isOpen(r) ? describeDue(r.dueDate, today) : `Jatuh tempo ${r.dueDate}`) },
+    { key: 'status', header: 'Status', width: '140px', cell: (r) => <StatusBadge tone={statusTone(r.status)}>{statusLabel(r.status)}</StatusBadge> },
+    { key: 'amount', header: 'Sisa', sortable: true, align: 'right', width: '160px', sortValue: (r) => (isOpen(r) ? r.outstanding : r.total), cell: (r) => formatIDR(isOpen(r) ? r.outstanding : r.total) },
+    { key: 'action', header: 'Aksi', width: '150px', cell: (r) => (isOpen(r)
+      ? <button type="button" onClick={() => setPayDoc({ id: r.id, type: isInvoice ? 'INVOICE' : 'BILL', number: r.number, partyName: r.partyName, outstanding: r.outstanding })}
+          className="rounded-md bg-accent px-3 py-1 text-sm font-semibold text-on-accent hover:bg-accent-hover">{isInvoice ? 'Tandai Lunas' : 'Bayar Sekarang'}</button> : null) }
+  ];
+
+  const actions = <button type="button" onClick={() => setNewOpen(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Tambah tagihan</button>;
   return (
-    <PageContainer title="Tagihan">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-        <ChipGroup ariaLabel="Jenis tagihan" items={[{ value: 'invoice', label: 'Tagihan ke pelanggan' }, { value: 'bill', label: 'Tagihan dari pemasok' }]} value={tab} onChange={setTab} />
-        <button type="button" onClick={() => setNewOpen(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Tambah tagihan</button>
+    <PageContainer title="Tagihan" actions={actions} fit>
+      <div className="flex h-full min-h-0 flex-col gap-3">
+        <div className="flex shrink-0 items-center justify-between gap-4">
+          <ChipGroup ariaLabel="Jenis tagihan" items={[{ value: 'invoice', label: 'Tagihan ke pelanggan' }, { value: 'bill', label: 'Tagihan dari pemasok' }]} value={tab} onChange={setTab} />
+          <ChipGroup ariaLabel="Tampilan" items={[{ value: 'open', label: 'Belum lunas' }, { value: 'all', label: 'Semua' }]} value={onlyOpen} onChange={setOnlyOpen} />
+        </div>
+        <AgingCards report={aging} />
+        <div className="min-h-0 flex-1">
+          <DataTable caption="Daftar tagihan" columns={columns} rows={shown} rowKey={(r) => r.id} pageSize="fit" searchText={(r) => `${r.partyName} ${r.number}`}
+            defaultSort={{ key: 'due', dir: 'asc' }} emptyText="Tidak ada tagihan yang perlu diurus." />
+        </div>
       </div>
-      <AgingCards report={aging} />
-      <div className="mb-3"><ChipGroup ariaLabel="Tampilan" items={[{ value: 'open', label: 'Belum lunas' }, { value: 'all', label: 'Semua' }]} value={onlyOpen} onChange={setOnlyOpen} /></div>
-      <section className="rounded-lg border border-line bg-surface p-6" aria-label="Daftar tagihan">
-        {shown.length === 0 && <p className="py-6 text-center text-fg-muted">Tidak ada tagihan yang perlu diurus.</p>}
-        {shown.map((r) => {
-          const open = r.status !== 'PAID' && r.status !== 'VOID';
-          return (
-            <div key={r.id} className="flex items-center gap-4 border-t border-divider py-3.5 first:border-t-0">
-              <div className="min-w-0 flex-1">
-                <b className="block truncate text-[15px]">{r.partyName}</b>
-                <small className="text-[13px] text-fg-muted">{r.number} · {open ? describeDue(r.dueDate, today) : `Jatuh tempo ${r.dueDate}`}</small>
-              </div>
-              <StatusBadge tone={statusTone(r.status)}>{statusLabel(r.status)}</StatusBadge>
-              <span className="whitespace-nowrap font-mono text-[15px] font-medium">{formatIDR(open ? r.outstanding : r.total)}</span>
-              {open && (
-                <button type="button" onClick={() => setPayDoc({ id: r.id, type: isInvoice ? 'INVOICE' : 'BILL', number: r.number, partyName: r.partyName, outstanding: r.outstanding })}
-                  className="min-h-[40px] rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover">{isInvoice ? 'Tandai Lunas' : 'Bayar Sekarang'}</button>
-              )}
-            </div>
-          );
-        })}
-      </section>
       <PayModal open={!!payDoc} doc={payDoc} onClose={() => setPayDoc(null)} />
       <NewDocumentModal open={newOpen} type={isInvoice ? 'INVOICE' : 'BILL'} onClose={() => setNewOpen(false)} />
     </PageContainer>

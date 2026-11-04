@@ -5,6 +5,7 @@ import { ChipGroup } from '@renderer/components/shared/ChipGroup';
 import { ConfirmDialog } from '@renderer/components/shared/ConfirmDialog';
 import { StatusBadge } from '@renderer/components/shared/StatusBadge';
 import { useToast } from '@renderer/components/shared/Toast';
+import { DataTable, type Column } from '@renderer/components/table/DataTable';
 import { TransferModal } from '@renderer/components/transactions/TransferModal';
 import { call } from '@renderer/lib/api';
 import { openQuickEntry } from '@renderer/lib/quick-entry';
@@ -13,11 +14,16 @@ import { useDataVersion } from '@renderer/stores/data';
 import { formatIDR } from '@shared/money';
 
 type TypeFilter = 'ALL' | 'INCOME' | 'EXPENSE' | 'TRANSFER';
+type SortKey = 'date' | 'amount' | 'description' | 'number';
+type Query = { page: number; pageSize: number; sort?: { key: string; dir: 'asc' | 'desc' }; search: string };
 const FILTERS: { value: TypeFilter; label: string }[] = [
   { value: 'ALL', label: 'Semua' }, { value: 'INCOME', label: 'Uang Masuk' },
   { value: 'EXPENSE', label: 'Uang Keluar' }, { value: 'TRANSFER', label: 'Pindah Uang' }
 ];
 const RANGES = [{ value: 'month', label: 'Bulan ini' }, { value: 'all', label: 'Semua waktu' }];
+const TYPE_LABEL: Record<string, string> = {
+  INCOME: 'Uang masuk', EXPENSE: 'Uang keluar', TRANSFER: 'Pindah uang', CAPITAL: 'Tambah modal', DRAWING: 'Ambil uang pribadi', OPENING_BALANCE: 'Saldo awal'
+};
 
 function monthBounds(today: string): { from: string; to: string } {
   const [y, m] = today.split('-').map(Number);
@@ -30,8 +36,7 @@ export function TransactionsPage() {
   const version = useDataVersion((s) => s.version);
   const [type, setType] = useState<TypeFilter>('ALL');
   const [range, setRange] = useState('month');
-  const [q, setQ] = useState('');
-  const [debouncedQ, setDebouncedQ] = useState('');
+  const [query, setQuery] = useState<Query | null>(null);
   const [rows, setRows] = useState<TransactionListRow[]>([]);
   const [total, setTotal] = useState(0);
   const [transferOpen, setTransferOpen] = useState(false);
@@ -39,13 +44,15 @@ export function TransactionsPage() {
   const [reason, setReason] = useState('');
   const [cancelError, setCancelError] = useState<string | null>(null);
 
-  useEffect(() => { const t = setTimeout(() => setDebouncedQ(q), 250); return () => clearTimeout(t); }, [q]);
-
   const load = useCallback(() => {
+    if (!query) return;
     const b = range === 'month' ? monthBounds(todayLocal()) : {};
-    void call('transaction:list', { ...b, type: type === 'ALL' ? undefined : type, q: debouncedQ || undefined, limit: 100 })
-      .then((r) => { setRows(r.rows); setTotal(r.total); });
-  }, [type, range, debouncedQ]);
+    void call('transaction:list', {
+      ...b, type: type === 'ALL' ? undefined : type, q: query.search || undefined,
+      limit: query.pageSize, offset: query.page * query.pageSize,
+      sort: query.sort ? { key: query.sort.key as SortKey, dir: query.sort.dir } : undefined
+    }).then((r) => { setRows(r.rows); setTotal(r.total); });
+  }, [type, range, query]);
   useEffect(() => { load(); }, [load, version]);
 
   async function confirmCancel() {
@@ -59,44 +66,42 @@ export function TransactionsPage() {
     } catch (e) { setCancelError((e as Error).message); }
   }
 
-  const big = 'min-h-[60px] rounded-md px-7 text-[17px] font-semibold';
+  const columns: Column<TransactionListRow>[] = [
+    { key: 'date', header: 'Tanggal', sortable: true, width: '120px', cell: (r) => r.date },
+    { key: 'description', header: 'Keterangan', sortable: true, cell: (r) => (
+      <span className={r.status === 'REVERSED' ? 'line-through' : ''}>{r.description ?? r.number}{r.status === 'REVERSED' && <> <StatusBadge tone="warning">Dibatalkan</StatusBadge></>}</span>) },
+    { key: 'account', header: 'Rekening', width: '180px', cell: (r) => r.accountLabel },
+    { key: 'type', header: 'Jenis', width: '150px', cell: (r) => TYPE_LABEL[r.type] ?? r.type },
+    { key: 'amount', header: 'Jumlah', sortable: true, align: 'right', width: '160px', cell: (r) => {
+      const inc = r.type === 'INCOME' || r.type === 'CAPITAL'; const out = r.type === 'EXPENSE' || r.type === 'DRAWING';
+      const text = inc ? formatIDR(r.amount, { showSign: true }) : out ? formatIDR(-r.amount) : formatIDR(r.amount);
+      const color = r.status === 'REVERSED' ? 'text-fg-muted line-through' : inc ? 'text-accent-fg' : out ? 'text-status-error-fg' : 'text-fg';
+      return <span className={color}>{text}</span>;
+    } },
+    { key: 'action', header: 'Aksi', width: '150px', cell: (r) => (r.status !== 'REVERSED' && r.type !== 'OPENING_BALANCE'
+      ? <button type="button" onClick={() => { setToCancel(r); setReason(''); setCancelError(null); }} className="text-sm font-semibold text-fg-subtle underline hover:text-fg">Batalkan catatan</button> : null) }
+  ];
+
+  const big = 'min-h-[44px] rounded-md px-5 text-[15px] font-semibold';
+  const actions = (
+    <div className="flex gap-3">
+      <button type="button" onClick={() => openQuickEntry('in')} className={`${big} bg-accent text-on-accent hover:bg-accent-hover`}>Catat Uang Masuk</button>
+      <button type="button" onClick={() => openQuickEntry('out')} className={`${big} border border-line bg-surface hover:border-fg`}>Catat Uang Keluar</button>
+      <button type="button" onClick={() => setTransferOpen(true)} className={`${big} border border-line bg-surface hover:border-fg`}>Pindah Uang</button>
+    </div>
+  );
+  const toolbar = (
+    <div className="flex items-center gap-3">
+      <ChipGroup ariaLabel="Jenis catatan" items={FILTERS} value={type} onChange={(v) => { setType(v); setQuery((q) => q && { ...q, page: 0 }); }} />
+      <ChipGroup ariaLabel="Periode" items={RANGES} value={range} onChange={(v) => { setRange(v); setQuery((q) => q && { ...q, page: 0 }); }} />
+    </div>
+  );
+
   return (
-    <PageContainer title="Uang Masuk & Keluar">
-      <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <button type="button" onClick={() => openQuickEntry('in')} className={`${big} bg-accent text-on-accent hover:bg-accent-hover`}>Catat Uang Masuk</button>
-        <button type="button" onClick={() => openQuickEntry('out')} className={`${big} border border-line bg-surface hover:border-fg`}>Catat Uang Keluar</button>
-        <button type="button" onClick={() => setTransferOpen(true)} className={`${big} border border-line bg-surface hover:border-fg`}>Pindah Uang</button>
-      </div>
-      <div className="mb-4 flex flex-wrap items-center gap-4">
-        <ChipGroup ariaLabel="Jenis catatan" items={FILTERS} value={type} onChange={setType} />
-        <ChipGroup ariaLabel="Periode" items={RANGES} value={range} onChange={setRange} />
-        <input aria-label="Cari catatan" placeholder="Cari catatan…" value={q} onChange={(e) => setQ(e.target.value)}
-          className="min-h-[44px] w-64 rounded-md border border-line px-3.5 outline-none focus:border-fg" />
-      </div>
-      <section className="rounded-lg border border-line bg-surface p-6" aria-label="Daftar catatan">
-        {rows.length === 0 && <p className="py-6 text-center text-fg-muted">Belum ada catatan. Mulai dengan mencatat uang masuk atau uang keluar.</p>}
-        {rows.map((r) => {
-          const reversed = r.status === 'REVERSED';
-          const amountText = r.type === 'INCOME' || r.type === 'CAPITAL' ? formatIDR(r.amount, { showSign: true })
-            : r.type === 'EXPENSE' || r.type === 'DRAWING' ? formatIDR(-r.amount) : formatIDR(r.amount);
-          const color = reversed ? 'text-fg-muted' : r.type === 'INCOME' || r.type === 'CAPITAL' ? 'text-accent-fg' : r.type === 'EXPENSE' || r.type === 'DRAWING' ? 'text-status-error-fg' : 'text-fg';
-          return (
-            <div key={r.id} className="flex items-center gap-4 border-t border-divider py-3.5 first:border-t-0">
-              <div className="min-w-0 flex-1">
-                <b className={`block truncate text-[15px] ${reversed ? 'line-through' : ''}`}>{r.description ?? r.number}</b>
-                <small className="text-[13px] text-fg-muted">{r.date} · {r.accountLabel}</small>
-              </div>
-              {reversed && <StatusBadge tone="warning">Dibatalkan</StatusBadge>}
-              <span className={`whitespace-nowrap font-mono text-[15px] font-medium ${color} ${reversed ? 'line-through' : ''}`}>{amountText}</span>
-              {!reversed && r.type !== 'OPENING_BALANCE' && (
-                <button type="button" onClick={() => { setToCancel(r); setReason(''); setCancelError(null); }}
-                  className="min-h-[36px] text-sm font-semibold text-fg-subtle underline hover:text-fg">Batalkan catatan</button>
-              )}
-            </div>
-          );
-        })}
-        {total > rows.length && <p className="pt-4 text-center text-sm text-fg-muted">Menampilkan {rows.length} dari {total} catatan. Persempit pencarian untuk melihat lainnya.</p>}
-      </section>
+    <PageContainer title="Uang Masuk & Keluar" actions={actions} fit>
+      <DataTable caption="Daftar catatan" mode="server" columns={columns} rows={rows} rowKey={(r) => r.id} pageSize="fit"
+        emptyText="Belum ada catatan. Mulai dengan mencatat uang masuk atau uang keluar." toolbar={toolbar}
+        server={{ total, page: query?.page ?? 0, sort: query?.sort, search: query?.search ?? '', onChange: setQuery }} />
       <TransferModal open={transferOpen} onClose={() => setTransferOpen(false)} />
       <ConfirmDialog open={!!toCancel} title="Batalkan catatan ini?" confirmLabel="Ya, batalkan" onConfirm={confirmCancel}
         onCancel={() => setToCancel(null)} message="Catatan tidak dihapus. Pembukuan dikoreksi otomatis dan riwayatnya tetap tersimpan.">

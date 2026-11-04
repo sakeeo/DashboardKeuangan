@@ -9,11 +9,11 @@ const LABELS: Record<keyof AgingReport['buckets'], string> = {
 export function AgingCards({ report }: { report: AgingReport | null }) {
   if (!report) return null;
   return (
-    <section aria-label="Ringkasan umur tagihan" className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-5">
+    <section aria-label="Ringkasan umur tagihan" className="grid shrink-0 grid-cols-5 gap-3">
       {(Object.keys(LABELS) as (keyof typeof LABELS)[]).map((k) => (
-        <div key={k} className="rounded-md border border-line bg-surface p-4">
+        <div key={k} className="rounded-md border border-line bg-surface px-3 py-2">
           <div className="text-[13px] text-fg-muted">{LABELS[k]}</div>
-          <div className="mt-1 font-mono text-[17px] font-medium">{formatIDR(report.buckets[k].amount)}</div>
+          <div className="font-mono text-[15px] font-medium">{formatIDR(report.buckets[k].amount)}</div>
           <div className="text-[13px] text-fg-muted">{report.buckets[k].count} tagihan</div>
         </div>
       ))}

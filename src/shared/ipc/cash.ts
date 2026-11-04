@@ -15,7 +15,8 @@ const TransactionFilterSchema = z.object({
   from: IsoDateSchema.optional(), to: IsoDateSchema.optional(),
   type: z.enum(['INCOME', 'EXPENSE', 'TRANSFER', 'CAPITAL', 'DRAWING', 'OPENING_BALANCE']).optional(),
   financialAccountId: z.string().optional(), status: z.enum(['POSTED', 'REVERSED']).optional(),
-  q: z.string().optional(), limit: z.number().int().positive().max(500).optional(), offset: z.number().int().nonnegative().optional()
+  q: z.string().optional(), limit: z.number().int().positive().max(500).optional(), offset: z.number().int().nonnegative().optional(),
+  sort: z.object({ key: z.enum(['date', 'amount', 'description', 'number']), dir: z.enum(['asc', 'desc']) }).optional()
 }).optional();
 
 const lineIds = z.object({ financialAccountId: z.string(), lineIds: z.array(z.string()).min(1) });

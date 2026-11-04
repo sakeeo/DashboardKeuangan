@@ -3,6 +3,7 @@ import type { BusinessProfile } from '@main/services/business.service';
 import { PageContainer } from '@renderer/components/layout/PageContainer';
 import { BrandManager } from '@renderer/components/settings/BrandManager';
 import { DataResetCard } from '@renderer/components/settings/DataResetCard';
+import { LicenseCard } from '@renderer/components/settings/LicenseCard';
 import { LogoUploader } from '@renderer/components/settings/LogoUploader';
 import { ProfileForm } from '@renderer/components/settings/ProfileForm';
 import { SecuritySettings } from '@renderer/components/settings/SecuritySettings';
@@ -38,6 +39,7 @@ export function SettingsPage() {
           )}
         </section>
         <div className="space-y-4">
+          <LicenseCard />
           <ThemePicker />
           <SecuritySettings />
           <BrandManager />

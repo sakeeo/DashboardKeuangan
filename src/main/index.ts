@@ -16,6 +16,7 @@ import { registerSystem } from './ipc/system.ipc';
 import { AuthService } from './services/auth.service';
 import { AuthSession } from './services/auth-session';
 import { createServices } from './services/container';
+import { electronPrintDeps } from './services/print/electron-print-window';
 import { stampNow, todayLocal } from './utils/clock';
 
 function createWindow(): void {
@@ -72,7 +73,14 @@ app.whenReady().then(() => {
   registerAuth(register, db, session, auth);
   registerSystem(register, db);
   registerCash(register, services, db);
-  registerBilling(register, services, db);
+  registerBilling(register, services, db, {
+    ...electronPrintDeps(),
+    showSaveDialog: async (defaultName) => {
+      const r = await dialog.showSaveDialog({ defaultPath: defaultName, filters: [{ name: 'PDF', extensions: ['pdf'] }] });
+      return r.canceled ? undefined : r.filePath;
+    },
+    writeFile: (path, data) => writeFile(path, data)
+  });
   registerEquityAssets(register, services, db);
   registerDashboard(register, services, db);
   registerReports(register, services, db, {

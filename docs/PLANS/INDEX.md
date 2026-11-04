@@ -122,7 +122,7 @@ Teks yang tampil di layar utama memakai kolom kanan. Istilah akuntansi hanya di 
 |---|---|
 | Income / Pemasukan | Uang Masuk |
 | Expense / Pengeluaran | Uang Keluar |
-| Laba bersih | Untung bersih |
+| Laba bersih | Laba bersih |
 | Kas & Bank | Uang Anda Sekarang |
 | Piutang | Tagihan ke pelanggan (belum dibayar) |
 | Utang usaha | Tagihan dari pemasok (harus dibayar) |

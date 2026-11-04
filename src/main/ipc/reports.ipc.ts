@@ -16,7 +16,7 @@ export interface ReportDeps {
 }
 
 const NAMES: Record<string, string> = {
-  profitLoss: 'Laporan-Untung-Rugi', balanceSheet: 'Posisi-Keuangan', cashFlow: 'Arus-Uang', aging: 'Tagihan-Belum-Lunas',
+  profitLoss: 'Laporan-Laba-Rugi', balanceSheet: 'Posisi-Keuangan', cashFlow: 'Arus-Uang', aging: 'Tagihan-Belum-Lunas',
   budget: 'Anggaran', trialBalance: 'Neraca-Saldo', ledger: 'Buku-Besar'
 };
 

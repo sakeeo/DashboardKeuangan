@@ -5,8 +5,8 @@ Konteks wajib: INDEX bagian 1–5. Tes di `tests/dashboard/`, `tests/perf/`, `te
 Definisi angka dashboard (semua dari jurnal, bukan tabel dokumen):
 - **Uang masuk** = jumlah bersih akun REVENUE (4xxx, 7xxx) dalam rentang = `kredit − debit` (pengakuan pendapatan, jadi faktur yang belum dibayar sudah dihitung; pelunasan piutang bukan pendapatan baru).
 - **Uang keluar** = jumlah bersih akun EXPENSE (5xxx, 6xxx, 8xxx) = `debit − kredit`. Prive, modal, dan transfer tidak masuk.
-- **Untung** = masuk − keluar; **margin** = `round(untung × 100 / masuk)` (0 bila masuk = 0).
-- **Perubahan** (`deltaPct`) = `round((untung − untungSebelumnya) × 100 / untungSebelumnya)` bila `untungSebelumnya > 0`, selain itu `null`.
+- **Laba** = masuk − keluar; **margin** = `round(laba × 100 / masuk)` (0 bila masuk = 0).
+- **Perubahan** (`deltaPct`) = `round((laba − labaSebelumnya) × 100 / labaSebelumnya)` bila `labaSebelumnya > 0`, selain itu `null`.
 
 ---
 
@@ -55,14 +55,14 @@ function setup() {
   let k = 0; const key = () => `dash-key-${String(++k).padStart(4, '0')}`;
   const income = (date: string, amount: number, to = fa.bank) => s.transactions.create(ctx, { type: 'INCOME', date, amount, categoryId: categoryId(db, ctx, 'Penjualan barang'), financialAccountId: to, idempotencyKey: key() });
   const expense = (date: string, amount: number, cat: string, from = fa.kasToko) => s.transactions.create(ctx, { type: 'EXPENSE', date, amount, categoryId: categoryId(db, ctx, cat), financialAccountId: from, idempotencyKey: key() });
-  income('2026-10-05', 3_000_000); expense('2026-10-06', 1_000_000, 'Belanja stok barang');           // Oktober: untung 2.000.000
+  income('2026-10-05', 3_000_000); expense('2026-10-06', 1_000_000, 'Belanja stok barang');           // Oktober: laba 2.000.000
   income('2026-11-04', 4_500_000);                                                                       // November
   expense('2026-11-03', 750_000, 'Listrik, air & internet'); expense('2026-11-01', 320_000, 'Pengeluaran lainnya');
   return { db, ctx, fa, s };
 }
 
 describe('DashboardService.getSummary', () => {
-  it('bulan ini: masuk, keluar, untung, margin, dan perubahan vs bulan lalu', () => {
+  it('bulan ini: masuk, keluar, laba, margin, dan perubahan vs bulan lalu', () => {
     const { ctx, s } = setup(); const r = s.dashboard.getSummary(ctx, 'bulan', TODAY);
     expect(r.range).toEqual({ from: '2026-11-01', to: '2026-11-30' });
     expect(r).toMatchObject({ income: 4_500_000, expense: 1_070_000, profit: 3_430_000, marginPct: 76, deltaPct: 72 });
@@ -128,7 +128,7 @@ export function attentionText(i: AttentionItem): { title: string; status: string
 export const PRESET_LABEL: Record<'hari'|'minggu'|'bulan'|'tahun', { label: string; compare: string }>;   // 'hari ini'/'kemarin', 'minggu ini'/'minggu lalu', 'bulan ini'/'bulan lalu', 'tahun ini'/'tahun lalu'
 ```
 
-Teks persis (dari mockup): `good` → badge `Usaha Anda sehat`, kalimat `Dari setiap Rp 100 yang masuk, Rp {marginPct} jadi untung.` + (bila `deltaPct !== null`: ` Naik {n}% dibanding {compareLabel}.` atau ` Turun {n}% dibanding {compareLabel}.`); `bad` (profit < 0) → badge `Pengeluaran lebih besar dari pemasukan`, kalimat `Pengeluaran lebih besar Rp {formatThousands(-profit)} dari pemasukan. Periksa pengeluaran terbesar Anda.`; `empty` (income = 0 dan expense = 0) → badge `Belum ada catatan`, kalimat `Belum ada catatan pada periode ini. Mulai dengan mencatat uang masuk atau uang keluar.`. `trendInsight`: bulan terakhir pendapatannya tertinggi dan > 0 → `{NamaBulan} adalah bulan terbaik Anda dalam 6 bulan terakhir.` selain itu `null`. `attentionText`: `INVOICE_OVERDUE` → title `{pihak} belum bayar`, status `Terlambat {n} hari`, aksi `Tandai Lunas`; `BILL_OVERDUE` → `Bayar {pihak}`, `Terlambat {n} hari`, `Bayar Sekarang`; `BILL_DUE_SOON` → `Bayar {pihak}`, `Jatuh tempo {n} hari lagi` (`hari ini` bila 0), `Bayar Sekarang`.
+Teks persis (dari mockup): `good` → badge `Usaha Anda sehat`, kalimat `Dari setiap Rp 100 yang masuk, Rp {marginPct} jadi laba.` + (bila `deltaPct !== null`: ` Naik {n}% dibanding {compareLabel}.` atau ` Turun {n}% dibanding {compareLabel}.`); `bad` (profit < 0) → badge `Pengeluaran lebih besar dari pemasukan`, kalimat `Pengeluaran lebih besar Rp {formatThousands(-profit)} dari pemasukan. Periksa pengeluaran terbesar Anda.`; `empty` (income = 0 dan expense = 0) → badge `Belum ada catatan`, kalimat `Belum ada catatan pada periode ini. Mulai dengan mencatat uang masuk atau uang keluar.`. `trendInsight`: bulan terakhir pendapatannya tertinggi dan > 0 → `{NamaBulan} adalah bulan terbaik Anda dalam 6 bulan terakhir.` selain itu `null`. `attentionText`: `INVOICE_OVERDUE` → title `{pihak} belum bayar`, status `Terlambat {n} hari`, aksi `Tandai Lunas`; `BILL_OVERDUE` → `Bayar {pihak}`, `Terlambat {n} hari`, `Bayar Sekarang`; `BILL_DUE_SOON` → `Bayar {pihak}`, `Jatuh tempo {n} hari lagi` (`hari ini` bila 0), `Bayar Sekarang`.
 
 - [ ] **Step 1: Tes `tests/renderer/dashboard-copy.test.ts`**
 
@@ -145,9 +145,9 @@ describe('dashboard-copy', () => {
   });
   it('describeProfit: sehat, rugi, kosong', () => {
     expect(describeProfit({ profit: 3_430_000, income: 4_500_000, expense: 1_070_000, marginPct: 76, deltaPct: 72, compareLabel: 'bulan lalu' }))
-      .toEqual({ tone: 'good', badge: 'Usaha Anda sehat', sentence: 'Dari setiap Rp 100 yang masuk, Rp 76 jadi untung. Naik 72% dibanding bulan lalu.' });
+      .toEqual({ tone: 'good', badge: 'Usaha Anda sehat', sentence: 'Dari setiap Rp 100 yang masuk, Rp 76 jadi laba. Naik 72% dibanding bulan lalu.' });
     expect(describeProfit({ profit: 1, income: 10, expense: 9, marginPct: 10, deltaPct: -5, compareLabel: 'kemarin' }).sentence).toContain('Turun 5% dibanding kemarin.');
-    expect(describeProfit({ profit: 1, income: 10, expense: 9, marginPct: 10, deltaPct: null, compareLabel: 'kemarin' }).sentence).toBe('Dari setiap Rp 100 yang masuk, Rp 10 jadi untung.');
+    expect(describeProfit({ profit: 1, income: 10, expense: 9, marginPct: 10, deltaPct: null, compareLabel: 'kemarin' }).sentence).toBe('Dari setiap Rp 100 yang masuk, Rp 10 jadi laba.');
     expect(describeProfit({ profit: -500_000, income: 1_000_000, expense: 1_500_000, marginPct: -50, deltaPct: null, compareLabel: 'x' }))
       .toEqual({ tone: 'bad', badge: 'Pengeluaran lebih besar dari pemasukan', sentence: 'Pengeluaran lebih besar Rp 500.000 dari pemasukan. Periksa pengeluaran terbesar Anda.' });
     expect(describeProfit({ profit: 0, income: 0, expense: 0, marginPct: 0, deltaPct: null, compareLabel: 'x' }).tone).toBe('empty');

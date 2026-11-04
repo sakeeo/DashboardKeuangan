@@ -26,11 +26,11 @@ function mount(s: ReturnType<typeof summary>) {
 beforeEach(() => useNav.setState({ page: 'dashboard' }));
 
 describe('Dashboard muat satu layar', () => {
-  it('6 item perhatian: tampil 3 + tautan +3 lainnya yang membuka Tagihan', async () => {
+  it('6 item perhatian: tampil 2 + tautan +4 lainnya yang membuka Tagihan', async () => {
     mount(summary(6, 0, 1));
-    expect(await screen.findByText('Pelanggan 3 belum bayar')).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByText('Pelanggan 4 belum bayar')).toBeNull());
-    await userEvent.click(screen.getByRole('button', { name: '+3 lainnya' }));
+    expect(await screen.findByText('Pelanggan 2 belum bayar')).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText('Pelanggan 3 belum bayar')).toBeNull());
+    await userEvent.click(screen.getByRole('button', { name: '+4 lainnya' }));
     expect(useNav.getState().page).toBe('bills');
   });
   it('2 item perhatian: tanpa tautan', async () => {
@@ -45,10 +45,10 @@ describe('Dashboard muat satu layar', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Lihat Semua' }));
     expect(useNav.getState().page).toBe('transactions');
   });
-  it('saldo tampil terpisah dari untung; rugi memakai label Rugi Bersih', async () => {
+  it('saldo tampil terpisah dari laba; rugi memakai label Rugi Bersih', async () => {
     mount({ ...summary(0, 0, 2), profit: -500_000, income: 100_000, expense: 600_000 } as ReturnType<typeof summary>);
     expect(await screen.findByLabelText('Saldo Saat Ini')).toHaveTextContent(/5\.000/);
-    expect(screen.getByLabelText('Ringkasan untung')).toHaveTextContent('Rugi Bersih');
+    expect(screen.getByLabelText('Ringkasan laba')).toHaveTextContent('Rugi Bersih');
   });
   it('tanpa pengingat: empty state ringkas', async () => {
     mount(summary(0, 0, 1));

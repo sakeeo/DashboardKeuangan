@@ -22,14 +22,14 @@ describe('AssetService.dispose', () => {
     expect(lines(r.journalId)).toEqual([{ code: '1201', debit: 5_000_000, credit: 0 }, { code: '1502', debit: 6_000_000, credit: 0 },
       { code: '8201', debit: 1_000_000, credit: 0 }, { code: '1501', debit: 0, credit: 12_000_000 }]);
   });
-  it('dijual di atas nilai buku: untung Rp1.000.000', () => {
+  it('dijual di atas nilai buku: laba Rp1.000.000', () => {
     const { ctx, fa, svc, asset, lines } = setup();
     const r = svc.dispose(ctx, { assetId: asset.id, date: '2026-07-15', proceeds: 7_000_000, financialAccountId: fa.bank });
     expect(r.gainOrLoss).toBe(1_000_000);
     expect(lines(r.journalId)).toEqual([{ code: '1201', debit: 7_000_000, credit: 0 }, { code: '1502', debit: 6_000_000, credit: 0 },
       { code: '1501', debit: 0, credit: 12_000_000 }, { code: '7201', debit: 0, credit: 1_000_000 }]);
   });
-  it('dijual sama dengan nilai buku: tanpa untung/rugi', () => {
+  it('dijual sama dengan nilai buku: tanpa laba/rugi', () => {
     const { ctx, fa, svc, asset, lines } = setup();
     const r = svc.dispose(ctx, { assetId: asset.id, date: '2026-07-15', proceeds: 6_000_000, financialAccountId: fa.bank });
     expect(r.gainOrLoss).toBe(0);

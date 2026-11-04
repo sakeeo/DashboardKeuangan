@@ -82,7 +82,7 @@ export function AssetsPage() {
     try {
       const r = await call('asset:dispose', { assetId: disposing.id, date: todayLocal(), proceeds, financialAccountId: proceeds > 0 ? faId ?? undefined : undefined });
       setDisposing(null); setProceeds(0); bump();
-      useToast.getState().show(r.gainOrLoss === 0 ? 'Aset dilepas' : r.gainOrLoss > 0 ? `Aset dijual, untung ${formatIDR(r.gainOrLoss)}` : `Aset dijual, rugi ${formatIDR(-r.gainOrLoss)}`);
+      useToast.getState().show(r.gainOrLoss === 0 ? 'Aset dilepas' : r.gainOrLoss > 0 ? `Aset dijual, laba ${formatIDR(r.gainOrLoss)}` : `Aset dijual, rugi ${formatIDR(-r.gainOrLoss)}`);
     } catch (e) { setServerError((e as Error).message); }
   }
 

@@ -4,7 +4,7 @@ import { toPdf } from '@main/services/export/pdf.exporter';
 import type { ExportTable } from '@main/services/export/table';
 
 const H = { name: 'Toko Berkah', address: 'Jl. Merdeka 1', phone: '0812-3456', email: null, logoDataUrl: null as string | null };
-const base = (n: number, header = H): ExportTable => ({ title: 'Laporan Untung Rugi', header, periodLabel: '1 Jan 2026 - 31 Jan 2026',
+const base = (n: number, header = H): ExportTable => ({ title: 'Laporan Laba Rugi', header, periodLabel: '1 Jan 2026 - 31 Jan 2026',
   columns: [{ header: 'Keterangan', width: 300 }, { header: 'Jumlah', width: 150, money: true }],
   rows: Array.from({ length: n }, (_, i) => ({ cells: [`Baris ${i}`, 1_000 * i], kind: 'line' as const })) });
 const pages = (buf: Buffer) => (buf.toString('latin1').match(/\/Type \/Page(?![s\w])/g) ?? []).length;

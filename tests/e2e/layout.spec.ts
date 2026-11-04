@@ -83,7 +83,7 @@ for (const size of SIZES) for (const theme of THEMES) for (const name of PAGES) 
 test('Laporan: tab datar tidak bergulir, tab berhierarki hanya bergulir di dalam kartu', async () => {
   await app.evaluate(({ BrowserWindow }) => { BrowserWindow.getAllWindows()[0].setContentSize(1366, 768); });
   await win.getByRole('button', { name: 'Laporan', exact: true }).click();
-  for (const tab of ['Tagihan ke Pelanggan', 'Anggaran', 'Untung Rugi', 'Posisi Keuangan', 'Arus Uang']) {
+  for (const tab of ['Tagihan ke Pelanggan', 'Anggaran', 'Laba Rugi', 'Posisi Keuangan', 'Arus Uang']) {
     await win.getByRole('button', { name: tab, exact: true }).click();
     await win.waitForTimeout(400);
     const m = await measure();

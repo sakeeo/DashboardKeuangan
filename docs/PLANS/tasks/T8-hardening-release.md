@@ -490,7 +490,7 @@ Berkas `*.spec.ts` di `tests/e2e` tidak terpilih oleh vitest (`include` hanya `*
 - [ ] **Step 3: `tests/e2e/smoke.spec.ts`** — memakai `_electron.launch({ args: ['out/main/index.js', '--user-data-dir=' + tmpDir] })` dengan folder data sementara baru:
   1. Ukur waktu dari `launch` sampai jendela pertama `domcontentloaded`; cetak dengan `console.log`; assert `< 5000` ms (ambang longgar karena CI; target produk 2,5 detik diukur manual di checklist).
   2. Onboarding: isi nama "Toko E2E", pilih Kas di toko, isi saldo `5000000`, simpan → halaman Beranda menampilkan teks `Uang Anda Sekarang` dan `Rp 5.000.000`.
-  3. Klik **Catat Uang Masuk**, isi `750000`, pilih kategori dan rekening pertama, **Simpan** → toast berisi `tersimpan`; kartu untung menampilkan `Rp 750.000`.
+  3. Klik **Catat Uang Masuk**, isi `750000`, pilih kategori dan rekening pertama, **Simpan** → toast berisi `tersimpan`; kartu laba menampilkan `Rp 750.000`.
   4. Buka **Cadangan Data** → **Cadangkan sekarang** → pesan sukses; assert ada berkas `umkm_finance_*.db` di `<tmpDir>/backups`.
   5. Tutup aplikasi; buka ulang dengan folder data yang sama → langsung ke Beranda (tanpa onboarding) dan angka `Rp 750.000` masih ada.
   Gunakan selektor aksesibel (`getByRole`, `getByLabel`, `getByText`), bukan kelas CSS.

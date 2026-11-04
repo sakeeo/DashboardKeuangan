@@ -27,15 +27,15 @@ beforeEach(() => {
 });
 
 describe('DashboardPage', () => {
-  it('hero menampilkan untung dan kalimat perubahan', async () => {
+  it('hero menampilkan laba dan kalimat perubahan', async () => {
     render(<DashboardPage />);
-    const hero = await screen.findByLabelText('Ringkasan untung');
+    const hero = await screen.findByLabelText('Ringkasan laba');
     expect(within(hero).getByText(/3\.430\.000/)).toBeInTheDocument();
     expect(within(hero).getByText(/Naik 72% dibanding bulan lalu/)).toBeInTheDocument();
   });
   it('mengganti periode memanggil dashboard:getSummary dengan preset baru', async () => {
     render(<DashboardPage />);
-    await screen.findByLabelText('Ringkasan untung');
+    await screen.findByLabelText('Ringkasan laba');
     await userEvent.click(screen.getByRole('button', { name: 'Hari ini' }));
     await waitFor(() => expect(invoke).toHaveBeenCalledWith('dashboard:getSummary', { preset: 'hari' }));
   });

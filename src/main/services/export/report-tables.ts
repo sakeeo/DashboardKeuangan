@@ -23,7 +23,7 @@ const calc = (key: string, label: string, value: number, expr: string): TableRow
 
 export function profitLossToTable(r: ProfitLoss, header: BusinessHeader): ExportTable {
   return {
-    title: 'Laporan Untung Rugi', header, periodLabel: `${r.from} s/d ${r.to}`, columns: MONEY2,
+    title: 'Laporan Laba Rugi', header, periodLabel: `${r.from} s/d ${r.to}`, columns: MONEY2,
     rows: [
       ...block('rev', 'Pendapatan', 'Total Pendapatan', r.revenue),
       ...block('cogs', 'Harga Pokok Penjualan', 'Total Harga Pokok Penjualan', r.cogs),

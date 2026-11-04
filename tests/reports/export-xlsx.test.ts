@@ -25,7 +25,7 @@ describe('toXlsx', () => {
     expect(ws.getCell('A1').value).toBe('Toko Berkah');
     expect(ws.getCell('A2').value).toBe('Jl. Merdeka 1');
     expect(ws.getCell('A3').value).toBe('0812-3456 · toko@contoh.id');
-    expect(String(ws.getCell('A4').value)).toContain('Untung Rugi');
+    expect(String(ws.getCell('A4').value)).toContain('Laba Rugi');
     expect(String(ws.getCell('A5').value)).toContain('2026-01-01');
     expect(ws.getCell('A7').value).toBe('Keterangan');
     expect(ws.getImages()).toHaveLength(0);
@@ -34,7 +34,7 @@ describe('toXlsx', () => {
     const ws = await load(await toXlsx(profitLossToTable(pl, { ...H, logoDataUrl: await makeLogo() })));
     expect(ws.getImages()).toHaveLength(1);
     expect(ws.getCell('B1').value).toBe('Toko Berkah');
-    expect(String(ws.getCell('A4').value)).toContain('Untung Rugi');
+    expect(String(ws.getCell('A4').value)).toContain('Laba Rugi');
   });
   it('angka sebagai number berformat ribuan', async () => {
     const ws = await load(await toXlsx(profitLossToTable(pl, H)));

@@ -38,7 +38,7 @@ export class FiscalClosingService {
           else if (net < 0) lines.push({ accountId: m.accountId, debit: -net, credit: 0 });
         }
       }
-      if (lines.length === 0) throw new AppError('VALIDATION_ERROR', 'Tidak ada saldo untung/rugi yang perlu ditutup pada tahun ini');
+      if (lines.length === 0) throw new AppError('VALIDATION_ERROR', 'Tidak ada saldo laba/rugi yang perlu ditutup pada tahun ini');
       const retained = new AccountService(this.db).getByCode(ctx, '3301');
       if (profit > 0) lines.push({ accountId: retained.id, debit: 0, credit: profit });
       else if (profit < 0) lines.push({ accountId: retained.id, debit: -profit, credit: 0 });

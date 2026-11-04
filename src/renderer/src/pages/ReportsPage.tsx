@@ -15,7 +15,7 @@ import { AdvancedAccountingPage } from './advanced/AdvancedAccountingPage';
 
 type Tab = 'profit' | 'balance' | 'cash' | 'invoice' | 'bill' | 'budget' | 'advanced';
 const TABS: { value: Tab; label: string }[] = [
-  { value: 'profit', label: 'Untung Rugi' }, { value: 'balance', label: 'Posisi Keuangan' }, { value: 'cash', label: 'Arus Uang' },
+  { value: 'profit', label: 'Laba Rugi' }, { value: 'balance', label: 'Posisi Keuangan' }, { value: 'cash', label: 'Arus Uang' },
   { value: 'invoice', label: 'Tagihan ke Pelanggan' }, { value: 'bill', label: 'Tagihan dari Pemasok' }, { value: 'budget', label: 'Anggaran' },
   { value: 'advanced', label: 'Akuntansi Lanjutan' }
 ];

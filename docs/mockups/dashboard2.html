@@ -10,8 +10,8 @@
 
 <!--
   DESAIN v2 - prinsip UX untuk owner UMKM (bukan akuntan):
-  1. Jawab 3 pertanyaan owner dulu: "Untung berapa?", "Uang saya ada berapa?", "Apa yang harus saya urus?"
-  2. Bahasa sehari-hari: Uang Masuk/Keluar, Untung, Ditagih/Dibayar. Istilah akuntansi (jurnal, debit, kredit) disembunyikan.
+  1. Jawab 3 pertanyaan owner dulu: "Laba berapa?", "Uang saya ada berapa?", "Apa yang harus saya urus?"
+  2. Bahasa sehari-hari: Uang Masuk/Keluar, Laba, Ditagih/Dibayar. Istilah akuntansi (jurnal, debit, kredit) disembunyikan.
   3. Satu aksi utama jelas (Catat Uang Masuk / Keluar), form hanya 4 isian, jurnal dibuat otomatis di belakang layar.
   4. Pengungkapan bertahap: ringkas di depan, detail lewat "Lihat semua".
   5. Status dikomunikasikan dengan teks + ikon + warna (tidak hanya warna).
@@ -276,9 +276,9 @@ nav{padding:8px 12px;flex:1;overflow-y:auto}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             <span id="heroBadgeText">Usaha Anda sehat</span>
           </div>
-          <div class="label" id="heroLabel">Untung bersih <span id="heroPeriod">bulan ini</span></div>
+          <div class="label" id="heroLabel">Laba bersih <span id="heroPeriod">bulan ini</span></div>
           <div class="big num" id="heroProfit">Rp 16.450.000</div>
-          <p class="sentence" id="heroSentence">Dari setiap Rp 100 yang masuk, <b>Rp 38</b> jadi untung. Naik <b>14%</b> dibanding bulan lalu.</p>
+          <p class="sentence" id="heroSentence">Dari setiap Rp 100 yang masuk, <b>Rp 38</b> jadi laba. Naik <b>14%</b> dibanding bulan lalu.</p>
         </div>
         <div class="hero-stats">
           <div class="hstat"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Uang masuk</span><b class="num in" id="hIn">Rp 42.800.000</b></div>
@@ -445,7 +445,7 @@ function setPeriod(p){
   $('#heroBadge').classList.toggle('warn', !healthy);
   $('#heroBadgeText').textContent = healthy ? 'Usaha Anda sehat' : 'Pengeluaran lebih besar dari pemasukan';
   $('#heroSentence').innerHTML = healthy
-    ? `Dari setiap Rp 100 yang masuk, <b>Rp ${pct}</b> jadi untung. Naik <b>${delta[p]}%</b> dibanding ${d.cmp}.`
+    ? `Dari setiap Rp 100 yang masuk, <b>Rp ${pct}</b> jadi laba. Naik <b>${delta[p]}%</b> dibanding ${d.cmp}.`
     : `Periksa pengeluaran terbesar Anda.`;
 }
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setPeriod(b.dataset.p));

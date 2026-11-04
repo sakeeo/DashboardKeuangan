@@ -175,11 +175,11 @@ Tata letak per halaman (semua memakai `PageContainer fit`; tombol aksi pindah ke
 
 Aturan:
 - **Datar** (aging, neraca saldo, buku besar, anggaran): `ReportTable` merender `DataTable` klien (sort + cari + paginasi otomatis); baris `kind: 'total'` ditampilkan sebagai **baris footer tetap** di bawah tabel (tidak ikut paginasi).
-- **Berhierarki** (Untung Rugi, Posisi Keuangan, Arus Uang): tetap tabel statis ber-kepadatan rapat (`py-1.5`), kartu `overflow-y-auto` **hanya di dalam kartu** (pengecualian DV-5); tidak ada sort/cari.
+- **Berhierarki** (Laba Rugi, Posisi Keuangan, Arus Uang): tetap tabel statis ber-kepadatan rapat (`py-1.5`), kartu `overflow-y-auto` **hanya di dalam kartu** (pengecualian DV-5); tidak ada sort/cari.
 - Buku Jurnal: `DataTable` server (`journal:list` dengan `sort/limit/offset/q`); baris dapat dibuka untuk melihat baris jurnal (sub-baris di bawahnya, tidak mengubah tinggi tetap — tampil sebagai panel samping/modal ringkas).
 - Bagan Akun dan periode Tutup Buku: `DataTable` klien.
 
-- [ ] **Step 1: Tes** — `tests/reports/journal-sort.test.ts`: 3 jurnal (total 500.000 / 200.000 / 100.000, tanggal berbeda): `sort: { key: 'total', dir: 'asc' }` → `[100rb, 200rb, 500rb]`; `desc` kebalikan; `sort: { key: 'date', dir: 'asc' }` tanggal naik; bawaan tanggal turun. `report-table.test.tsx`: `isFlatTable(profitLossTable) === false`, `isFlatTable(agingTable) === true`; `ReportTable` untuk aging menampilkan header yang dapat diklik (`aria-sort`) dan kolom **Cari**, sedangkan untuk Untung Rugi tidak ada kolom **Cari**; baris total aging tampil di footer.
+- [ ] **Step 1: Tes** — `tests/reports/journal-sort.test.ts`: 3 jurnal (total 500.000 / 200.000 / 100.000, tanggal berbeda): `sort: { key: 'total', dir: 'asc' }` → `[100rb, 200rb, 500rb]`; `desc` kebalikan; `sort: { key: 'date', dir: 'asc' }` tanggal naik; bawaan tanggal turun. `report-table.test.tsx`: `isFlatTable(profitLossTable) === false`, `isFlatTable(agingTable) === true`; `ReportTable` untuk aging menampilkan header yang dapat diklik (`aria-sort`) dan kolom **Cari**, sedangkan untuk Laba Rugi tidak ada kolom **Cari**; baris total aging tampil di footer.
 - [ ] **Step 2: Jalankan, gagal.** **Step 3: Implementasi.** **Step 4: Jalankan** `npx vitest run tests/reports tests/renderer tests/copy` → PASS (halaman lanjutan dikecualikan dari guard istilah). **Step 5: Commit** — `git add -A && git commit -m "feat(ui): tabel pintar pada akuntansi lanjutan dan laporan datar"`
 
 **Verify:** `npx vitest run tests/reports/journal-sort.test.ts tests/renderer/report-table.test.tsx`. **Impacts:** `tests/reports/journal-query.test.ts`, `tests/reports/ipc.test.ts`.
@@ -201,13 +201,13 @@ Tata letak (target 1366×768; konten ≈ 1118×712 setelah sidebar dan header):
 
 ```text
 ┌ sapaan + periode ─────────────── [Catat Uang Masuk F2] [Catat Uang Keluar F3] ┐  ~56 px (auto)
-├ KpiStrip: [Untung bersih + kalimat (lebar 2)] [Uang masuk] [Uang keluar] [Uang saat ini + 3 rekening] ┤  ~140 px (auto)
+├ KpiStrip: [Laba bersih + kalimat (lebar 2)] [Uang masuk] [Uang keluar] [Uang saat ini + 3 rekening] ┤  ~140 px (auto)
 ├ 3 kolom, mengisi sisa tinggi (flex-1, min-h-0) ───────────────────────────────┤
 │ Grafik 6 bulan (5/12) │ Perlu Diurus (4/12) │ Catatan Terakhir (3/12)         │
 └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Aturan: kontainer halaman `flex h-full min-h-0 flex-col gap-3`; grafik memakai `ResponsiveContainer height="100%"` di dalam kartu `flex-1 min-h-0`; `AttentionList` dan `RecentList` memakai `useFitRows(rowHeight)` (76 px / 52 px) dan menampilkan paling banyak sebanyak baris yang muat, sisanya tautan **+N lainnya** (menuju halaman Tagihan / Uang Masuk & Keluar lewat `useNav`); daftar rekening di tile "Uang saat ini" maksimal 3 + "+N lagi". Semua `aria-label`/teks yang sudah dipakai tes lama (`Ringkasan untung`, `Perlu Diurus`, `Catat Uang Masuk`, dst.) dipertahankan.
+Aturan: kontainer halaman `flex h-full min-h-0 flex-col gap-3`; grafik memakai `ResponsiveContainer height="100%"` di dalam kartu `flex-1 min-h-0`; `AttentionList` dan `RecentList` memakai `useFitRows(rowHeight)` (76 px / 52 px) dan menampilkan paling banyak sebanyak baris yang muat, sisanya tautan **+N lainnya** (menuju halaman Tagihan / Uang Masuk & Keluar lewat `useNav`); daftar rekening di tile "Uang saat ini" maksimal 3 + "+N lagi". Semua `aria-label`/teks yang sudah dipakai tes lama (`Ringkasan laba`, `Perlu Diurus`, `Catat Uang Masuk`, dst.) dipertahankan.
 
 - [ ] **Step 1: Tes** — `dashboard-fit.test.tsx` (jsdom; tinggi 0 → `fitRows` memakai minimum 3): ringkasan dengan 6 item perhatian → tampil 3 item + tautan `+3 lainnya`; dengan 2 item → tanpa tautan; 8 catatan terbaru → 3 baris + `+5 lainnya`; 5 rekening → 3 + `+2 lagi`; klik `+3 lainnya` mengubah halaman aktif ke `bills` (`useNav.getState().page`). Perbarui `dashboard-page.test.tsx` seperlunya (tes `Naik 72% dibanding bulan lalu`, ganti periode, data kosong, tombol catat tetap harus lulus).
 - [ ] **Step 2: Jalankan, gagal.** **Step 3: Implementasi.** **Step 4: Jalankan** `npx vitest run tests/renderer/dashboard-fit.test.tsx tests/renderer/dashboard-page.test.tsx tests/renderer/dashboard-copy.test.ts tests/renderer/app-shell.test.tsx tests/copy` → PASS. **Step 5: Commit** — `git add -A && git commit -m "feat(ui): dashboard layar penuh tanpa scroll"`

@@ -67,12 +67,12 @@ export function DashboardPage() {
               <HeroField label="Terbesar"><span className="whitespace-nowrap text-[13px] font-bold">{first?.name ?? '—'}</span></HeroField>
             </HeroCard>
 
-            <HeroCard ariaLabel="Ringkasan untung" tone="green" meta={[p.label.charAt(0).toUpperCase() + p.label.slice(1), `Margin ${summary.marginPct}%`]}
-              dot={loss ? { tone: 'late', title: 'Rugi' } : { tone: 'ok', title: summary.profit === 0 ? 'Impas' : 'Masih untung' }}
-              title={loss ? 'Rugi Bersih' : 'Untung Bersih'} value={formatIDR(summary.profit)} valueClass={loss ? 'text-status-error-fg' : summary.profit > 0 ? 'text-status-success-fg' : ''} description={d.sentence}>
+            <HeroCard ariaLabel="Ringkasan laba" tone="green" meta={[p.label.charAt(0).toUpperCase() + p.label.slice(1), `Margin ${summary.marginPct}%`]}
+              dot={loss ? { tone: 'late', title: 'Rugi' } : { tone: 'ok', title: summary.profit === 0 ? 'Impas' : 'Masih laba' }}
+              title={loss ? 'Rugi Bersih' : 'Laba Bersih'} value={formatIDR(summary.profit)} valueClass={loss ? 'text-status-error-fg' : summary.profit > 0 ? 'text-status-success-fg' : ''} description={d.sentence}>
               <HeroField label="Porsi Uang Masuk">
                 {summary.income > 0
-                  ? <StepBar title={`${profitPct}% jadi untung, ${100 - profitPct}% untuk uang keluar`}
+                  ? <StepBar title={`${profitPct}% jadi laba, ${100 - profitPct}% untuk uang keluar`}
                       steps={[{ value: profitPct, label: `${profitPct}`, tone: 'success' }, { value: 100 - profitPct, label: `${100 - profitPct}`, tone: 'error' }]} />
                   : <span className="text-[13px] text-fg-muted">Belum ada uang masuk</span>}
               </HeroField>

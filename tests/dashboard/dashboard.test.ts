@@ -16,7 +16,7 @@ function setup() {
 }
 
 describe('DashboardService.getSummary', () => {
-  it('bulan ini: masuk, keluar, untung, margin, dan perubahan vs bulan lalu', () => {
+  it('bulan ini: masuk, keluar, laba, margin, dan perubahan vs bulan lalu', () => {
     const { ctx, s } = setup(); const r = s.dashboard.getSummary(ctx, 'bulan', TODAY);
     expect(r.range).toEqual({ from: '2026-11-01', to: '2026-11-30' });
     expect(r).toMatchObject({ income: 4_500_000, expense: 1_070_000, profit: 3_430_000, marginPct: 76, deltaPct: 72 });

@@ -8,7 +8,7 @@ import { useNav } from '@renderer/stores/nav';
 import { formatIDR } from '@shared/money';
 import { StatusDot } from './StatusDot';
 
-const MAX = 3;
+const MAX = 2;
 
 interface CardProps { late: boolean; thumb: ThumbTone; meta: string; title: string; status: string; amount?: string; action: string; onAction: () => void }
 

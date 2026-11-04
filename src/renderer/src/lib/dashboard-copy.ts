@@ -22,7 +22,7 @@ export function describeProfit(s: { profit: number; income: number; expense: num
     return { tone: 'bad', badge: 'Pengeluaran lebih besar dari pemasukan',
       sentence: `Pengeluaran lebih besar Rp ${formatThousands(String(-s.profit))} dari pemasukan. Periksa pengeluaran terbesar Anda.` };
   }
-  let sentence = `Dari setiap Rp 100 yang masuk, Rp ${s.marginPct} jadi untung.`;
+  let sentence = `Dari setiap Rp 100 yang masuk, Rp ${s.marginPct} jadi laba.`;
   if (s.deltaPct !== null) sentence += ` ${s.deltaPct >= 0 ? 'Naik' : 'Turun'} ${Math.abs(s.deltaPct)}% dibanding ${s.compareLabel}.`;
   return { tone: 'good', badge: 'Usaha Anda sehat', sentence };
 }

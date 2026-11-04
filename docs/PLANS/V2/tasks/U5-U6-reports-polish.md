@@ -131,7 +131,7 @@ for (const size of SIZES) for (const theme of THEMES) for (const name of PAGES) 
     // set tema: win.evaluate((t) => { localStorage.setItem('umkm.theme', t); document.documentElement.dataset.theme = t; }, theme)
     // klik menu: win.getByRole('button', { name: new RegExp(name.replace(/&/g, '&')) }).click()
     // 1) dokumen tidak bergulir: scrollingElement.scrollHeight - clientHeight <= 1
-    // 2) kontainer <main> tidak bergulir kecuali pengecualian DV-5 (Laporan → tab Untung Rugi/Posisi Keuangan/Arus Uang, dan isi modal)
+    // 2) kontainer <main> tidak bergulir kecuali pengecualian DV-5 (Laporan → tab Laba Rugi/Posisi Keuangan/Arus Uang, dan isi modal)
     // 3) tangkapan layar ke test-results/layout-<tema>-<WxH>-<halaman>.png (untuk tinjauan manual, tidak dibandingkan piksel)
   });
 }

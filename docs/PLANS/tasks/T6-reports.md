@@ -526,7 +526,7 @@ import { describe, expect, it } from 'vitest';
 import { toPdf } from '@main/services/export/pdf.exporter';
 import type { ExportTable } from '@main/services/export/table';
 
-const base = (n: number): ExportTable => ({ title: 'Laporan Untung Rugi', businessName: 'Toko Berkah', periodLabel: '1 Jan 2026 - 31 Jan 2026',
+const base = (n: number): ExportTable => ({ title: 'Laporan Laba Rugi', businessName: 'Toko Berkah', periodLabel: '1 Jan 2026 - 31 Jan 2026',
   columns: [{ header: 'Keterangan', width: 300 }, { header: 'Jumlah', width: 150, money: true }],
   rows: Array.from({ length: n }, (_, i) => ({ cells: [`Baris ${i}`, 1_000 * i], kind: 'line' as const })) });
 const pages = (buf: Buffer) => (buf.toString('latin1').match(/\/Type \/Page(?![s\w])/g) ?? []).length;
@@ -576,7 +576,7 @@ Kanal (`reportsApi`): `report:profitLoss` `{from,to}`, `report:balanceSheet` `{a
 
 - [ ] **Step 1: Tes `tests/reports/journal-query.test.ts`** — kasus: `list` mengurut tanggal desc dan `total` = jumlah debit jurnal; `q` mencocokkan deskripsi dan nomor; `limit/offset`; `getLines` mengembalikan baris dengan kode+nama akun.
 - [ ] **Step 2: Tes `tests/reports/ipc.test.ts`** (pola `fakeRegistrar`, `deps.showSaveDialog` mengembalikan path di `os.tmpdir()`): setup bisnis + transaksi; `report:profitLoss` menghasilkan `netProfit` benar; `journal:postManual` timpang → `UNBALANCED_JOURNAL_ERROR`; `journal:reverse` sukses; `export:report` `{report:'profitLoss', format:'xlsx'}` menulis berkas yang diawali `PK` (zip) dan mengembalikan `filePath`; dialog mengembalikan `undefined` → `{ canceled: true }` dan tidak ada berkas; `fiscal:close` lalu `period:unlock` → `PERIOD_LOCKED`.
-- [ ] **Step 3: Jalankan, gagal.** **Step 4: Implementasi** — `export:report` memilih adaptor (`profitLossToTable`, dst.), nama berkas bawaan `Laporan-Untung-Rugi-2026-01.xlsx`, `toXlsx`/`toPdf`, `writeFile`. Di `main/index.ts` rakit `deps` dengan `dialog.showSaveDialog` dan `fs.promises.writeFile`.
+- [ ] **Step 3: Jalankan, gagal.** **Step 4: Implementasi** — `export:report` memilih adaptor (`profitLossToTable`, dst.), nama berkas bawaan `Laporan-Laba-Rugi-2026-01.xlsx`, `toXlsx`/`toPdf`, `writeFile`. Di `main/index.ts` rakit `deps` dengan `dialog.showSaveDialog` dan `fs.promises.writeFile`.
 - [ ] **Step 5: Jalankan** — PASS. **Step 6: Commit** — `git add -A && git commit -m "feat(reports): kanal ipc laporan, jurnal, ekspor"`
 
 **Verify:** `npx vitest run tests/reports/journal-query.test.ts tests/reports/ipc.test.ts`. **Impacts:** `tests/cash/ipc.test.ts`, `tests/billing/ipc.test.ts`, `tests/assets/ipc.test.ts` (karena `container.ts`/`index.ts` berubah) — jalankan sekali.
@@ -593,7 +593,7 @@ Kanal (`reportsApi`): `report:profitLoss` `{from,to}`, `report:balanceSheet` `{a
 - Modify: `src/renderer/src/App.tsx` (halaman `reports`)
 - Test: `tests/renderer/report-format.test.ts`
 
-Tab `ReportsPage` (bahasa owner, INDEX §5): **Untung Rugi**, **Posisi Keuangan (Neraca)**, **Arus Uang**, **Tagihan Belum Lunas** (aging), **Anggaran**, **Akuntansi Lanjutan** (Buku Besar, Neraca Saldo, Buku Jurnal + form jurnal manual, Bagan Akun, Tutup Buku & Kunci Periode). `PeriodPicker` memakai `presetRange` dari `@shared/period` (Bulan ini, Bulan lalu, Tahun ini, Tahun lalu, Kustom) dengan `fiscalYearStart` dari `business:getProfile`. Tombol **Simpan Excel** dan **Simpan PDF** memanggil `export:report`; sukses → toast "Laporan disimpan"; batal → tidak ada pesan. Neraca menampilkan badge "Seimbang" bila `balanced`, dan bila tidak, selisih (teks + ikon, bukan warna saja).
+Tab `ReportsPage` (bahasa owner, INDEX §5): **Laba Rugi**, **Posisi Keuangan (Neraca)**, **Arus Uang**, **Tagihan Belum Lunas** (aging), **Anggaran**, **Akuntansi Lanjutan** (Buku Besar, Neraca Saldo, Buku Jurnal + form jurnal manual, Bagan Akun, Tutup Buku & Kunci Periode). `PeriodPicker` memakai `presetRange` dari `@shared/period` (Bulan ini, Bulan lalu, Tahun ini, Tahun lalu, Kustom) dengan `fiscalYearStart` dari `business:getProfile`. Tombol **Simpan Excel** dan **Simpan PDF** memanggil `export:report`; sukses → toast "Laporan disimpan"; batal → tidak ada pesan. Neraca menampilkan badge "Seimbang" bila `balanced`, dan bila tidak, selisih (teks + ikon, bukan warna saja).
 
 **Interfaces — Produces:**
 

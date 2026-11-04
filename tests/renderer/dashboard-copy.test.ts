@@ -10,9 +10,9 @@ describe('dashboard-copy', () => {
   });
   it('describeProfit: sehat, rugi, kosong', () => {
     expect(describeProfit({ profit: 3_430_000, income: 4_500_000, expense: 1_070_000, marginPct: 76, deltaPct: 72, compareLabel: 'bulan lalu' }))
-      .toEqual({ tone: 'good', badge: 'Usaha Anda sehat', sentence: 'Dari setiap Rp 100 yang masuk, Rp 76 jadi untung. Naik 72% dibanding bulan lalu.' });
+      .toEqual({ tone: 'good', badge: 'Usaha Anda sehat', sentence: 'Dari setiap Rp 100 yang masuk, Rp 76 jadi laba. Naik 72% dibanding bulan lalu.' });
     expect(describeProfit({ profit: 1, income: 10, expense: 9, marginPct: 10, deltaPct: -5, compareLabel: 'kemarin' }).sentence).toContain('Turun 5% dibanding kemarin.');
-    expect(describeProfit({ profit: 1, income: 10, expense: 9, marginPct: 10, deltaPct: null, compareLabel: 'kemarin' }).sentence).toBe('Dari setiap Rp 100 yang masuk, Rp 10 jadi untung.');
+    expect(describeProfit({ profit: 1, income: 10, expense: 9, marginPct: 10, deltaPct: null, compareLabel: 'kemarin' }).sentence).toBe('Dari setiap Rp 100 yang masuk, Rp 10 jadi laba.');
     expect(describeProfit({ profit: -500_000, income: 1_000_000, expense: 1_500_000, marginPct: -50, deltaPct: null, compareLabel: 'x' }))
       .toEqual({ tone: 'bad', badge: 'Pengeluaran lebih besar dari pemasukan', sentence: 'Pengeluaran lebih besar Rp 500.000 dari pemasukan. Periksa pengeluaran terbesar Anda.' });
     expect(describeProfit({ profit: 0, income: 0, expense: 0, marginPct: 0, deltaPct: null, compareLabel: 'x' }).tone).toBe('empty');

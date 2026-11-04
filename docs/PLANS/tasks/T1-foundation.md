@@ -122,6 +122,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.{ts,tsx}'],
     environment: 'node',
+    globals: true,   // agar Testing Library membersihkan DOM otomatis antar tes
     coverage: {
       provider: 'v8',
       include: ['src/main/services/accounting/**'],

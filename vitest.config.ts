@@ -13,6 +13,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.{ts,tsx}'],
     environment: 'node',
+    globals: true,
     coverage: {
       provider: 'v8',
       include: ['src/main/services/accounting/**'],

@@ -1,0 +1,19 @@
+import { Header } from '@renderer/components/layout/Header';
+import { Sidebar } from '@renderer/components/layout/Sidebar';
+import { HealthPage } from '@renderer/pages/HealthPage';
+import { PlaceholderPage } from '@renderer/pages/PlaceholderPage';
+import { NAV_ITEMS, useNav } from '@renderer/stores/nav';
+
+export function App() {
+  const page = useNav((s) => s.page);
+  const label = NAV_ITEMS.find((i) => i.id === page)!.label;
+  return (
+    <div className="flex h-screen overflow-hidden">
+      <Sidebar />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Header />
+        {page === 'settings' ? <HealthPage /> : <PlaceholderPage label={label} />}
+      </div>
+    </div>
+  );
+}

@@ -7,7 +7,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] T1.2 Koneksi, migrator, ABI — 0173a4e — vitest tests/database/migrator.test.ts — 3 lulus
 - [x] T1.3 Skema + trigger — 429754e — vitest tests/database/schema.test.ts — 3 lulus
 - [x] T1.4 Util, seed COA, BusinessService — 9e94624 — vitest tests/shared/money.test.ts tests/business/setup.test.ts — 6 lulus
-- [ ] T1.5 Kerangka IPC
+- [x] T1.5 Kerangka IPC — 79ed16a — vitest tests/ipc/router.test.ts — 3 lulus
 - [ ] T1.6 Shell renderer
 - [ ] Gate T1
 

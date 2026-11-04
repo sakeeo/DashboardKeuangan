@@ -8,7 +8,7 @@ export function useFitRows(rowHeight: number, reserved = 0): { ref: RefObject<HT
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
-    const measure = () => { if (el.clientHeight > 0) setRows(fitRows(el.clientHeight, rowHeight, reserved)); };
+    const measure = () => setRows(fitRows(el.clientHeight, rowHeight, reserved));
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);

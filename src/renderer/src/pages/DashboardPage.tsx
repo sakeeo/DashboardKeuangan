@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import type { DashboardSummary } from '@main/services/dashboard.service';
 import { AttentionList } from '@renderer/components/dashboard/AttentionList';
-import { CashCard } from '@renderer/components/dashboard/CashCard';
+import { KpiStrip } from '@renderer/components/dashboard/KpiStrip';
 import { PeriodSegment } from '@renderer/components/dashboard/PeriodSegment';
-import { ProfitHero } from '@renderer/components/dashboard/ProfitHero';
 import { RecentList } from '@renderer/components/dashboard/RecentList';
 import { TrendChart } from '@renderer/components/dashboard/TrendChart';
+import { PageContainer } from '@renderer/components/layout/PageContainer';
 import { call } from '@renderer/lib/api';
 import { greeting, type DashboardPreset } from '@renderer/lib/dashboard-copy';
 import { openQuickEntry } from '@renderer/lib/quick-entry';
@@ -25,34 +25,31 @@ export function DashboardPage() {
     return () => { alive = false; };
   }, [preset, version]);
 
-  const big = 'flex min-h-[60px] items-center gap-3.5 rounded-md px-6 text-left text-[17px] font-semibold';
+  const big = 'flex min-h-[44px] items-center gap-2 rounded-md px-4 text-[15px] font-semibold';
+  const actions = (
+    <div className="flex items-center gap-3">
+      <PeriodSegment value={preset} onChange={setPreset} />
+      <button type="button" onClick={() => openQuickEntry('in')} title="Penjualan, pembayaran dari pelanggan" className={`${big} bg-accent text-on-accent hover:bg-accent-hover`}>
+        <span aria-hidden="true">↑</span><span>Catat Uang Masuk</span><kbd className="rounded bg-on-accent/20 px-1.5 text-xs">F2</kbd>
+      </button>
+      <button type="button" onClick={() => openQuickEntry('out')} title="Belanja stok, listrik, gaji, dll." className={`${big} border border-line bg-surface hover:border-fg`}>
+        <span aria-hidden="true">↓</span><span>Catat Uang Keluar</span><kbd className="rounded bg-divider px-1.5 text-xs">F3</kbd>
+      </button>
+    </div>
+  );
   return (
-    <main className="flex-1 overflow-y-auto p-8">
-      <div className="mx-auto max-w-[1180px]">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="text-[28px] tracking-tight">{greeting(new Date().getHours(), name || 'Pemilik usaha')}</h1>
-            <p className="text-fg-muted">Ini kondisi usaha Anda saat ini.</p>
+    <PageContainer title={greeting(new Date().getHours(), name || 'Pemilik usaha')} actions={actions} fit>
+      {error && <p role="alert" className="mb-2 text-status-error-fg">{error}</p>}
+      {summary && (
+        <div className="flex h-full min-h-0 flex-col gap-3">
+          <KpiStrip summary={summary} />
+          <div className="grid min-h-0 flex-1 grid-cols-12 gap-3">
+            <div className="col-span-5 min-h-0"><TrendChart trend={summary.trend} /></div>
+            <div className="col-span-4 min-h-0"><AttentionList items={summary.attention} /></div>
+            <div className="col-span-3 min-h-0"><RecentList rows={summary.recent} /></div>
           </div>
-          <PeriodSegment value={preset} onChange={setPreset} />
         </div>
-        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <button type="button" onClick={() => openQuickEntry('in')} className={`${big} bg-accent text-on-accent hover:bg-accent-hover`}>
-            <span aria-hidden="true">↑</span><span>Catat Uang Masuk <kbd className="ml-1 rounded bg-on-accent/20 px-1.5 text-xs">F2</kbd><small className="block text-[13px] font-normal opacity-85">Penjualan, pembayaran dari pelanggan</small></span>
-          </button>
-          <button type="button" onClick={() => openQuickEntry('out')} className={`${big} border border-line bg-surface hover:border-fg`}>
-            <span aria-hidden="true">↓</span><span>Catat Uang Keluar <kbd className="ml-1 rounded bg-divider px-1.5 text-xs">F3</kbd><small className="block text-[13px] font-normal text-fg-muted">Belanja stok, listrik, gaji, dll.</small></span>
-          </button>
-        </div>
-        {error && <p role="alert" className="mb-4 text-status-error-fg">{error}</p>}
-        {summary && (
-          <>
-            <ProfitHero summary={summary} />
-            <div className="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-2"><CashCard cash={summary.cash} /><AttentionList items={summary.attention} /></div>
-            <div className="mb-6 grid grid-cols-1 gap-5 lg:grid-cols-2"><TrendChart trend={summary.trend} /><RecentList rows={summary.recent} /></div>
-          </>
-        )}
-      </div>
-    </main>
+      )}
+    </PageContainer>
   );
 }

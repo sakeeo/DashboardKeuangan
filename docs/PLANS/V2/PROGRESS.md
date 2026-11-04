@@ -20,8 +20,8 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] Gate U3 — `vitest tests/table tests/renderer` pass + typecheck bersih
 
 ## U4 Dashboard
-- [ ] U4.1 Dashboard layar penuh
-- [ ] Gate U4
+- [x] U4.1 Dashboard layar penuh — `vitest tests/renderer/dashboard* tests/renderer/app-shell tests/copy` 17 pass
+- [x] Gate U4 — `vitest tests/renderer/dashboard*` pass + typecheck bersih
 
 ## U5 Kop Laporan
 - [ ] U5.1 Kop dari profil (layar, Excel, PDF)

@@ -70,7 +70,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 ## T8 Keamanan, Backup, Rilis
 - [x] T8.1 BackupService.create — b0f96ca — vitest tests/backup/backup.test.ts — 5 lulus
 - [x] T8.2 Verifikasi + pemulihan — 1ae8a1c — vitest tests/backup/restore.test.ts — 8 lulus
-- [ ] T8.3 Cadangan otomatis
+- [x] T8.3 Cadangan otomatis — b3df8ce — vitest tests/backup (auto-backup, ipc) + renderer + ipc + copy — 66 lulus; retensi 30, nama umkm_backup_*.db sesuai BACKUP_AND_RECOVERY
 - [ ] T8.4 Kunci aplikasi
 - [ ] T8.5 Uji crash
 - [ ] T8.6 Installer

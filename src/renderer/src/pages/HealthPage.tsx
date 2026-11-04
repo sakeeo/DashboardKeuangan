@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PageContainer } from '@renderer/components/layout/PageContainer';
+import { SecuritySettings } from '@renderer/components/settings/SecuritySettings';
 import { call } from '@renderer/lib/api';
 
 export function HealthPage() {
@@ -14,6 +15,7 @@ export function HealthPage() {
     <PageContainer title="Pengaturan">
       {error && <p role="alert" className="text-status-error">{error}</p>}
       {info && <p className="text-slate-subtle">Skema versi {info.version}, {info.tableCount} tabel</p>}
+      <SecuritySettings />
     </PageContainer>
   );
 }

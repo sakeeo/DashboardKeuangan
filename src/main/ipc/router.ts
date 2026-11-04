@@ -15,12 +15,17 @@ export function toIpcError(err: unknown): NonNullable<IpcResponse<never>['error'
   return { code: 'INTERNAL', message: 'Terjadi kesalahan tak terduga' };
 }
 
-export function createRouter(registrar: Registrar) {
+export interface RouterGuard { isLocked(): boolean; openPrefixes: string[] }
+
+export function createRouter(registrar: Registrar, guard?: RouterGuard) {
   return function register<C extends ApiChannel>(
     channel: C,
     fn: (input: ParsedOf<(typeof api)[C]>) => OutOf<(typeof api)[C]> | Promise<OutOf<(typeof api)[C]>>
   ): void {
     registrar.handle(channel, async (_event, payload) => {
+      if (guard?.isLocked() && !guard.openPrefixes.some((p) => channel.startsWith(p))) {
+        return { success: false, error: { code: 'AUTH_LOCKED', message: 'Aplikasi terkunci' } } satisfies IpcResponse<unknown>;
+      }
       try {
         const input = api[channel].input.parse(payload) as ParsedOf<(typeof api)[C]>;
         return { success: true, data: await fn(input) } satisfies IpcResponse<unknown>;

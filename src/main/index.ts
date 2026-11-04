@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { currentCtx } from './context';
 import { DbHolder } from './database/holder';
 import { listMigrations, runMigrations } from './database/migrator';
+import { registerAuth } from './ipc/auth.ipc';
 import { registerBackup } from './ipc/backup.ipc';
 import { registerBilling } from './ipc/billing.ipc';
 import { registerCash } from './ipc/cash.ipc';
@@ -12,6 +13,8 @@ import { registerEquityAssets } from './ipc/equity-assets.ipc';
 import { registerReports } from './ipc/reports.ipc';
 import { createRouter } from './ipc/router';
 import { registerSystem } from './ipc/system.ipc';
+import { AuthService } from './services/auth.service';
+import { AuthSession } from './services/auth-session';
 import { createServices } from './services/container';
 import { stampNow, todayLocal } from './utils/clock';
 
@@ -34,8 +37,14 @@ app.whenReady().then(() => {
   const db = holder.db;
   runMigrations(db);
   const backupDir = join(app.getPath('userData'), 'backups');
-  const register = createRouter({ handle: (channel, fn) => ipcMain.handle(channel, fn as never) });
+  const auth = new AuthService(db);
+  const session = new AuthSession();
+  const register = createRouter({ handle: (channel, fn) => ipcMain.handle(channel, fn as never) }, {
+    isLocked: () => { const c = currentCtx(db); return !!c && auth.isEnabled(c) && !session.unlocked; },
+    openPrefixes: ['auth:', 'system:']
+  });
   const services = createServices(db);
+  registerAuth(register, db, session, auth);
   registerSystem(register, db);
   registerCash(register, services, db);
   registerBilling(register, services, db);

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeftRight, BarChart3, FileText, HardDrive, Home, Package, Settings, Wallet, DollarSign, type LucideIcon } from 'lucide-react';
+import { ArrowLeftRight, BarChart3, FileText, HardDrive, Home, Lock, Package, Settings, Wallet, DollarSign, type LucideIcon } from 'lucide-react';
 import { call } from '@renderer/lib/api';
 import { backupStatus } from '@renderer/lib/backup-copy';
+import { useLock } from '@renderer/stores/lock';
 import { NAV_ITEMS, useNav, type PageId } from '@renderer/stores/nav';
 
 const ICONS: Record<PageId, LucideIcon> = {
@@ -12,12 +13,14 @@ const ICONS: Record<PageId, LucideIcon> = {
 export function Sidebar() {
   const { page, setPage } = useNav();
   const [status, setStatus] = useState(backupStatus(null, new Date()));
+  const [lockEnabled, setLockEnabled] = useState(false);
 
   useEffect(() => {
     void call('backup:list').then((rows) => {
       const last = Array.isArray(rows) ? rows.find((r) => r.status === 'SUCCESS') : undefined;
       setStatus(backupStatus(last ? new Date(`${last.createdAt.replace(' ', 'T')}Z`) : null, new Date()));
     }).catch(() => undefined);
+    void call('auth:status').then((s) => setLockEnabled(!!s?.enabled)).catch(() => undefined);
   }, [page]);
 
   return (
@@ -55,6 +58,10 @@ export function Sidebar() {
         <b className="block text-navy">{status.tone === 'warn' ? 'Perlu dicadangkan' : status.tone === 'ok' ? 'Data aman' : 'Belum dicadangkan'}</b>
         {status.text}
       </div>
+      {lockEnabled && (
+        <button type="button" onClick={() => { void call('auth:lock').then(() => useLock.setState({ locked: true })); }}
+          className="mx-3 mb-3 flex min-h-[44px] items-center gap-2 rounded-md border border-slate-border px-3.5 text-sm font-semibold hover:border-navy"><Lock size={16} aria-hidden="true" />Kunci aplikasi</button>
+      )}
     </aside>
   );
 }

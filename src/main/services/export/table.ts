@@ -1,3 +1,4 @@
+import type { BusinessHeader } from '@shared/types';
 /** Bentuk tabel generik yang dipakai bersama oleh ekspor Excel dan PDF. */
 export interface TableRow {
   key?: string;
@@ -8,5 +9,5 @@ export interface TableRow {
 }
 export interface ExportColumn { header: string; width?: number; money?: boolean }
 export interface ExportTable {
-  title: string; businessName: string; periodLabel: string; columns: ExportColumn[]; rows: TableRow[];
+  title: string; header: BusinessHeader; periodLabel: string; columns: ExportColumn[]; rows: TableRow[];
 }

@@ -1,3 +1,4 @@
+import type { BusinessHeader } from '@shared/types';
 import type { AgingReport } from '../billing/aging.service';
 import type { BudgetRow } from '../budget.service';
 import type { LedgerResult, TrialBalance } from '../accounting/ledger.service';
@@ -20,9 +21,9 @@ function block(key: string, title: string, totalLabel: string, s: Section): Tabl
 const calc = (key: string, label: string, value: number, expr: string): TableRow =>
   ({ key, cells: [label, value], kind: 'total', formula: { col: 1, expr } });
 
-export function profitLossToTable(r: ProfitLoss, businessName: string): ExportTable {
+export function profitLossToTable(r: ProfitLoss, header: BusinessHeader): ExportTable {
   return {
-    title: 'Laporan Untung Rugi', businessName, periodLabel: `${r.from} s/d ${r.to}`, columns: MONEY2,
+    title: 'Laporan Untung Rugi', header, periodLabel: `${r.from} s/d ${r.to}`, columns: MONEY2,
     rows: [
       ...block('rev', 'Pendapatan', 'Total Pendapatan', r.revenue),
       ...block('cogs', 'Harga Pokok Penjualan', 'Total Harga Pokok Penjualan', r.cogs),
@@ -36,9 +37,9 @@ export function profitLossToTable(r: ProfitLoss, businessName: string): ExportTa
   };
 }
 
-export function balanceSheetToTable(r: BalanceSheet, businessName: string): ExportTable {
+export function balanceSheetToTable(r: BalanceSheet, header: BusinessHeader): ExportTable {
   return {
-    title: 'Posisi Keuangan (Neraca)', businessName, periodLabel: `Per ${r.asOf}`, columns: MONEY2,
+    title: 'Posisi Keuangan (Neraca)', header, periodLabel: `Per ${r.asOf}`, columns: MONEY2,
     rows: [
       ...block('ca', 'Aset Lancar', 'Total Aset Lancar', r.currentAssets),
       ...block('fa', 'Aset Tetap', 'Total Aset Tetap', r.fixedAssets),
@@ -52,11 +53,11 @@ export function balanceSheetToTable(r: BalanceSheet, businessName: string): Expo
   };
 }
 
-export function cashFlowToTable(r: CashFlow, businessName: string): ExportTable {
+export function cashFlowToTable(r: CashFlow, header: BusinessHeader): ExportTable {
   const grp = (key: string, title: string, totalLabel: string, g: CashFlow['operating']) =>
     block(key, title, totalLabel, { lines: g.lines.map((l, i) => ({ accountId: String(i), code: '', name: l.label, amount: l.amount })), total: g.total });
   return {
-    title: 'Arus Uang', businessName, periodLabel: `${r.from} s/d ${r.to}`, columns: MONEY2,
+    title: 'Arus Uang', header, periodLabel: `${r.from} s/d ${r.to}`, columns: MONEY2,
     rows: [
       { key: 'oc', cells: ['Saldo kas awal', r.openingCash], kind: 'total' },
       ...grp('op', 'Dari kegiatan usaha', 'Arus kas dari kegiatan usaha', r.operating),
@@ -68,38 +69,38 @@ export function cashFlowToTable(r: CashFlow, businessName: string): ExportTable 
   };
 }
 
-export function agingToTable(r: AgingReport, title: string, businessName: string): ExportTable {
+export function agingToTable(r: AgingReport, title: string, header: BusinessHeader): ExportTable {
   const rows: TableRow[] = r.rows.map((x, i) => ({ key: `a${i}`, cells: [x.partyName, x.number, x.dueDate, x.outstanding, x.daysOverdue], kind: 'line' }));
   const total: TableRow = { cells: ['Total', null, null, r.total, null], kind: 'total' };
   if (rows.length) total.formula = { col: 3, expr: `SUM({a0}:{a${rows.length - 1}})` };
   return {
-    title, businessName, periodLabel: `Per ${r.asOf}`,
+    title, header, periodLabel: `Per ${r.asOf}`,
     columns: [{ header: 'Pihak', width: 170 }, { header: 'No. Dokumen', width: 110 }, { header: 'Jatuh Tempo', width: 90 }, { header: 'Sisa', width: 110, money: true }, { header: 'Umur (hari)', width: 60 }],
     rows: [...rows, total]
   };
 }
 
-export function budgetToTable(rows: BudgetRow[], periodKey: string, businessName: string): ExportTable {
+export function budgetToTable(rows: BudgetRow[], periodKey: string, header: BusinessHeader): ExportTable {
   return {
-    title: 'Anggaran vs Realisasi', businessName, periodLabel: `Periode ${periodKey}`,
+    title: 'Anggaran vs Realisasi', header, periodLabel: `Periode ${periodKey}`,
     columns: [{ header: 'Biaya', width: 200 }, { header: 'Anggaran', width: 110, money: true }, { header: 'Terpakai', width: 110, money: true }, { header: 'Sisa', width: 110, money: true }, { header: '%', width: 50 }],
     rows: rows.map((b) => ({ cells: [b.name, b.budget, b.actual, b.remaining, b.percent], kind: 'line' as const }))
   };
 }
 
-export function trialBalanceToTable(r: TrialBalance, businessName: string): ExportTable {
+export function trialBalanceToTable(r: TrialBalance, header: BusinessHeader): ExportTable {
   const lines: TableRow[] = r.rows.map((x, i) => ({ key: `t${i}`, cells: [x.code, x.name, x.debitBalance, x.creditBalance], kind: 'line' }));
   const total: TableRow = { cells: ['', 'Total', r.totalDebit, r.totalCredit], kind: 'total' };
   return {
-    title: 'Neraca Saldo', businessName, periodLabel: `Per ${r.asOf}`,
+    title: 'Neraca Saldo', header, periodLabel: `Per ${r.asOf}`,
     columns: [{ header: 'Kode', width: 60 }, { header: 'Akun', width: 260 }, { header: 'Debit', width: 120, money: true }, { header: 'Kredit', width: 120, money: true }],
     rows: [...lines, total]
   };
 }
 
-export function ledgerToTable(r: LedgerResult, from: string, to: string, businessName: string): ExportTable {
+export function ledgerToTable(r: LedgerResult, from: string, to: string, header: BusinessHeader): ExportTable {
   return {
-    title: `Buku Besar ${r.account.code} ${r.account.name}`, businessName, periodLabel: `${from} s/d ${to}`,
+    title: `Buku Besar ${r.account.code} ${r.account.name}`, header, periodLabel: `${from} s/d ${to}`,
     columns: [{ header: 'Tanggal', width: 70 }, { header: 'No. Jurnal', width: 100 }, { header: 'Keterangan', width: 190 }, { header: 'Debit', width: 90, money: true }, { header: 'Kredit', width: 90, money: true }, { header: 'Saldo', width: 100, money: true }],
     rows: [
       { cells: ['', '', 'Saldo awal', null, null, r.opening], kind: 'total' },

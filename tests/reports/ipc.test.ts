@@ -58,6 +58,20 @@ describe('IPC laporan', () => {
     expect(existsSync(target)).toBe(true);
     expect(readFileSync(target).subarray(0, 2).toString()).toBe('PK');
   });
+  it('export xlsx memuat kop dari profil usaha (alamat) dan logo', async () => {
+    const { invoke, target } = await setup();
+    const sharp = (await import('sharp')).default;
+    const png = await sharp({ create: { width: 8, height: 8, channels: 3, background: '#0F172A' } }).png().toBuffer();
+    await invoke('business:updateProfile', { address: 'Jl. Merdeka 1', phone: '0812-3456' });
+    expect((await invoke('business:setLogo', { dataUrl: `data:image/png;base64,${png.toString('base64')}` })).success).toBe(true);
+    await invoke('export:report', { report: 'profitLoss', format: 'xlsx', from: '2026-01-01', to: '2026-01-31' });
+    const ExcelJS = (await import('exceljs')).default;
+    const wb = new ExcelJS.Workbook(); await wb.xlsx.readFile(target);
+    const ws = wb.worksheets[0];
+    expect(ws.getImages()).toHaveLength(1);
+    expect(ws.getCell('B2').value).toBe('Jl. Merdeka 1');
+    expect(ws.getCell('B3').value).toBe('0812-3456');
+  });
   it('dialog dibatalkan: canceled dan tidak ada berkas', async () => {
     const { invoke, written } = await setup('');
     const r = await invoke('export:report', { report: 'profitLoss', format: 'pdf', from: '2026-01-01', to: '2026-01-31' });

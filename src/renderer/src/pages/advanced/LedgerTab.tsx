@@ -5,6 +5,7 @@ import type { ExportTable } from '@main/services/export/table';
 import { PeriodPicker } from '@renderer/components/reports/PeriodPicker';
 import { ReportTable } from '@renderer/components/reports/ReportTable';
 import { call } from '@renderer/lib/api';
+import { toHeader } from '@renderer/lib/report-header';
 import { todayLocal } from '@renderer/lib/today';
 
 export function LedgerTab() {
@@ -17,7 +18,7 @@ export function LedgerTab() {
   useEffect(() => {
     if (!accountId) return;
     void (async () => {
-      const name = (await call('business:getProfile'))?.name ?? 'Usaha';
+      const name = toHeader(await call('business:getProfile'));
       setTable(ledgerToTable(await call('ledger:get', { accountId, ...range }), range.from, range.to, name));
     })();
   }, [accountId, range]);

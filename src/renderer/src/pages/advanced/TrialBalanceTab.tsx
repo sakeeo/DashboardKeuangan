@@ -4,6 +4,7 @@ import type { ExportTable } from '@main/services/export/table';
 import { PeriodPicker } from '@renderer/components/reports/PeriodPicker';
 import { ReportTable } from '@renderer/components/reports/ReportTable';
 import { call } from '@renderer/lib/api';
+import { toHeader } from '@renderer/lib/report-header';
 import { todayLocal } from '@renderer/lib/today';
 
 export function TrialBalanceTab() {
@@ -13,7 +14,7 @@ export function TrialBalanceTab() {
 
   useEffect(() => {
     void (async () => {
-      const name = (await call('business:getProfile'))?.name ?? 'Usaha';
+      const name = toHeader(await call('business:getProfile'));
       const tb = await call('report:trialBalance', { asOf });
       setBalanced(tb.balanced); setTable(trialBalanceToTable(tb, name));
     })();

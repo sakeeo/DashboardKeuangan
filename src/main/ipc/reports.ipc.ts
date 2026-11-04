@@ -1,5 +1,6 @@
 import type Database from 'better-sqlite3';
 import { AppError } from '@shared/errors';
+import type { BusinessHeader } from '@shared/types';
 import { requireCtx } from '../context';
 import type { Services } from '../services/container';
 import { agingToTable, balanceSheetToTable, budgetToTable, cashFlowToTable, ledgerToTable, profitLossToTable, trialBalanceToTable } from '../services/export/report-tables';
@@ -43,7 +44,7 @@ export function registerReports(register: Register, s: Services, db: Database.Da
 
   register('export:report', async (i) => {
     const c = ctx();
-    const name = s.business.getProfile()?.name ?? 'Usaha';
+    const name: BusinessHeader = s.business.getHeader() ?? { name: 'Usaha', address: null, phone: null, email: null, logoDataUrl: null };
     let table: ExportTable; let slug: string;
     switch (i.report) {
       case 'profitLoss': { const from = need(i.from, 'from'); const to = need(i.to, 'to'); table = profitLossToTable(s.profitLoss.getProfitAndLoss(c, from, to), name); slug = `${from}_${to}`; break; }

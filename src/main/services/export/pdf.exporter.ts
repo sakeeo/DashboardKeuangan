@@ -1,5 +1,6 @@
 import PDFDocument from 'pdfkit';
 import { formatIDR } from '@shared/money';
+import { decodeLogo, headerLines } from './header';
 import type { ExportTable } from './table';
 
 const PAGE_H = 841.89;
@@ -30,9 +31,18 @@ export async function toPdf(table: ExportTable): Promise<Buffer> {
     return y + ROW_H;
   };
 
-  doc.font('Helvetica-Bold').fontSize(14).fillColor(NAVY).text(table.businessName, MARGIN, MARGIN);
-  doc.font('Helvetica-Bold').fontSize(12).text(table.title);
-  doc.font('Helvetica').fontSize(10).fillColor('#64748B').text(table.periodLabel);
+  const { name, lines } = headerLines(table.header);
+  let textX = MARGIN;
+  try {
+    const logo = decodeLogo(table.header.logoDataUrl);
+    if (logo) { doc.image(logo.buffer, MARGIN, MARGIN, { fit: [56, 56] }); textX = MARGIN + 68; }
+  } catch { textX = MARGIN; }
+  doc.font('Helvetica-Bold').fontSize(14).fillColor(NAVY).text(name, textX, MARGIN, { width: usable - (textX - MARGIN) });
+  for (const l of lines) doc.font('Helvetica').fontSize(9).fillColor('#475569').text(l, textX, doc.y, { width: usable - (textX - MARGIN) });
+  const headEnd = Math.max(doc.y, textX > MARGIN ? MARGIN + 56 : 0) + 6;
+  doc.moveTo(MARGIN, headEnd).lineTo(MARGIN + usable, headEnd).strokeColor('#CBD5E1').lineWidth(0.5).stroke();
+  doc.font('Helvetica-Bold').fontSize(12).fillColor(NAVY).text(table.title, MARGIN, headEnd + 8);
+  doc.font('Helvetica').fontSize(10).fillColor('#64748B').text(table.periodLabel, MARGIN, doc.y);
   let y = headerRow(doc.y + 12);
 
   for (const r of table.rows) {

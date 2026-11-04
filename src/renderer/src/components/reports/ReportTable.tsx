@@ -1,16 +1,13 @@
 import type { ExportTable } from '@main/services/export/table';
 import { DataTable, type Column } from '@renderer/components/table/DataTable';
 import { formatAmountCell } from '@renderer/lib/report-format';
+import { ReportHeader } from './ReportHeader';
 
 /** Datar = tanpa baris ber-`kind: 'section'` (tidak berhierarki), sehingga aman diurutkan dan dicari. */
 export const isFlatTable = (t: ExportTable): boolean => !t.rows.some((r) => r.kind === 'section');
 
 type Cell = string | number | null;
 const fmt = (table: ExportTable, ci: number, v: Cell) => (v === null ? '' : table.columns[ci]?.money && typeof v === 'number' ? formatAmountCell(v) : v);
-
-function Heading({ table }: { table: ExportTable }) {
-  return <div className="mb-2 shrink-0"><b className="font-headline text-lg">{table.title}</b><span className="ml-3 text-[13px] text-fg-muted">{table.periodLabel}</span></div>;
-}
 
 function FlatReport({ table }: { table: ExportTable }) {
   const body = table.rows.filter((r) => r.kind !== 'total').map((r, i) => ({ i, cells: r.cells }));
@@ -22,7 +19,7 @@ function FlatReport({ table }: { table: ExportTable }) {
   }));
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <Heading table={table} />
+      <ReportHeader header={table.header} title={table.title} periodLabel={table.periodLabel} />
       <div className="min-h-0 flex-1">
         <DataTable caption={table.title} columns={columns} rows={body} rowKey={(r) => String(r.i)} pageSize="fit"
           searchText={(r) => r.cells.map((v) => (v === null ? '' : String(v))).join(' ')} emptyText="Belum ada data untuk periode ini."
@@ -34,10 +31,11 @@ function FlatReport({ table }: { table: ExportTable }) {
 
 function HierarchicalReport({ table }: { table: ExportTable }) {
   return (
-    <div className="flex h-full min-h-0 flex-col rounded-lg border border-line bg-surface">
-      <div className="min-h-0 flex-1 overflow-y-auto">
+    <div className="flex h-full min-h-0 flex-col">
+      <ReportHeader header={table.header} title={table.title} periodLabel={table.periodLabel} />
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-line bg-surface">
         <table className="w-full border-collapse text-[14px]">
-          <caption className="px-5 pb-1 pt-3 text-left"><b className="font-headline text-lg">{table.title}</b><span className="block text-[13px] text-fg-muted">{table.periodLabel}</span></caption>
+          <caption className="sr-only">{table.title}</caption>
           <thead className="sticky top-0 bg-background">
             <tr>{table.columns.map((c) => <th key={c.header} scope="col" className={`px-5 py-2 text-xs font-semibold uppercase tracking-[0.5px] text-fg-muted ${c.money ? 'text-right' : 'text-left'}`}>{c.header}</th>)}</tr>
           </thead>

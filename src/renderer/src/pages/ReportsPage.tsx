@@ -7,6 +7,7 @@ import { ReportTable } from '@renderer/components/reports/ReportTable';
 import { ChipGroup } from '@renderer/components/shared/ChipGroup';
 import { useToast } from '@renderer/components/shared/Toast';
 import { call } from '@renderer/lib/api';
+import { toHeader } from '@renderer/lib/report-header';
 import { todayLocal } from '@renderer/lib/today';
 import { useDataVersion } from '@renderer/stores/data';
 import { formatIDR } from '@shared/money';
@@ -32,7 +33,7 @@ export function ReportsPage() {
     let alive = true;
     (async () => {
       try {
-        const name = (await call('business:getProfile'))?.name ?? 'Usaha';
+        const name = toHeader(await call('business:getProfile'));
         setBalanceNote(null); setError(null);
         let t: ExportTable;
         if (tab === 'profit') t = profitLossToTable(await call('report:profitLoss', range), name);

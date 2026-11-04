@@ -1,8 +1,9 @@
 import ExcelJS from 'exceljs';
+import { decodeLogo, headerLines } from './header';
 import type { ExportTable } from './table';
 
 const MONEY_FMT = '#,##0;[Red]-#,##0';
-const HEADER_ROW = 5;
+const HEADER_ROW = 7;
 
 function colLetter(index: number): string {
   let n = index + 1; let s = '';
@@ -15,9 +16,22 @@ export async function toXlsx(table: ExportTable): Promise<Buffer> {
   wb.creator = 'UMKM Finance';
   const ws = wb.addWorksheet(table.title.replace(/[\\/*?:[\]]/g, '').slice(0, 31) || 'Laporan');
 
-  ws.getCell('A1').value = table.businessName; ws.getCell('A1').font = { bold: true, size: 14 };
-  ws.getCell('A2').value = table.title; ws.getCell('A2').font = { bold: true, size: 12 };
-  ws.getCell('A3').value = table.periodLabel; ws.getCell('A3').font = { color: { argb: 'FF64748B' } };
+  // Kop: baris 1–3 (logo di A1 bila ada, teks mulai kolom B), judul baris 4, periode baris 5.
+  const { name, lines } = headerLines(table.header);
+  let textCol = 'A';
+  try {
+    const logo = decodeLogo(table.header.logoDataUrl);
+    if (logo) {
+      const id = wb.addImage({ buffer: logo.buffer as never, extension: logo.extension });
+      ws.addImage(id, { tl: { col: 0, row: 0 }, ext: { width: 60, height: 60 } });
+      textCol = 'B';
+    }
+  } catch { textCol = 'A'; }
+  for (const r of [1, 2, 3]) ws.getRow(r).height = 20;
+  ws.getCell(`${textCol}1`).value = name; ws.getCell(`${textCol}1`).font = { bold: true, size: 14 };
+  lines.slice(0, 2).forEach((l, i) => { ws.getCell(`${textCol}${i + 2}`).value = l; ws.getCell(`${textCol}${i + 2}`).font = { color: { argb: 'FF475569' } }; });
+  ws.getCell('A4').value = table.title; ws.getCell('A4').font = { bold: true, size: 12 };
+  ws.getCell('A5').value = table.periodLabel; ws.getCell('A5').font = { color: { argb: 'FF64748B' } };
 
   table.columns.forEach((c, i) => {
     ws.getColumn(i + 1).width = Math.max(10, Math.round((c.width ?? 100) / 5));

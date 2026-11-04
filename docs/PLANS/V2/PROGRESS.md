@@ -24,8 +24,8 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] Gate U4 — `vitest tests/renderer/dashboard*` pass + typecheck bersih
 
 ## U5 Kop Laporan
-- [ ] U5.1 Kop dari profil (layar, Excel, PDF)
-- [ ] Gate U5
+- [x] U5.1 Kop laporan dari profil — `vitest tests/reports tests/renderer/report-table.test.tsx` 53 pass
+- [x] Gate U5 — `vitest tests/reports` pass + typecheck bersih
 
 ## U6 Pengerasan
 - [ ] U6.1 Modal bersama

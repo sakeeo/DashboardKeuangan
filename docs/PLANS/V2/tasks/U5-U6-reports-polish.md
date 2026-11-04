@@ -95,13 +95,13 @@ describe('headerLines', () => {
 ```ts
 // stores/sidebar.ts
 export function defaultCollapsed(viewportWidth: number): boolean;   // < 1440 → true
-export const useSidebar: { collapsed: boolean; toggle(): void };    // disimpan di localStorage 'umkm.sidebar'
+export const useSidebar: { collapsed: boolean; toggle(): void };    // disimpan di localStorage 'kerabat.sidebar'
 // DataTable: prop `loading?: boolean` (aria-busy="true" + baris skeleton sebanyak pageSize), `emptyAction?: ReactNode`
 ```
 
 Aturan: sidebar tertutup = lebar 64 px, hanya ikon; setiap tombol ikon punya `aria-label` dan `title` (tooltip) berisi nama menu; tombol pengatur lebar `aria-label="Kecilkan menu"` / `"Perluas menu"`; status cadangan dan tombol kunci tampil sebagai ikon dengan `title`. `ErrorBoundary`: bila halaman melempar galat, tampil kartu "Terjadi kesalahan pada halaman ini" + tombol **Muat ulang halaman** (mengatur ulang boundary) sementara sidebar tetap bekerja; galat dicatat `console.error` (tanpa jaringan). Empty state: Transaksi kosong → tombol **Catat uang masuk pertama**; Tagihan kosong → **Tambah tagihan**. `styles.css`: `@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }`.
 
-- [ ] **Step 1: Tes** — `sidebar.test.tsx`: `defaultCollapsed(1280) === true`, `defaultCollapsed(1440) === false`; tombol **Kecilkan menu** mengubah lebar ke 64 px (kelas `w-16`), menyisakan tombol bernama `Beranda` (nama aksesibel dari `aria-label`) dan menyimpan `umkm.sidebar='collapsed'`; **Perluas menu** mengembalikan. `error-boundary.test.tsx`: anak yang melempar → teks `Terjadi kesalahan pada halaman ini` dan tombol **Muat ulang halaman**; klik tombol dengan anak yang sudah tidak melempar → konten kembali; `console.error` dibisukan di tes. `data-table-states.test.tsx`: `loading` → `aria-busy="true"` dan 5 baris skeleton untuk `pageSize={5}`; `rows=[]` dengan `emptyAction` → tombol aksi tampil.
+- [ ] **Step 1: Tes** — `sidebar.test.tsx`: `defaultCollapsed(1280) === true`, `defaultCollapsed(1440) === false`; tombol **Kecilkan menu** mengubah lebar ke 64 px (kelas `w-16`), menyisakan tombol bernama `Beranda` (nama aksesibel dari `aria-label`) dan menyimpan `kerabat.sidebar='collapsed'`; **Perluas menu** mengembalikan. `error-boundary.test.tsx`: anak yang melempar → teks `Terjadi kesalahan pada halaman ini` dan tombol **Muat ulang halaman**; klik tombol dengan anak yang sudah tidak melempar → konten kembali; `console.error` dibisukan di tes. `data-table-states.test.tsx`: `loading` → `aria-busy="true"` dan 5 baris skeleton untuk `pageSize={5}`; `rows=[]` dengan `emptyAction` → tombol aksi tampil.
 - [ ] **Step 2: Jalankan, gagal.** **Step 3: Implementasi.** **Step 4: Jalankan** `npx vitest run tests/ui tests/table tests/renderer tests/copy` → PASS. **Step 5: Commit** — `git add -A && git commit -m "feat(ui): sidebar ringkas, skeleton, error boundary, empty state ber-CTA"`
 
 **Verify:** `npx vitest run tests/ui/sidebar.test.tsx tests/ui/error-boundary.test.tsx tests/table/data-table-states.test.tsx`. **Impacts:** `tests/renderer/app-shell.test.tsx`.
@@ -128,7 +128,7 @@ const PAGES = ['Beranda', 'Uang Masuk & Keluar', 'Tagihan', 'Kas & Rekening', 'A
 for (const size of SIZES) for (const theme of THEMES) for (const name of PAGES) {
   test(`tanpa scroll halaman: ${name} @${size.w}x${size.h} ${theme}`, async () => {
     // set ukuran: app.evaluate(({ BrowserWindow }, s) => BrowserWindow.getAllWindows()[0].setContentSize(s.w, s.h), size)
-    // set tema: win.evaluate((t) => { localStorage.setItem('umkm.theme', t); document.documentElement.dataset.theme = t; }, theme)
+    // set tema: win.evaluate((t) => { localStorage.setItem('kerabat.theme', t); document.documentElement.dataset.theme = t; }, theme)
     // klik menu: win.getByRole('button', { name: new RegExp(name.replace(/&/g, '&')) }).click()
     // 1) dokumen tidak bergulir: scrollingElement.scrollHeight - clientHeight <= 1
     // 2) kontainer <main> tidak bergulir kecuali pengecualian DV-5 (Laporan → tab Laba Rugi/Posisi Keuangan/Arus Uang, dan isi modal)

@@ -1,6 +1,6 @@
-# Design System v2 — Kerabat Jurnal "Glass Teal"
+# Design System v2 — Kerabat Kas "Glass Teal"
 
-**Ini satu-satunya aturan tampilan Kerabat Jurnal.** Dokumen lama (`DESIGN_SYSTEM.md`, Verdana Health) sudah tidak berlaku. Bila kode, mockup, dan dokumen ini berbeda, dokumen ini yang benar; ubah dokumen ini lebih dulu, baru kodenya.
+**Ini satu-satunya aturan tampilan Kerabat Kas.** Dokumen lama (`DESIGN_SYSTEM.md`, Verdana Health) sudah tidak berlaku. Bila kode, mockup, dan dokumen ini berbeda, dokumen ini yang benar; ubah dokumen ini lebih dulu, baru kodenya.
 
 Rujukan visual: [`docs/mockups/dashboard6-glass.html`](mockups/dashboard6-glass.html). Sumber token: `src/renderer/src/theme/tokens.css`. Pemetaan Tailwind: `tailwind.config.js`. Kelas bersama: `src/renderer/src/styles.css`.
 
@@ -18,7 +18,7 @@ Rujukan visual: [`docs/mockups/dashboard6-glass.html`](mockups/dashboard6-glass.
 
 ## 2. Token warna
 
-Dipakai lewat kelas semantik Tailwind (`bg-surface`, `text-fg`, ...), **bukan hex dan bukan nama warna**. Nilai berupa kanal RGB di `tokens.css`; modifier alpha (`bg-surface/50`) berfungsi. Pilihan tema (`Ikuti perangkat`, `Terang`, `Gelap`) disimpan di `localStorage` kunci `umkm.theme`.
+Dipakai lewat kelas semantik Tailwind (`bg-surface`, `text-fg`, ...), **bukan hex dan bukan nama warna**. Nilai berupa kanal RGB di `tokens.css`; modifier alpha (`bg-surface/50`) berfungsi. Pilihan tema (`Ikuti perangkat`, `Terang`, `Gelap`) disimpan di `localStorage` kunci `kerabat.theme`.
 
 | Token | Terang | Gelap | Pemakaian |
 |---|---|---|---|
@@ -123,12 +123,12 @@ app-frame (bingkai gradien)
 └─ lapisan dalam (padding 20 px)
    ├─ Sidebar (absolut, kiri, teal, ditimpa panel)
    └─ Panel kaca (margin-kiri 240 px terbuka / 64 px ikon saja)
-      ├─ Topbar: logo · Kerabat Jurnal by Kerabat Koding · tagline · tema · pengguna
+      ├─ Topbar: logo · Kerabat Kas by Kerabat Koding · tagline · tema · pengguna
       └─ Area isi (bergulir bila panjang)
 ```
 
 ### 6.1 Sidebar
-- Lebar **288 px** terbuka, **126 px** ikon saja; panel menimpa 48 px / 62 px terakhir. Ikon saja otomatis di bawah 1440 px; pilihan disimpan di `umkm.sidebar`. Di bawah 1024 px sidebar jadi laci (`drawer`).
+- Lebar **288 px** terbuka, **126 px** ikon saja; panel menimpa 48 px / 62 px terakhir. Ikon saja otomatis di bawah 1440 px; pilihan disimpan di `kerabat.sidebar`. Di bawah 1024 px sidebar jadi laci (`drawer`).
 - Item menu: **baris** ikon + label, sejajar vertikal, `gap-14`, label 15 px. Kotak ikon 40×40 px, radius 12 px, `side-tile`, ikon 20 px.
 - Item aktif: label putih tebal, kotak ikon putih dengan ikon `side`, cincin putih 35%.
 - Jarak antar item 10 px, mulai dari atas; sisa ruang kosong di bawah menu.
@@ -136,7 +136,7 @@ app-frame (bingkai gradien)
 - Kaki sidebar: "Data aman" (titik hijau) + keterangan cadangan, tombol Kunci aplikasi (bila PIN aktif), tombol **Kecilkan menu / Perluas menu**. Tidak ada tulisan kredit di sini.
 
 ### 6.2 Topbar
-- Kiri: logo 36 px, **Kerabat Jurnal** + `by Kerabat Koding` (12 px, `fg-muted`) satu baris, tagline 11 px di bawahnya.
+- Kiri: logo 36 px, **Kerabat Kas** + `by Kerabat Koding` (12 px, `fg-muted`) satu baris, tagline 11 px di bawahnya.
 - Kanan: tombol bulat ganti tema (34 px, `ctl`), chip pengguna (avatar/logo usaha 26 px + nama usaha, radius 12 px, `ctl`).
 - Di bawah 1024 px ada tombol buka menu di kiri.
 
@@ -171,7 +171,7 @@ Kelompok tombol 32 px, `rounded-md`, jarak 4 px. Tidak aktif `bg-ctl text-ctl-fg
 - Judul kartu H3, tautan "Lihat Semua" di kanan 12.5 px `accent-fg` bergaris bawah saat hover.
 
 ### 7.4 Thumb (ubin lengkung)
-Ubin bulat berhiaskan lengkung gradien, ciri khas Kerabat Jurnal. Ukuran 92 px (hero) dan 46 px (kartu), radius 20 / 12 px. Warna: `blue`, `green`, `teal`, `coral`, `amber`, `orange`. Dekoratif (`aria-hidden`). Pemakaian: hero Saldo = `blue`, hero Laba = `green`, Uang Masuk = `teal`, Uang Keluar = `coral`, tagihan terlambat = `orange`, segera = `amber`.
+Ubin bulat berhiaskan lengkung gradien, ciri khas Kerabat Kas. Ukuran 92 px (hero) dan 46 px (kartu), radius 20 / 12 px. Warna: `blue`, `green`, `teal`, `coral`, `amber`, `orange`. Dekoratif (`aria-hidden`). Pemakaian: hero Saldo = `blue`, hero Laba = `green`, Uang Masuk = `teal`, Uang Keluar = `coral`, tagihan terlambat = `orange`, segera = `amber`.
 
 ### 7.5 Penanda status
 - **Titik status**: lingkaran 26 px `surface-2` berisi titik 9 px: hijau aman, kuning segera, merah terlambat. Selalu dengan `title`.

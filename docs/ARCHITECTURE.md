@@ -1,5 +1,5 @@
 # Arsitektur Sistem (ARCHITECTURE.md)
-## Kerabat Jurnal
+## Kerabat Finance
 
 **Platform:** Electron + React + TypeScript + SQLite  
 **Pola Arsitektur:** Modular Monolith (Layered Hexagonal / Clean Architecture)  
@@ -53,7 +53,7 @@ Aplikasi ini mengadopsi pola **Modular Monolith** dengan pembagian tanggung jawa
 │                                                    │                   │
 ├────────────────────────────────────────────────────┼───────────────────┤
 │                     SISTEM BERKAS & DATABASE       ▼                   │
-│                  C:\Users\<user>\AppData\Roaming\umkm_finance.db        │
+│                  C:\Users\<user>\AppData\Roaming\kerabat_finance.db        │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 

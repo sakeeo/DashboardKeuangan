@@ -54,7 +54,7 @@ describe('findLatestValidBackup', () => {
     const dir = join(f.dir, 'backups'); const svc = new BackupService(f.db, dir);
     await svc.create(f.ctx, 'MANUAL', '20260101_100000');
     const good = await svc.create(f.ctx, 'MANUAL', '20260102_100000');
-    writeFileSync(join(dir, 'umkm_backup_20260103_100000.db'), 'rusak');
+    writeFileSync(join(dir, 'kerabat_backup_20260103_100000.db'), 'rusak');
     expect(findLatestValidBackup(dir, MAX)).toBe(good.filePath);
     expect(findLatestValidBackup(join(f.dir, 'kosong'), MAX)).toBeNull();
   });

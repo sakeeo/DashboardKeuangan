@@ -1,5 +1,5 @@
-appId: id.umkm.finance
-productName: Kerabat Jurnal
+appId: id.kerabat.finance
+productName: Kerabat Kas
 copyright: Kerabat Koding
 directories:
   buildResources: build

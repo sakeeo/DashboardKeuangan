@@ -17,8 +17,8 @@ Ganti brand dilakukan dengan `app.relaunch()`, pola yang sama dengan pemulihan c
 ## Arsitektur
 
 - Registri: `userData/brands.json` berisi `{ activeId, brands: [{ id, name, dir }] }`.
-- Bootstrap: bila `brands.json` belum ada, `umkm_finance.db` yang sekarang didaftarkan sebagai brand pertama dengan `dir` = `userData`. Tidak ada berkas yang dipindah dan tidak ada migrasi data. Nama diambil dari tabel `businesses`.
-- Brand baru: `userData/brands/<id>/umkm_finance.db` dengan folder `backups` sendiri. DB dibuat lewat `runMigrations` plus seed bawaan (akun dan kategori), tanpa data contoh.
+- Bootstrap: bila `brands.json` belum ada, `kerabat_finance.db` yang sekarang didaftarkan sebagai brand pertama dengan `dir` = `userData`. Tidak ada berkas yang dipindah dan tidak ada migrasi data. Nama diambil dari tabel `businesses`.
+- Brand baru: `userData/brands/<id>/kerabat_finance.db` dengan folder `backups` sendiri. DB dibuat lewat `runMigrations` plus seed bawaan (akun dan kategori), tanpa data contoh.
 - `index.ts` membaca registri untuk menentukan berkas DB dan `backupDir` brand aktif sebelum membuat `DbHolder`.
 - Modul baru `BrandRegistry` di main: murni, dengan `fs` yang disuntik agar mudah diuji. Operasi: bootstrap, list, create, rename, switch, delete.
 - IPC (`brands:*`):

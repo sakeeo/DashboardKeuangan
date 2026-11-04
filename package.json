@@ -1,7 +1,7 @@
 {
-  "name": "umkm-finance-desktop",
+  "name": "kerabat-kas-desktop",
   "version": "1.0.0",
-  "description": "Kerabat Jurnal: Kendalikan Arus Keuangan Usaha. Aplikasi akuntansi desktop offline untuk owner UMKM, by Kerabat Koding",
+  "description": "Kerabat Kas: Kendalikan Arus Keuangan Usaha. Aplikasi akuntansi desktop offline untuk owner UMKM, by Kerabat Koding",
   "homepage": "https://github.com/sakeeo/DashboardKeuangan#readme",
   "bugs": {
     "url": "https://github.com/sakeeo/DashboardKeuangan/issues"

@@ -4,7 +4,7 @@
 
 **Goal:** Satu pengguna bisa punya beberapa usaha dengan pembukuan terpisah penuh dan berpindah lewat pemilih di sidebar.
 
-**Architecture:** Satu file SQLite per brand. `userData/brands.json` mendaftar brand dan brand aktif; brand pertama memakai `umkm_finance.db` yang sekarang (`dir: "."`, tanpa pemindahan berkas). `index.ts` membaca registri untuk memilih berkas DB dan folder cadangan sebelum membuat `DbHolder`. Ganti brand menulis `activeId` lalu `app.relaunch()` (pola sama dengan pemulihan cadangan).
+**Architecture:** Satu file SQLite per brand. `userData/brands.json` mendaftar brand dan brand aktif; brand pertama memakai `kerabat_finance.db` yang sekarang (`dir: "."`, tanpa pemindahan berkas). `index.ts` membaca registri untuk memilih berkas DB dan folder cadangan sebelum membuat `DbHolder`. Ganti brand menulis `activeId` lalu `app.relaunch()` (pola sama dengan pemulihan cadangan).
 
 **Tech Stack:** Electron, better-sqlite3, TypeScript, zod, React, vitest (+ jsdom).
 
@@ -14,9 +14,9 @@ Spesifikasi: `docs/superpowers/specs/2026-11-04-multi-brand-design.md`.
 
 - Registri: `userData/brands.json` berisi `{ activeId, brands: [{ id, name, dir }] }`; `dir` hanya `"."` atau `brands/<id>` dengan `<id>` cocok `/^[A-Za-z0-9-]+$/`; nilai lain dianggap berkas rusak.
 - Brand pertama: `dir: "."`, `id: "default"`, nama bawaan `Usaha Saya`; tidak ada berkas yang dipindah.
-- Brand baru: `userData/brands/<id>/umkm_finance.db` dan `userData/brands/<id>/backups`.
+- Brand baru: `userData/brands/<id>/kerabat_finance.db` dan `userData/brands/<id>/backups`.
 - Nama brand 1-80 karakter, unik tanpa membedakan huruf besar/kecil.
-- Hapus brand: hanya non-aktif dan harus mengetik nama brand; brand dengan `dir: "."` hanya dihapus berkas DB (`umkm_finance.db`, `-wal`, `-shm`) dan `backups`-nya, tidak pernah folder `userData`.
+- Hapus brand: hanya non-aktif dan harus mengetik nama brand; brand dengan `dir: "."` hanya dihapus berkas DB (`kerabat_finance.db`, `-wal`, `-shm`) dan `backups`-nya, tidak pernah folder `userData`.
 - `brands:list` dan `brands:switch` bisa dipakai saat terkunci; `brands:create`, `brands:rename`, `brands:delete` hanya saat terbuka.
 - Brand baru yang kosong otomatis masuk onboarding yang sudah ada (`business:setup`); nama dari modal "Tambah usaha" mengisi awal kolom nama onboarding.
 - Teks UI berbahasa Indonesia sehari-hari.
@@ -77,10 +77,10 @@ beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'brands-')); });
 afterEach(() => { rmSync(root, { recursive: true, force: true }); });
 
 describe('BrandRegistry', () => {
-  it('bootstrap: brand pertama memakai umkm_finance.db di root dan ditulis ke brands.json', () => {
+  it('bootstrap: brand pertama memakai kerabat_finance.db di root dan ditulis ke brands.json', () => {
     const r = new BrandRegistry(root, seq());
     expect(r.active()).toEqual({ id: 'default', name: 'Usaha Saya', dir: '.' });
-    expect(r.dbFile(r.active())).toBe(join(root, '.', 'umkm_finance.db'));
+    expect(r.dbFile(r.active())).toBe(join(root, '.', 'kerabat_finance.db'));
     expect(r.backupDir(r.active())).toBe(join(root, '.', 'backups'));
     expect(JSON.parse(readFileSync(join(root, 'brands.json'), 'utf8')).activeId).toBe('default');
   });
@@ -98,7 +98,7 @@ describe('BrandRegistry', () => {
     const b = r.create('  Toko Kopi ');
     expect(b).toEqual({ id: 'id1', name: 'Toko Kopi', dir: 'brands/id1' });
     expect(existsSync(join(root, 'brands', 'id1'))).toBe(true);
-    expect(r.dbFile(b)).toBe(join(root, 'brands/id1', 'umkm_finance.db'));
+    expect(r.dbFile(b)).toBe(join(root, 'brands/id1', 'kerabat_finance.db'));
     expect(new BrandRegistry(root, seq()).list().map((x) => x.name)).toEqual(['Usaha Saya', 'Toko Kopi']);
   });
 
@@ -141,7 +141,7 @@ describe('BrandRegistry', () => {
   it('remove: brand non-aktif dihapus beserta foldernya; brand aktif ditolak', () => {
     const r = new BrandRegistry(root, seq());
     const b = r.create('Toko Kopi');
-    writeFileSync(join(root, 'brands', 'id1', 'umkm_finance.db'), 'x');
+    writeFileSync(join(root, 'brands', 'id1', 'kerabat_finance.db'), 'x');
     r.remove(b.id);
     expect(existsSync(join(root, 'brands', 'id1'))).toBe(false);
     expect(r.list().map((x) => x.id)).toEqual(['default']);
@@ -153,10 +153,10 @@ describe('BrandRegistry', () => {
     const r = new BrandRegistry(root, seq());
     const b = r.create('Toko Kopi');
     r.switchTo(b.id);
-    for (const f of ['umkm_finance.db', 'umkm_finance.db-wal', 'umkm_finance.db-shm', 'lain.txt']) writeFileSync(join(root, f), 'x');
+    for (const f of ['kerabat_finance.db', 'kerabat_finance.db-wal', 'kerabat_finance.db-shm', 'lain.txt']) writeFileSync(join(root, f), 'x');
     mkdirSync(join(root, 'backups')); writeFileSync(join(root, 'backups', 'a.db'), 'x');
     r.remove('default');
-    for (const f of ['umkm_finance.db', 'umkm_finance.db-wal', 'umkm_finance.db-shm', 'backups']) expect(existsSync(join(root, f))).toBe(false);
+    for (const f of ['kerabat_finance.db', 'kerabat_finance.db-wal', 'kerabat_finance.db-shm', 'backups']) expect(existsSync(join(root, f))).toBe(false);
     expect(existsSync(join(root, 'lain.txt'))).toBe(true);
     expect(existsSync(join(root, 'brands.json'))).toBe(true);
     expect(existsSync(join(root, 'brands', 'id1'))).toBe(true);
@@ -220,7 +220,7 @@ import { newId } from '@main/utils/id';
 export interface BrandEntry { id: string; name: string; dir: string }
 export interface BrandInfo extends BrandEntry { active: boolean; missing: boolean }
 
-const DB_NAME = 'umkm_finance.db';
+const DB_NAME = 'kerabat_finance.db';
 const DIR_RE = /^brands\/[A-Za-z0-9-]+$/;
 const FileSchema = z.object({
   activeId: z.string(),
@@ -373,7 +373,7 @@ describe('setBusinessNameInFile', () => {
   });
   it('berkas belum ada: tidak melakukan apa-apa', () => {
     const t = makeFileDb(); made.push(t);
-    const missing = join(t.dir, 'tidak-ada', 'umkm_finance.db');
+    const missing = join(t.dir, 'tidak-ada', 'kerabat_finance.db');
     setBusinessNameInFile(missing, 'X');
     expect(existsSync(missing)).toBe(false);
   });
@@ -534,7 +534,7 @@ import { BrandRegistry } from './services/brands/brand-registry';
 import { setBusinessNameInFile } from './services/brands/brand-db';
 ```
 
-Ganti baris `const holder = new DbHolder(join(app.getPath('userData'), 'umkm_finance.db'));` dengan:
+Ganti baris `const holder = new DbHolder(join(app.getPath('userData'), 'kerabat_finance.db'));` dengan:
 
 ```ts
   const registry = new BrandRegistry(app.getPath('userData'));

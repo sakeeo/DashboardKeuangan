@@ -517,7 +517,7 @@ Tambahkan tes adaptor murni (di berkas yang sama): `balanceSheetToTable` menghas
 
 **Interfaces — Produces:** `export async function toPdf(table: ExportTable): Promise<Buffer>`.
 
-Aturan (PDFKit, tanpa font eksternal): A4 portrait, margin 40; kop = nama usaha (Helvetica-Bold 14), judul, periode; tabel dengan header kolom berlatar navy; kolom `money` rata kanan memakai `formatIDR` dengan spasi tak-pecah diganti spasi biasa; baris `section`/`total` tebal; otomatis pindah halaman dan mengulang header kolom; footer `Halaman n dari N` dan teks `Dibuat dengan UMKM Finance`.
+Aturan (PDFKit, tanpa font eksternal): A4 portrait, margin 40; kop = nama usaha (Helvetica-Bold 14), judul, periode; tabel dengan header kolom berlatar navy; kolom `money` rata kanan memakai `formatIDR` dengan spasi tak-pecah diganti spasi biasa; baris `section`/`total` tebal; otomatis pindah halaman dan mengulang header kolom; footer `Halaman n dari N` dan teks `Dibuat dengan Kerabat Finance`.
 
 - [ ] **Step 1: Tes `tests/reports/export-pdf.test.ts`**
 

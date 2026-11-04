@@ -1,6 +1,6 @@
 # Superpowers Engineering Rules & Standards
 
-Proyek **Kerabat Jurnal** menerapkan protokol rekayasa perangkat lunak ketat berbasis **Superpowers**:
+Proyek **Kerabat Kas** menerapkan protokol rekayasa perangkat lunak ketat berbasis **Superpowers**:
 
 ---
 

@@ -1,4 +1,4 @@
-# Kerabat Jurnal
+# Kerabat Kas
 
 > **Kendalikan Arus Keuangan Usaha.** — by Kerabat Koding
 
@@ -108,4 +108,4 @@ npm run build:win
 ---
 
 ## ⚖️ Lisensi
-Hak Cipta © 2026 Kerabat Jurnal by Kerabat Koding. Dilindungi Undang-Undang.
+Hak Cipta © 2026 Kerabat Kas by Kerabat Koding. Dilindungi Undang-Undang.

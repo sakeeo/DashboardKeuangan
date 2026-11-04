@@ -21,13 +21,13 @@ describe('sidebar', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Kecilkan menu' }));
     expect(container.querySelector('aside')).toHaveAttribute('data-collapsed', 'true');
     expect(screen.getByRole('button', { name: 'Beranda' })).toHaveAttribute('title', 'Beranda');
-    expect(localStorage.getItem('umkm.sidebar')).toBe('collapsed');
+    expect(localStorage.getItem('kerabat.sidebar')).toBe('collapsed');
   });
   it('Perluas menu mengembalikan lebar penuh', async () => {
     useSidebar.setState({ collapsed: true });
     const { container } = render(<Sidebar />);
     await userEvent.click(screen.getByRole('button', { name: 'Perluas menu' }));
     expect(container.querySelector('aside')).toHaveAttribute('data-collapsed', 'false');
-    expect(localStorage.getItem('umkm.sidebar')).toBe('expanded');
+    expect(localStorage.getItem('kerabat.sidebar')).toBe('expanded');
   });
 });

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { _electron as electron, expect, test, type ElectronApplication } from '@playwright/test';
 
 // Smoke test alur utama pada build nyata (jalankan `npm run build` lebih dulu). Folder data sementara, tidak menyentuh data pengguna.
-const userData = mkdtempSync(join(tmpdir(), 'umkm-e2e-'));
+const userData = mkdtempSync(join(tmpdir(), 'kerabat-e2e-'));
 test.afterAll(() => { try { rmSync(userData, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* berkas bawaan Chromium masih terkunci di Windows; folder sementara akan dibersihkan sistem */ } });
 
 const launch = (): Promise<ElectronApplication> => electron.launch({ args: ['.', `--user-data-dir=${userData}`] });

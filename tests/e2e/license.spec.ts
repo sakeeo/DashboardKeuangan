@@ -7,14 +7,14 @@ import { payload, testKeys } from '../helpers/license';
 // Jalankan `npm run build` lebih dulu. Kunci publik uji hanya berlaku pada build belum dikemas.
 const keys = testKeys();
 const expiredUserData = () => {
-  const dir = mkdtempSync(join(tmpdir(), 'umkm-license-'));
+  const dir = mkdtempSync(join(tmpdir(), 'kerabat-license-'));
   const old = new Date(Date.now() - 30 * 86_400_000).toISOString();
   writeFileSync(join(dir, 'license.json'), JSON.stringify({ trialStartedAt: old, lastSeen: old, key: null, basicBrandId: null }));
   return dir;
 };
 const launch = (userData: string) => electron.launch({
   args: ['.', `--user-data-dir=${userData}`],
-  env: { ...process.env, KASFLOW_TEST_LICENSE_PUBLIC_KEY: keys.publicB64 } as Record<string, string>
+  env: { ...process.env, KERABAT_TEST_LICENSE_PUBLIC_KEY: keys.publicB64 } as Record<string, string>
 });
 type Res = { success: boolean; error?: { code: string } };
 const invoke = (win: Awaited<ReturnType<Awaited<ReturnType<typeof launch>>['firstWindow']>>, channel: string, input?: unknown) =>

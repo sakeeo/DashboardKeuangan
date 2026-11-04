@@ -1,4 +1,4 @@
-# INDEX Rencana Implementasi Detail — UMKM Finance Desktop
+# INDEX Rencana Implementasi Detail — Kerabat Finance Desktop
 
 > **Untuk agen AI pelaksana:** baca bagian 1–5 file ini, lalu **hanya blok task Anda** di file `tasks/T<fase>-*.md`. Jangan membuka dokumen lain kecuali sebuah task menyebut bagian spesifiknya. Sub-skill wajib: `superpowers:subagent-driven-development` (disarankan) atau `superpowers:executing-plans`. Langkah memakai checkbox (`- [ ]`).
 

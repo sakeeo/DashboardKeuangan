@@ -14,7 +14,7 @@ describe('ThemePicker', () => {
     expect(screen.getByRole('button', { name: 'Terang' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Gelap' }));
     expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(localStorage.getItem('umkm.theme')).toBe('dark');
+    expect(localStorage.getItem('kerabat.theme')).toBe('dark');
     expect(screen.getByRole('button', { name: 'Gelap' }).getAttribute('aria-pressed')).toBe('true');
   });
 });

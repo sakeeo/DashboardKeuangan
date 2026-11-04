@@ -13,8 +13,8 @@ import { runMigrations } from '@main/database/migrator';
 import { BusinessService } from '@main/services/business.service';
 
 export function makeFileDb() {
-  const dir = mkdtempSync(join(tmpdir(), 'umkm-test-'));
-  const file = join(dir, 'umkm_finance.db');
+  const dir = mkdtempSync(join(tmpdir(), 'kerabat-test-'));
+  const file = join(dir, 'kerabat_finance.db');
   const db = openDatabase(file); runMigrations(db);
   const ctx = new BusinessService(db).setup({ name: 'Toko Uji', businessType: 'RETAIL' });
   return { dir, file, db, ctx, cleanup: () => { try { db.close(); } catch { /* sudah tertutup */ } rmSync(dir, { recursive: true, force: true }); } };
@@ -43,7 +43,7 @@ export class BackupService {
 }
 ```
 
-Alur `create`: buat folder bila belum ada → `await db.backup(<dir>/umkm_finance_<stamp>.db)` (SQLite Online Backup API, tidak mengunci pembaca) → buka salinan `readonly` dan jalankan `PRAGMA integrity_check` (harus `ok`) → hitung SHA-256 berkas → INSERT `backup_history` (`SUCCESS`, `checksum`) → `writeAudit('BACKUP','BACKUP')`. Kegagalan di langkah mana pun: hapus berkas parsial, INSERT baris `FAILED`, lempar `AppError('BACKUP_INVALID', …)`.
+Alur `create`: buat folder bila belum ada → `await db.backup(<dir>/kerabat_finance_<stamp>.db)` (SQLite Online Backup API, tidak mengunci pembaca) → buka salinan `readonly` dan jalankan `PRAGMA integrity_check` (harus `ok`) → hitung SHA-256 berkas → INSERT `backup_history` (`SUCCESS`, `checksum`) → `writeAudit('BACKUP','BACKUP')`. Kegagalan di langkah mana pun: hapus berkas parsial, INSERT baris `FAILED`, lempar `AppError('BACKUP_INVALID', …)`.
 
 - [ ] **Step 1: Tes `tests/backup/backup.test.ts`**
 
@@ -64,7 +64,7 @@ describe('BackupService.create', () => {
   it('membuat salinan valid dengan checksum SHA-256 yang cocok', async () => {
     const { ctx, svc } = setup();
     const r = await svc.create(ctx, 'MANUAL', '20260104_103000');
-    expect(r.filePath.endsWith('umkm_finance_20260104_103000.db')).toBe(true);
+    expect(r.filePath.endsWith('kerabat_finance_20260104_103000.db')).toBe(true);
     expect(existsSync(r.filePath)).toBe(true);
     expect(r.fileSize).toBeGreaterThan(0);
     expect(r.checksum).toBe(createHash('sha256').update(readFileSync(r.filePath)).digest('hex'));
@@ -426,9 +426,9 @@ describe('INV-9 ketahanan terhadap proses mati mendadak', () => {
 - [ ] **Step 2: `electron-builder.yml`**
 
 ```yaml
-appId: id.umkm.finance
-productName: UMKM Finance
-copyright: UMKM Finance
+appId: id.kerabat.finance
+productName: Kerabat Finance
+copyright: Kerabat Finance
 directories:
   buildResources: build
   output: dist
@@ -466,7 +466,7 @@ nsis:
 }
 ```
 
-`scripts/check-pack.mjs` memeriksa keberadaan `dist/win-unpacked/UMKM Finance.exe` dan `dist/win-unpacked/resources/app.asar.unpacked/node_modules/better-sqlite3/build/Release/better_sqlite3.node`; keluar dengan kode 1 beserta pesan bila ada yang hilang.
+`scripts/check-pack.mjs` memeriksa keberadaan `dist/win-unpacked/Kerabat Finance.exe` dan `dist/win-unpacked/resources/app.asar.unpacked/node_modules/better-sqlite3/build/Release/better_sqlite3.node`; keluar dengan kode 1 beserta pesan bila ada yang hilang.
 - [ ] **Step 5: Pengerasan di `src/main/index.ts`** — `app.requestSingleInstanceLock()` (keluar bila gagal; fokuskan jendela pada `second-instance`), `Menu.setApplicationMenu(null)` bila `app.isPackaged`, tutup DevTools bila `app.isPackaged` (`webContents.on('devtools-opened', () => webContents.closeDevTools())`), `webContents.setWindowOpenHandler(() => ({ action: 'deny' }))`, dan `webContents.on('will-navigate', (e) => e.preventDefault())`.
 - [ ] **Step 6: Verifikasi (sekali)** — `npm run pack` → berhasil dan `check-pack` mencetak `OK`. Build NSIS penuh (`npm run build:win`) cukup dijalankan **sekali** di T8.7.
 - [ ] **Step 7: Commit** — `git add -A && git commit -m "build: electron-builder nsis, ikon, pengerasan jendela"`
@@ -491,7 +491,7 @@ Berkas `*.spec.ts` di `tests/e2e` tidak terpilih oleh vitest (`include` hanya `*
   1. Ukur waktu dari `launch` sampai jendela pertama `domcontentloaded`; cetak dengan `console.log`; assert `< 5000` ms (ambang longgar karena CI; target produk 2,5 detik diukur manual di checklist).
   2. Onboarding: isi nama "Toko E2E", pilih Kas di toko, isi saldo `5000000`, simpan → halaman Beranda menampilkan teks `Uang Anda Sekarang` dan `Rp 5.000.000`.
   3. Klik **Catat Uang Masuk**, isi `750000`, pilih kategori dan rekening pertama, **Simpan** → toast berisi `tersimpan`; kartu laba menampilkan `Rp 750.000`.
-  4. Buka **Cadangan Data** → **Cadangkan sekarang** → pesan sukses; assert ada berkas `umkm_finance_*.db` di `<tmpDir>/backups`.
+  4. Buka **Cadangan Data** → **Cadangkan sekarang** → pesan sukses; assert ada berkas `kerabat_finance_*.db` di `<tmpDir>/backups`.
   5. Tutup aplikasi; buka ulang dengan folder data yang sama → langsung ke Beranda (tanpa onboarding) dan angka `Rp 750.000` masih ada.
   Gunakan selektor aksesibel (`getByRole`, `getByLabel`, `getByText`), bukan kelas CSS.
 - [ ] **Step 4: Jalankan** — `npm run build` lalu `npx playwright test tests/e2e` → PASS. Lalu `npm run build:win` sekali dan pastikan `dist/*.exe` terbentuk.

@@ -1,5 +1,5 @@
 # Protokol Cadangan & Pemulihan (BACKUP_AND_RECOVERY.md)
-## Kerabat Jurnal
+## Kerabat Finance
 
 **Tujuan:** Mencegah kehilangan data finansial akibat kerusakan perangkat keras, mati listrik mendadak, atau serangan perangkat perusak (*ransomware*).  
 **Standar Keandalan:** RPO (*Recovery Point Objective*) < 24 Jam, RTO (*Recovery Time Objective*) < 5 Menit.
@@ -9,8 +9,8 @@
 ## 1. Mekanisme Pencadangan Aman (Safe SQLite Backup)
 
 ### 1.1 Masalah Pencadangan Konvensional
-Menyalin berkas SQLite (`umkm_finance.db`) menggunakan perintah sistem berkas biasa (`copy` / `fs.copyFile`) saat aplikasi sedang berjalan sangat berisiko:
-- Mode WAL (*Write-Ahead Logging*) menyimpan transaksi terbaru di berkas `umkm_finance.db-wal`. Jika hanya berkas `.db` yang disalin, data terbaru akan hilang.
+Menyalin berkas SQLite (`kerabat_finance.db`) menggunakan perintah sistem berkas biasa (`copy` / `fs.copyFile`) saat aplikasi sedang berjalan sangat berisiko:
+- Mode WAL (*Write-Ahead Logging*) menyimpan transaksi terbaru di berkas `kerabat_finance.db-wal`. Jika hanya berkas `.db` yang disalin, data terbaru akan hilang.
 - Jika ada proses penulisan bersamaan saat file disalin, file hasil salinan dapat berstatus korup (*torn pages*).
 
 ### 1.2 Solusi: SQLite Online Backup API
@@ -98,7 +98,7 @@ sequenceDiagram
         Candidate-->>Service: integrity_check == 'ok'
         Service->>ActiveDB: Tutup Koneksi Aktif (db.close())
         Service->>Storage: Buat Salinan Darurat Database Saat Ini (.pre_restore_backup)
-        Service->>Storage: Gantikan umkm_finance.db dengan File Pilihan
+        Service->>Storage: Gantikan kerabat_finance.db dengan File Pilihan
         Service->>ActiveDB: Buka Ulang Koneksi Database Baru
         Service->>ActiveDB: Jalankan Migrator (schema_migrations check)
         Service-->>User: Sukses! Aplikasi Memuat Ulang Data Pulih

@@ -8,7 +8,7 @@ import { newId } from '@main/utils/id';
 export interface BrandEntry { id: string; name: string; dir: string }
 export interface BrandInfo extends BrandEntry { active: boolean; missing: boolean }
 
-const DB_NAME = 'umkm_finance.db';
+const DB_NAME = 'kerabat_finance.db';
 const DIR_RE = /^brands\/[A-Za-z0-9-]+$/;
 const FileSchema = z.object({
   activeId: z.string(),

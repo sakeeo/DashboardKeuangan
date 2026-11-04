@@ -4,7 +4,7 @@ Tanggal: 2026-11-04. Status: disetujui, rencana implementasi di `docs/superpower
 
 ## Tujuan
 
-KasFlow dijual dalam dua paket berbayar sekali bayar, Basic dan Advance, dengan masa coba Free 14 hari. Aplikasi tetap offline penuh: tanpa login, tanpa server, tanpa telemetri.
+Kerabat Finance dijual dalam dua paket berbayar sekali bayar, Basic dan Advance, dengan masa coba Free 14 hari. Aplikasi tetap offline penuh: tanpa login, tanpa server, tanpa telemetri.
 
 Di luar cakupan: harga, kanal penjualan, alat pembuat kunci, dan ikatan kunci ke perangkat. Alat pembuat kunci adalah sub-proyek terpisah yang wajib selesai sebelum rilis, karena tanpa alat itu tidak ada kunci yang bisa dijual.
 

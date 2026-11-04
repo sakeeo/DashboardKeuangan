@@ -19,7 +19,7 @@ describe('setBusinessNameInFile', () => {
   });
   it('berkas belum ada: tidak melakukan apa-apa', () => {
     const t = makeFileDb(); made.push(t);
-    const missing = join(t.dir, 'tidak-ada', 'umkm_finance.db');
+    const missing = join(t.dir, 'tidak-ada', 'kerabat_finance.db');
     setBusinessNameInFile(missing, 'X');
     expect(existsSync(missing)).toBe(false);
   });

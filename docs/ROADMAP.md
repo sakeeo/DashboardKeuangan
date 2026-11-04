@@ -1,5 +1,5 @@
 # Peta Jalan Pengembangan (ROADMAP.md)
-## Kerabat Jurnal
+## Kerabat Finance
 
 **Filosofi Pengembangan:** *Engine-First, UI-Second, Reliability-Always.*  
 Pengembangan tidak dimulai dari antarmuka dasbor. Fokus pertama adalah membangun fondasi mesin akuntansi (*accounting engine*), validasi integritas debit-kredit, dan stabilitas basis data sebelum menghubungkan antarmuka visual transaksi dan pelaporan eksekutif.

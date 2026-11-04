@@ -309,16 +309,16 @@ Expected: PASS
 
 - [ ] **Step 5: Buat pasangan kunci produksi**
 
-Bila berkas `~/.kasflow/license-private.pem` sudah ada, jangan menimpanya. Lewati ke perintah cetak di bawah. Perintah ini menulis kunci privat di luar repositori dan hanya mencetak kunci publik:
+Bila berkas `~/.kerabat-finance/license-private.pem` sudah ada, jangan menimpanya. Lewati ke perintah cetak di bawah. Perintah ini menulis kunci privat di luar repositori dan hanya mencetak kunci publik:
 
 ```bash
-mkdir -p ~/.kasflow && node -e "const c=require('crypto'),f=require('fs'),p=require('os').homedir()+'/.kasflow/license-private.pem';const {publicKey,privateKey}=c.generateKeyPairSync('ed25519');f.writeFileSync(p,privateKey.export({format:'pem',type:'pkcs8'}),{flag:'wx',mode:0o600});console.log(publicKey.export({format:'der',type:'spki'}).toString('base64'))"
+mkdir -p ~/.kerabat-finance && node -e "const c=require('crypto'),f=require('fs'),p=require('os').homedir()+'/.kerabat-finance/license-private.pem';const {publicKey,privateKey}=c.generateKeyPairSync('ed25519');f.writeFileSync(p,privateKey.export({format:'pem',type:'pkcs8'}),{flag:'wx',mode:0o600});console.log(publicKey.export({format:'der',type:'spki'}).toString('base64'))"
 ```
 
 Untuk mencetak kunci publik dari berkas yang sudah ada:
 
 ```bash
-node -e "const c=require('crypto'),f=require('fs');console.log(c.createPublicKey(f.readFileSync(require('os').homedir()+'/.kasflow/license-private.pem')).export({format:'der',type:'spki'}).toString('base64'))"
+node -e "const c=require('crypto'),f=require('fs');console.log(c.createPublicKey(f.readFileSync(require('os').homedir()+'/.kerabat-finance/license-private.pem')).export({format:'der',type:'spki'}).toString('base64'))"
 ```
 
 Beri tahu pengguna untuk mencadangkan berkas itu. Bila hilang, tidak ada kunci baru yang cocok dengan aplikasi terpasang. Bila bocor, siapa pun bisa membuat kunci.
@@ -844,7 +844,7 @@ Tambahkan impor `registerLicense`, `LicenseManager`, `LicenseStore`, `LICENSE_PU
 
 ```ts
   // Penggantian kunci publik hanya untuk E2E pada build belum dikemas. Build rilis selalu memakai konstanta.
-  const testPublicKey = app.isPackaged ? undefined : process.env['KASFLOW_TEST_LICENSE_PUBLIC_KEY'];
+  const testPublicKey = app.isPackaged ? undefined : process.env['KERABAT_TEST_LICENSE_PUBLIC_KEY'];
   const license = new LicenseManager({
     store: new LicenseStore(join(app.getPath('userData'), 'license.json')),
     publicKey: testPublicKey ?? LICENSE_PUBLIC_KEY,
@@ -1584,14 +1584,14 @@ import { payload, testKeys } from '../helpers/license';
 // Jalankan `npm run build` lebih dulu. Kunci publik uji hanya berlaku pada build belum dikemas.
 const keys = testKeys();
 const expiredUserData = () => {
-  const dir = mkdtempSync(join(tmpdir(), 'umkm-license-'));
+  const dir = mkdtempSync(join(tmpdir(), 'kerabat-license-'));
   const old = new Date(Date.now() - 30 * 86_400_000).toISOString();
   writeFileSync(join(dir, 'license.json'), JSON.stringify({ trialStartedAt: old, lastSeen: old, key: null, basicBrandId: null }));
   return dir;
 };
 const launch = (userData: string) => electron.launch({
   args: ['.', `--user-data-dir=${userData}`],
-  env: { ...process.env, KASFLOW_TEST_LICENSE_PUBLIC_KEY: keys.publicB64 } as Record<string, string>
+  env: { ...process.env, KERABAT_TEST_LICENSE_PUBLIC_KEY: keys.publicB64 } as Record<string, string>
 });
 type Res = { success: boolean; error?: { code: string } };
 const invoke = (win: Awaited<ReturnType<Awaited<ReturnType<typeof launch>>['firstWindow']>>, channel: string, input?: unknown) =>
@@ -1653,7 +1653,7 @@ Di `docs/SECURITY.md`, tambahkan bagian ini di akhir berkas:
 
 - Kunci lisensi ditandatangani Ed25519. Aplikasi hanya menyimpan kunci publik dan memverifikasi tanpa internet.
 - Kunci privat tidak pernah masuk repositori atau installer.
-- `KASFLOW_TEST_LICENSE_PUBLIC_KEY` hanya berlaku bila `app.isPackaged` bernilai false, untuk E2E.
+- `KERABAT_TEST_LICENSE_PUBLIC_KEY` hanya berlaku bila `app.isPackaged` bernilai false, untuk E2E.
 - Hak akses ditegakkan di router IPC, bukan di renderer.
 - Batasan yang diterima: menghapus `license.json` mengulang trial, aplikasi yang di-patch bisa melewati pemeriksaan, dan kunci bisa dibagikan.
 ```

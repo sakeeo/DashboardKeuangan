@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { _electron as electron, expect, test, type ElectronApplication, type Page } from '@playwright/test';
 
 // Bukti piksel nyata: tiap halaman muat satu layar pada dua resolusi dan dua tema (jalankan `npm run build` lebih dulu).
-const userData = mkdtempSync(join(tmpdir(), 'umkm-e2e-layout-'));
+const userData = mkdtempSync(join(tmpdir(), 'kerabat-e2e-layout-'));
 test.afterAll(() => { try { rmSync(userData, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* berkas Chromium masih terkunci di Windows */ } });
 test.describe.configure({ mode: 'serial' });
 
@@ -71,7 +71,7 @@ mkdirSync('test-results', { recursive: true });
 for (const size of SIZES) for (const theme of THEMES) for (const name of PAGES) {
   test(`tampil lengkap: ${name} @${size.w}x${size.h} ${theme}`, async () => {
     await app.evaluate(({ BrowserWindow }, s) => { BrowserWindow.getAllWindows()[0].setContentSize(s.w, s.h); }, size);
-    await win.evaluate((t) => { localStorage.setItem('umkm.theme', t); document.documentElement.dataset.theme = t; }, theme);
+    await win.evaluate((t) => { localStorage.setItem('kerabat.theme', t); document.documentElement.dataset.theme = t; }, theme);
     await win.getByRole('button', { name: name, exact: true }).click();
     await win.waitForTimeout(500);
     const m = await measure();
@@ -98,7 +98,7 @@ test('warna latar berbeda antara tema terang dan gelap', async () => {
 });
 
 test('pilihan tema Gelap tersimpan setelah aplikasi dibuka ulang', async () => {
-  await win.evaluate(() => localStorage.setItem('umkm.theme', 'light'));
+  await win.evaluate(() => localStorage.setItem('kerabat.theme', 'light'));
   await win.getByRole('button', { name: 'Pengaturan', exact: true }).click();
   await win.getByRole('button', { name: 'Gelap', exact: true }).click();
   await expect(win.locator('html')).toHaveAttribute('data-theme', 'dark');

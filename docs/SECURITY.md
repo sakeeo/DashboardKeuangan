@@ -1,5 +1,5 @@
 # Kebijakan Keamanan & Privasi (SECURITY.md)
-## Kerabat Jurnal
+## Kerabat Finance
 
 **Klasifikasi Data:** Data Finansial Bisnis Rahasia (*Confidential Business Financial Data*)  
 **Prinsip Desain Keamanan:** Zero-Trust IPC, Defense in Depth, Prinsip Hak Akses Terkecil (*Least Privilege*), Privasi Penuh Tanpa Telemetri.
@@ -117,12 +117,12 @@ ipcMain.handle('transaction:create', async (_event, rawInput: unknown) => {
 ## 4. Keamanan Penyimpanan Data Lokal & Kredensial
 
 1. **Lokasi Penyimpanan Database:**  
-   Database `umkm_finance.db` **tidak boleh disimpan di direktori instalasi aplikasi** (`Program Files`) karena memerlukan hak administrator dan berisiko terhapus saat pembaruan versi. Database disimpan di direktori profil pengguna resmi:
+   Database `kerabat_finance.db` **tidak boleh disimpan di direktori instalasi aplikasi** (`Program Files`) karena memerlukan hak administrator dan berisiko terhapus saat pembaruan versi. Database disimpan di direktori profil pengguna resmi:
    ```typescript
    import { app } from 'electron';
    import path from 'path';
 
-   const dbPath = path.join(app.getPath('userData'), 'umkm_finance.db');
+   const dbPath = path.join(app.getPath('userData'), 'kerabat_finance.db');
    ```
 
 2. **Penyimpanan Password Aplikasi:**  
@@ -142,6 +142,6 @@ ipcMain.handle('transaction:create', async (_event, rawInput: unknown) => {
 
 - Kunci lisensi ditandatangani Ed25519. Aplikasi hanya menyimpan kunci publik dan memverifikasi tanpa internet.
 - Kunci privat tidak pernah masuk repositori atau installer.
-- `KASFLOW_TEST_LICENSE_PUBLIC_KEY` hanya berlaku bila `app.isPackaged` bernilai false, untuk E2E.
+- `KERABAT_TEST_LICENSE_PUBLIC_KEY` hanya berlaku bila `app.isPackaged` bernilai false, untuk E2E.
 - Hak akses ditegakkan di router IPC, bukan di renderer.
 - Batasan yang diterima: menghapus `license.json` mengulang trial, aplikasi yang di-patch bisa melewati pemeriksaan, dan kunci bisa dibagikan.

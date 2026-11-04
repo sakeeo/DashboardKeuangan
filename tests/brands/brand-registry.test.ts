@@ -11,10 +11,10 @@ beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'brands-')); });
 afterEach(() => { rmSync(root, { recursive: true, force: true }); });
 
 describe('BrandRegistry', () => {
-  it('bootstrap: brand pertama memakai umkm_finance.db di root dan ditulis ke brands.json', () => {
+  it('bootstrap: brand pertama memakai kerabat_finance.db di root dan ditulis ke brands.json', () => {
     const r = new BrandRegistry(root, seq());
     expect(r.active()).toEqual({ id: 'default', name: 'Usaha Saya', dir: '.' });
-    expect(r.dbFile(r.active())).toBe(join(root, '.', 'umkm_finance.db'));
+    expect(r.dbFile(r.active())).toBe(join(root, '.', 'kerabat_finance.db'));
     expect(r.backupDir(r.active())).toBe(join(root, '.', 'backups'));
     expect(JSON.parse(readFileSync(join(root, 'brands.json'), 'utf8')).activeId).toBe('default');
   });
@@ -32,7 +32,7 @@ describe('BrandRegistry', () => {
     const b = r.create('  Toko Kopi ');
     expect(b).toEqual({ id: 'id1', name: 'Toko Kopi', dir: 'brands/id1' });
     expect(existsSync(join(root, 'brands', 'id1'))).toBe(true);
-    expect(r.dbFile(b)).toBe(join(root, 'brands/id1', 'umkm_finance.db'));
+    expect(r.dbFile(b)).toBe(join(root, 'brands/id1', 'kerabat_finance.db'));
     expect(new BrandRegistry(root, seq()).list().map((x) => x.name)).toEqual(['Usaha Saya', 'Toko Kopi']);
   });
 
@@ -75,7 +75,7 @@ describe('BrandRegistry', () => {
   it('remove: brand non-aktif dihapus beserta foldernya; brand aktif ditolak', () => {
     const r = new BrandRegistry(root, seq());
     const b = r.create('Toko Kopi');
-    writeFileSync(join(root, 'brands', 'id1', 'umkm_finance.db'), 'x');
+    writeFileSync(join(root, 'brands', 'id1', 'kerabat_finance.db'), 'x');
     r.remove(b.id);
     expect(existsSync(join(root, 'brands', 'id1'))).toBe(false);
     expect(r.list().map((x) => x.id)).toEqual(['default']);
@@ -87,10 +87,10 @@ describe('BrandRegistry', () => {
     const r = new BrandRegistry(root, seq());
     const b = r.create('Toko Kopi');
     r.switchTo(b.id);
-    for (const f of ['umkm_finance.db', 'umkm_finance.db-wal', 'umkm_finance.db-shm', 'lain.txt']) writeFileSync(join(root, f), 'x');
+    for (const f of ['kerabat_finance.db', 'kerabat_finance.db-wal', 'kerabat_finance.db-shm', 'lain.txt']) writeFileSync(join(root, f), 'x');
     mkdirSync(join(root, 'backups')); writeFileSync(join(root, 'backups', 'a.db'), 'x');
     r.remove('default');
-    for (const f of ['umkm_finance.db', 'umkm_finance.db-wal', 'umkm_finance.db-shm', 'backups']) expect(existsSync(join(root, f))).toBe(false);
+    for (const f of ['kerabat_finance.db', 'kerabat_finance.db-wal', 'kerabat_finance.db-shm', 'backups']) expect(existsSync(join(root, f))).toBe(false);
     expect(existsSync(join(root, 'lain.txt'))).toBe(true);
     expect(existsSync(join(root, 'brands.json'))).toBe(true);
     expect(existsSync(join(root, 'brands', 'id1'))).toBe(true);

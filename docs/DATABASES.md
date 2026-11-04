@@ -1,7 +1,7 @@
 # Spesifikasi Basis Data (DATABASES.md)
-## Kerabat Jurnal
+## Kerabat Finance
 
-**Nama Berkas Database:** `umkm_finance.db`  
+**Nama Berkas Database:** `kerabat_finance.db`  
 **Mesin Basis Data:** SQLite 3 (melalui driver `better-sqlite3`)  
 **Satuan Nilai Finansial:** `INTEGER` (Rupiah penuh, tanpa desimal pecahan)  
 **Format Waktu:** ISO 8601 Strings (`YYYY-MM-DDTHH:MM:SSZ` atau `YYYY-MM-DD`)

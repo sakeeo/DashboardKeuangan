@@ -11,13 +11,13 @@ describe('theme', () => {
   });
   it('loadThemePref: bawaan system; nilai tidak valid diabaikan', () => {
     expect(loadThemePref()).toBe('system');
-    localStorage.setItem('umkm.theme', 'dark'); expect(loadThemePref()).toBe('dark');
-    localStorage.setItem('umkm.theme', 'ungu'); expect(loadThemePref()).toBe('system');
+    localStorage.setItem('kerabat.theme', 'dark'); expect(loadThemePref()).toBe('dark');
+    localStorage.setItem('kerabat.theme', 'ungu'); expect(loadThemePref()).toBe('system');
   });
   it('applyTheme menulis data-theme, menyimpan pilihan, dan mengembalikan tema efektif', () => {
     expect(applyTheme('dark')).toBe('dark');
     expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(localStorage.getItem('umkm.theme')).toBe('dark');
+    expect(localStorage.getItem('kerabat.theme')).toBe('dark');
     expect(applyTheme('light')).toBe('light'); expect(document.documentElement.dataset.theme).toBe('light');
   });
 });

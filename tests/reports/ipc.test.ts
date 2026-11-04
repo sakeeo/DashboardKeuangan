@@ -19,7 +19,7 @@ function fakeRegistrar() {
 
 async function setup(savePath: string | undefined = undefined) {
   const db = createTestDb(); const { registrar, invoke } = fakeRegistrar();
-  const dir = mkdtempSync(join(tmpdir(), 'umkm-rep-')); dirs.push(dir);
+  const dir = mkdtempSync(join(tmpdir(), 'kerabat-rep-')); dirs.push(dir);
   const target = savePath === undefined ? join(dir, 'laporan.xlsx') : savePath;
   const written: string[] = [];
   const register = createRouter(registrar); const services = createServices(db);

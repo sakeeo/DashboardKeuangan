@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-const KEY = 'umkm.sidebar';
+const KEY = 'kerabat.sidebar';
 
 /** Sidebar ringkas otomatis pada layar sempit. */
 export const defaultCollapsed = (viewportWidth: number): boolean => viewportWidth < 1440;

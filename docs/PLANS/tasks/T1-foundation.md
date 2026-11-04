@@ -46,7 +46,7 @@ npm i -D electron electron-vite vite @vitejs/plugin-react typescript tailwindcss
 
 ```json
 {
-  "name": "umkm-finance-desktop",
+  "name": "kerabat-finance-desktop",
   "version": "1.0.0",
   "main": "./out/main/index.js",
   "scripts": {
@@ -170,7 +170,7 @@ app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
-    <title>UMKM Finance</title>
+    <title>Kerabat Finance</title>
   </head>
   <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>
@@ -180,7 +180,7 @@ app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(
 
 ```tsx
 import { createRoot } from 'react-dom/client';
-createRoot(document.getElementById('root')!).render(<div>UMKM Finance</div>);
+createRoot(document.getElementById('root')!).render(<div>Kerabat Finance</div>);
 ```
 
 - [ ] **Step 9: Tes sanity**
@@ -945,7 +945,7 @@ export async function call<C extends ApiChannel>(channel: C, input?: InOf<(typeo
 }
 ```
 
-- [ ] **Step 7: Sambungkan di `src/main/index.ts`** — setelah `app.whenReady()`: buka DB `openDatabase(join(app.getPath('userData'), 'umkm_finance.db'))`, `runMigrations(db)`, `const register = createRouter({ handle: (c, f) => ipcMain.handle(c, f as never) })`, `registerSystem(register, db)`, lalu `createWindow()`. Pegang `db` di variabel modul untuk dipakai fase berikutnya.
+- [ ] **Step 7: Sambungkan di `src/main/index.ts`** — setelah `app.whenReady()`: buka DB `openDatabase(join(app.getPath('userData'), 'kerabat_finance.db'))`, `runMigrations(db)`, `const register = createRouter({ handle: (c, f) => ipcMain.handle(c, f as never) })`, `registerSystem(register, db)`, lalu `createWindow()`. Pegang `db` di variabel modul untuk dipakai fase berikutnya.
 
 - [ ] **Step 8: Jalankan** — `npx vitest run tests/ipc/router.test.ts` → PASS (bila T1.3 belum selesai, `tableCount` bisa 1; tes tetap lulus).
 - [ ] **Step 9: Commit** — `git add -A && git commit -m "feat(ipc): kerangka ipc bertipe zod, preload, router"`

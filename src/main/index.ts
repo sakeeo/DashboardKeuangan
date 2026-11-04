@@ -15,6 +15,8 @@ import { registerLicense } from './ipc/license.ipc';
 import { registerReports } from './ipc/reports.ipc';
 import { createRouter } from './ipc/router';
 import { registerSystem } from './ipc/system.ipc';
+import { relaunchApp } from './relaunch';
+import { APP_NAME } from '@shared/brand';
 import { AuthService } from './services/auth.service';
 import { AuthSession } from './services/auth-session';
 import { setBusinessNameInFile } from './services/brands/brand-db';
@@ -54,9 +56,18 @@ function createWindow(): void {
   else void win.loadFile(join(__dirname, '../renderer/index.html'));
 }
 
-// Folder data tetap `KasFlow` (nama produk lama) agar data pengguna yang sudah ada tidak berpindah saat nama produk berganti.
+// Keep the existing data directory so renaming the app does not hide user data.
 // Tes e2e memakai --user-data-dir sendiri, jadi jangan ditimpa.
-if (!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', join(app.getPath('appData'), 'KasFlow'));
+if (!app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', join(app.getPath('appData'), 'Kerabat Finance'));
+
+function restartApp(): void {
+  relaunchApp({
+    devServerUrl: process.env['ELECTRON_RENDERER_URL'],
+    notifyDevRestart: () => { dialog.showMessageBoxSync({ type: 'info', title: APP_NAME, message: 'Perubahan tersimpan. Jalankan ulang npm run dev untuk melanjutkan.' }); },
+    relaunch: () => app.relaunch(),
+    exit: () => app.exit(0)
+  });
+}
 
 // Satu instans saja: SQLite memakai satu koneksi tulis.
 const gotLock = app.requestSingleInstanceLock();
@@ -78,7 +89,7 @@ app.whenReady().then(() => {
   const auth = new AuthService(db);
   const session = new AuthSession();
   // Penggantian kunci publik hanya untuk E2E pada build belum dikemas. Build rilis selalu memakai konstanta.
-  const testPublicKey = app.isPackaged ? undefined : process.env['KASFLOW_TEST_LICENSE_PUBLIC_KEY'];
+  const testPublicKey = app.isPackaged ? undefined : process.env['KERABAT_TEST_LICENSE_PUBLIC_KEY'];
   const license = new LicenseManager({
     store: new LicenseStore(join(app.getPath('userData'), 'license.json')),
     publicKey: testPublicKey ?? LICENSE_PUBLIC_KEY,
@@ -101,7 +112,7 @@ app.whenReady().then(() => {
       const c = currentCtx(db);
       if (c) services.business.updateProfile(c, { name });
     },
-    relaunch: () => { holder.close(); app.relaunch(); app.exit(0); }
+    relaunch: () => { holder.close(); restartApp(); }
   });
   registerCash(register, services, db);
   registerBilling(register, services, db);
@@ -120,7 +131,7 @@ app.whenReady().then(() => {
       const r = await dialog.showOpenDialog({ properties: ['openFile'], filters: [{ name: 'Cadangan database', extensions: ['db'] }] });
       return r.canceled ? undefined : r.filePaths[0];
     },
-    relaunch: () => { app.relaunch(); app.exit(0); }
+    relaunch: () => restartApp()
   });
 
   // Cadangan senyap maksimal sekali per hari saat aplikasi ditutup (BACKUP_AND_RECOVERY skenario C).

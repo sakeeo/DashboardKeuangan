@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 export type ThemePref = 'system' | 'light' | 'dark';
-const KEY = 'umkm.theme';
+const KEY = 'kerabat.theme';
 const prefersDark = () => typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
 
 export const resolveTheme = (pref: ThemePref, systemDark: boolean): 'light' | 'dark' => (pref === 'system' ? (systemDark ? 'dark' : 'light') : pref);

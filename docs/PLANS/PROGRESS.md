@@ -70,9 +70,9 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 ## T8 Keamanan, Backup, Rilis
 - [x] T8.1 BackupService.create — b0f96ca — vitest tests/backup/backup.test.ts — 5 lulus
 - [x] T8.2 Verifikasi + pemulihan — 1ae8a1c — vitest tests/backup/restore.test.ts — 8 lulus
-- [x] T8.3 Cadangan otomatis — b3df8ce — vitest tests/backup (auto-backup, ipc) + renderer + ipc + copy — 66 lulus; retensi 30, nama umkm_backup_*.db sesuai BACKUP_AND_RECOVERY
+- [x] T8.3 Cadangan otomatis — b3df8ce — vitest tests/backup (auto-backup, ipc) + renderer + ipc + copy — 66 lulus; retensi 30, nama kerabat_backup_*.db sesuai BACKUP_AND_RECOVERY
 - [x] T8.4 Kunci aplikasi — b6f51b4 — vitest tests/auth (12 lulus) + renderer+copy+ipc; bcryptjs faktor 12 menggantikan scrypt sesuai SECURITY.md
 - [x] T8.5 Uji crash — e264197 — vitest tests/reliability/crash.test.ts — 1 lulus
 - [x] T8.6 Installer — 7cf8a5d — npm run pack OK (exe + prebuild N-API better-sqlite3 ada di win-unpacked)
-- [x] T8.7 Smoke E2E + checklist — 9e6f3a8 — npx playwright test tests/e2e lulus (jendela siap 1,9 s); npm run build:win menghasilkan dist/UMKM Finance Setup 1.0.0.exe (141 MB); checklist manual di docs/RELEASE_CHECKLIST.md menunggu pengguna
+- [x] T8.7 Smoke E2E + checklist — 9e6f3a8 — npx playwright test tests/e2e lulus (jendela siap 1,9 s); npm run build:win menghasilkan dist/Kerabat Finance Setup 1.0.0.exe (141 MB); checklist manual di docs/RELEASE_CHECKLIST.md menunggu pengguna
 - [x] Gate T8 — vitest backup+auth+reliability 32 lulus, typecheck bersih; regresi penuh 63 berkas 245 tes lulus

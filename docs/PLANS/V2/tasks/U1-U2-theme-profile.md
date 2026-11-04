@@ -190,13 +190,13 @@ describe('theme', () => {
   });
   it('loadThemePref: bawaan system; nilai tidak valid diabaikan', () => {
     expect(loadThemePref()).toBe('system');
-    localStorage.setItem('umkm.theme', 'dark'); expect(loadThemePref()).toBe('dark');
-    localStorage.setItem('umkm.theme', 'ungu'); expect(loadThemePref()).toBe('system');
+    localStorage.setItem('kerabat.theme', 'dark'); expect(loadThemePref()).toBe('dark');
+    localStorage.setItem('kerabat.theme', 'ungu'); expect(loadThemePref()).toBe('system');
   });
   it('applyTheme menulis data-theme, menyimpan pilihan, dan mengembalikan tema efektif', () => {
     expect(applyTheme('dark')).toBe('dark');
     expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(localStorage.getItem('umkm.theme')).toBe('dark');
+    expect(localStorage.getItem('kerabat.theme')).toBe('dark');
     expect(applyTheme('light')).toBe('light'); expect(document.documentElement.dataset.theme).toBe('light');
   });
 });
@@ -236,7 +236,7 @@ describe.each([['terang', ':root'], ['gelap', "[data-theme='dark']"]])('kontras 
 import { create } from 'zustand';
 
 export type ThemePref = 'system' | 'light' | 'dark';
-const KEY = 'umkm.theme';
+const KEY = 'kerabat.theme';
 const prefersDark = () => typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
 
 export const resolveTheme = (pref: ThemePref, systemDark: boolean): 'light' | 'dark' => (pref === 'system' ? (systemDark ? 'dark' : 'light') : pref);
@@ -265,7 +265,7 @@ export function initTheme(): void {
 ```
 
   `main.tsx`: `import { initTheme } from './theme/theme'; initTheme();` sebelum `createRoot`.
-- [ ] **Step 4: `ThemePicker.tsx` + tes** (`theme-picker.test.tsx`): tiga tombol `ChipGroup` berlabel **Ikuti perangkat**, **Terang**, **Gelap** (`aria-label="Tema tampilan"`); klik "Gelap" → `document.documentElement.dataset.theme === 'dark'` dan `localStorage['umkm.theme'] === 'dark'`; pilihan aktif ber-`aria-pressed`.
+- [ ] **Step 4: `ThemePicker.tsx` + tes** (`theme-picker.test.tsx`): tiga tombol `ChipGroup` berlabel **Ikuti perangkat**, **Terang**, **Gelap** (`aria-label="Tema tampilan"`); klik "Gelap" → `document.documentElement.dataset.theme === 'dark'` dan `localStorage['kerabat.theme'] === 'dark'`; pilihan aktif ber-`aria-pressed`.
 - [ ] **Step 5: Jalankan** `npx vitest run tests/theme` → PASS. **Step 6: Commit** — `git add -A && git commit -m "feat(theme): preferensi tema terang/gelap/sistem dan tes kontras WCAG"`
 
 **Verify:** `npx vitest run tests/theme`. **Impacts:** `tests/renderer/ui-kit.test.tsx` bila `ChipGroup` berubah.

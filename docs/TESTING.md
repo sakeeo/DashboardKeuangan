@@ -1,5 +1,5 @@
 # Strategi & Rencana Pengujian (TESTING.md)
-## Kerabat Jurnal
+## Kerabat Finance
 
 **Filosofi Pengujian:** *Math First, Interface Later.*  
 Kebenaran matematis mesin akuntansi adalah prioritas tertinggi. Sebelum antarmuka visual diuji, mesin jurnal dan integritas buku besar harus terbukti 100% lolos uji regresi otomatis.

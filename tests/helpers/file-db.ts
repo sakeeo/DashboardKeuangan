@@ -6,8 +6,8 @@ import { runMigrations } from '@main/database/migrator';
 import { BusinessService } from '@main/services/business.service';
 
 export function makeFileDb() {
-  const dir = mkdtempSync(join(tmpdir(), 'umkm-test-'));
-  const file = join(dir, 'umkm_finance.db');
+  const dir = mkdtempSync(join(tmpdir(), 'kerabat-test-'));
+  const file = join(dir, 'kerabat_finance.db');
   const db = openDatabase(file); runMigrations(db);
   const ctx = new BusinessService(db).setup({ name: 'Toko Uji', businessType: 'RETAIL' });
   return { dir, file, db, ctx, cleanup: () => { try { db.close(); } catch { /* sudah tertutup */ } rmSync(dir, { recursive: true, force: true }); } };

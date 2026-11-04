@@ -4,7 +4,12 @@ import { AccountingEngine } from './accounting/engine.service';
 import { LedgerService } from './accounting/ledger.service';
 import { PeriodService } from './accounting/period.service';
 import { ReversalService } from './accounting/reversal.service';
+import { FiscalClosingService } from './accounting/fiscal-closing.service';
 import { AgingService } from './billing/aging.service';
+import { BalanceSheetService } from './reporting/balance-sheet.service';
+import { CashFlowService } from './reporting/cash-flow.service';
+import { JournalQueryService } from './reporting/journal-query.service';
+import { ProfitLossService } from './reporting/profit-loss.service';
 import { AssetService } from './asset.service';
 import { BudgetService } from './budget.service';
 import { EquityService } from './equity.service';
@@ -38,7 +43,12 @@ export function createServices(db: Database.Database) {
     aging: new AgingService(db),
     equity: new EquityService(db, engine),
     assets: new AssetService(db, engine),
-    budget: new BudgetService(db)
+    budget: new BudgetService(db),
+    profitLoss: new ProfitLossService(db),
+    balanceSheet: new BalanceSheetService(db),
+    cashFlow: new CashFlowService(db),
+    fiscal: new FiscalClosingService(db, engine, periods),
+    journalQuery: new JournalQueryService(db)
   };
 }
 export type Services = ReturnType<typeof createServices>;

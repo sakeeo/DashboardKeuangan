@@ -1,4 +1,5 @@
-import { app, BrowserWindow, ipcMain } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain } from 'electron';
+import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type Database from 'better-sqlite3';
 import { openDatabase } from './database/connection';
@@ -6,6 +7,7 @@ import { runMigrations } from './database/migrator';
 import { registerBilling } from './ipc/billing.ipc';
 import { registerCash } from './ipc/cash.ipc';
 import { registerEquityAssets } from './ipc/equity-assets.ipc';
+import { registerReports } from './ipc/reports.ipc';
 import { createRouter } from './ipc/router';
 import { registerSystem } from './ipc/system.ipc';
 import { createServices } from './services/container';
@@ -35,6 +37,13 @@ app.whenReady().then(() => {
   registerCash(register, services, db);
   registerBilling(register, services, db);
   registerEquityAssets(register, services, db);
+  registerReports(register, services, db, {
+    showSaveDialog: async (defaultName, ext) => {
+      const r = await dialog.showSaveDialog({ defaultPath: defaultName, filters: [{ name: ext.toUpperCase(), extensions: [ext] }] });
+      return r.canceled ? undefined : r.filePath;
+    },
+    writeFile: (path, data) => writeFile(path, data)
+  });
   createWindow();
 });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

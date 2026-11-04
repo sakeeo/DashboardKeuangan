@@ -5,7 +5,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 ## T1 Fondasi
 - [x] T1.1 Scaffold — a59b6dc — vitest sanity, typecheck, electron-vite build — hijau
 - [x] T1.2 Koneksi, migrator, ABI — 0173a4e — vitest tests/database/migrator.test.ts — 3 lulus
-- [ ] T1.3 Skema + trigger
+- [x] T1.3 Skema + trigger — 429754e — vitest tests/database/schema.test.ts — 3 lulus
 - [ ] T1.4 Util, seed COA, BusinessService
 - [ ] T1.5 Kerangka IPC
 - [ ] T1.6 Shell renderer

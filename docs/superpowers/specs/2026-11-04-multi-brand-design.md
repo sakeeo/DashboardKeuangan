@@ -46,3 +46,11 @@ Ganti brand dilakukan dengan `app.relaunch()`, pola yang sama dengan pemulihan c
 - Vitest `BrandRegistry`: bootstrap, buat, ganti nama, hapus, `brands.json` rusak, nama kembar, folder hilang.
 - Vitest renderer: pemilih brand dan modal tambah.
 - E2E: buat brand lalu pindah, pastikan saldo brand lama tidak ikut terbawa.
+
+## Perubahan saat implementasi
+
+- `BrandRegistry` memakai `node:fs` asli (diuji dengan folder sementara), bukan `fs` yang disuntik.
+- Pemilih brand berupa modal (bukan dropdown) karena sidebar dan tabel memotong elemen yang meluber.
+- Nama brand aktif diselaraskan dari `businesses.name` saat `brands:list`; rename brand aktif memperbarui profil usaha lewat `BusinessService`, rename brand tidak aktif lewat `setBusinessNameInFile`.
+- Nama dari modal "Tambah usaha" mengisi awal kolom nama onboarding; DB brand baru dibuat saat pertama dibuka dan disiapkan oleh onboarding yang sudah ada.
+- E2E dibatalkan: `app.relaunch()` menutup aplikasi sehingga Playwright tidak bisa mengikutinya; diganti baris "Banyak usaha" di `docs/RELEASE_CHECKLIST.md`.

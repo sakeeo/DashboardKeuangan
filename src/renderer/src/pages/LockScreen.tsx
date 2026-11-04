@@ -1,13 +1,19 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { APP_NAME, CREDIT, TAGLINE } from '@shared/brand';
 import { BrandLogo } from '@renderer/components/brand/BrandLogo';
 import { call } from '@renderer/lib/api';
 import type { AppError } from '@shared/errors';
+import type { BrandView } from '@shared/ipc/brands';
 
 export function LockScreen({ onUnlocked }: { onUnlocked: () => void }) {
   const [pin, setPin] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [brands, setBrands] = useState<BrandView[]>([]);
+  useEffect(() => {
+    void call('brands:list').then((r) => setBrands(Array.isArray(r) ? r : [])).catch(() => setBrands([]));
+  }, []);
+  const others = brands.filter((b) => !b.active && !b.missing);
 
   async function submit(e: FormEvent) {
     e.preventDefault(); setBusy(true); setError(null);
@@ -29,6 +35,16 @@ export function LockScreen({ onUnlocked }: { onUnlocked: () => void }) {
           className="mb-3 min-h-[48px] w-full rounded-md border border-line px-3.5 text-base outline-none focus:border-fg" />
         {error && <p role="alert" className="mb-3 text-status-error-fg">{error}</p>}
         <button type="submit" disabled={!pin || busy} className="min-h-[48px] w-full rounded-md bg-primary font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-40">Buka</button>
+        {others.length > 0 && (
+          <div className="mt-4">
+            <label htmlFor="lock-brand" className="mb-1 block text-sm font-semibold">Ganti usaha</label>
+            <select id="lock-brand" value="" onChange={(e) => { if (e.target.value) void call('brands:switch', { id: e.target.value }); }}
+              className="min-h-[44px] w-full rounded-md border border-line bg-surface px-3 text-base outline-none focus:border-fg">
+              <option value="">{brands.find((b) => b.active)?.name ?? 'Usaha saat ini'}</option>
+              {others.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+            </select>
+          </div>
+        )}
         <p className="mt-5 text-center text-xs text-fg-muted">{TAGLINE} {CREDIT}</p>
       </form>
     </main>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { BusinessProfile } from '@main/services/business.service';
 import { PageContainer } from '@renderer/components/layout/PageContainer';
+import { BrandManager } from '@renderer/components/settings/BrandManager';
 import { DataResetCard } from '@renderer/components/settings/DataResetCard';
 import { LogoUploader } from '@renderer/components/settings/LogoUploader';
 import { ProfileForm } from '@renderer/components/settings/ProfileForm';
@@ -39,6 +40,7 @@ export function SettingsPage() {
         <div className="space-y-4">
           <ThemePicker />
           <SecuritySettings />
+          <BrandManager />
           <DataResetCard info={info} />
         </div>
       </div>

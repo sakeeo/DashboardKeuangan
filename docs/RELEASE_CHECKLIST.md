@@ -16,6 +16,7 @@ Syarat awal otomatis (sudah dijalankan di pengembangan): `npm run build:win` men
 | ☐ | Cadangan dan pemulihan | Cadangkan sekarang, tambah satu transaksi, lalu Pulihkan dari cadangan tadi | Aplikasi memulai ulang; transaksi tambahan hilang; ada salinan pengaman di folder `backups` | |
 | ☐ | Cadangan rusak ditolak | Pulihkan dari berkas teks apa pun yang diganti nama menjadi `.db` | Pesan "tidak valid atau rusak"; data tidak berubah | |
 | ☐ | Kunci aplikasi | Pengaturan → aktifkan PIN, tutup, buka lagi; coba PIN salah 5 kali | Layar kunci muncul; PIN benar membuka; 5 salah menahan 30 detik | |
+| ☐ | Banyak usaha | Sidebar → pilih usaha → Tambah usaha "Kopi Senja" → selesaikan onboarding, catat satu transaksi; pindah kembali ke usaha pertama; Pengaturan → Kelola usaha → ganti nama dan hapus "Kopi Senja" | Aplikasi memuat ulang tiap pindah; saldo dan transaksi tiap usaha terpisah; nama baru tampil di sidebar; hapus menolak nama yang salah dan menghapus semua data usaha itu; layar kunci menampilkan pilihan Ganti usaha bila PIN aktif | |
 | ☐ | Ekspor laporan | Laporan → Simpan Excel dan Simpan PDF untuk Untung Rugi | Berkas terbuka di Excel dan pembaca PDF; angka sama dengan layar | |
 | ☐ | Hapus pemasangan | Uninstall dari Settings Windows | Aplikasi hilang; folder `%APPDATA%\KasFlow` tetap ada | |
 | ☐ | Pasang ulang | Pasang installer lagi | Data lama muncul kembali tanpa onboarding | |

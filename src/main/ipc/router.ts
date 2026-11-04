@@ -17,7 +17,11 @@ export function toIpcError(err: unknown): NonNullable<IpcResponse<never>['error'
 
 export interface RouterGuard { isLocked(): boolean; openPrefixes: string[] }
 
-export function createRouter(registrar: Registrar, guard?: RouterGuard) {
+export interface RouterEntitlement {
+  check(channel: ApiChannel, payload: unknown): { code: string; message: string } | null;
+}
+
+export function createRouter(registrar: Registrar, guard?: RouterGuard, entitlement?: RouterEntitlement) {
   return function register<C extends ApiChannel>(
     channel: C,
     fn: (input: ParsedOf<(typeof api)[C]>) => OutOf<(typeof api)[C]> | Promise<OutOf<(typeof api)[C]>>
@@ -27,6 +31,8 @@ export function createRouter(registrar: Registrar, guard?: RouterGuard) {
         return { success: false, error: { code: 'AUTH_LOCKED', message: 'Aplikasi terkunci' } } satisfies IpcResponse<unknown>;
       }
       try {
+        const denied = entitlement?.check(channel, payload);
+        if (denied) return { success: false, error: denied } satisfies IpcResponse<unknown>;
         const input = api[channel].input.parse(payload) as ParsedOf<(typeof api)[C]>;
         return { success: true, data: await fn(input) } satisfies IpcResponse<unknown>;
       } catch (err) {

@@ -21,6 +21,15 @@ Aplikasi desktop akuntansi profesional berbasis **Double-Entry Bookkeeping** yan
 
 ---
 
+## ✨ Fitur Tampilan & Laporan (V2)
+
+- **Tema Terang / Gelap / Ikuti perangkat** di Pengaturan; pilihan tersimpan dan diterapkan sebelum tampilan pertama (tanpa kedipan).
+- **Profil usaha**: nama, jenis usaha, alamat, telepon, email, dan logo (PNG/JPEG, dikecilkan otomatis). Tahun buku tampil hanya baca.
+- **Tampilan satu layar**: halaman utama muat tanpa scroll halaman pada layar ≥ 1280×720; tabel menyesuaikan jumlah baris dengan tinggi layar dan dipaginasi.
+- **Tabel pintar**: urutkan dengan klik header dan cari pada Uang Masuk & Keluar, Tagihan, Kas, Aset, Anggaran, laporan datar, dan Akuntansi Lanjutan.
+- **Kop laporan** dari profil usaha (logo, nama, alamat, kontak) pada tampilan layar, Excel, dan PDF.
+- Sidebar dapat diciutkan menjadi ikon; dialog memakai komponen `Modal` yang ramah keyboard.
+
 ## 🎯 Nilai Utama & Filosofi Desain
 
 1. **100% Full Offline & Berdaulat**  

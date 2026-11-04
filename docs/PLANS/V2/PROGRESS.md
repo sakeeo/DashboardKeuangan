@@ -30,5 +30,5 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 ## U6 Pengerasan
 - [x] U6.1 Modal bersama — `vitest tests/ui tests/renderer tests/settings tests/copy tests/table` 92 pass
 - [x] U6.2 Pengerasan UX — `vitest tests/ui tests/table tests/renderer tests/copy tests/settings` 99 pass
-- [ ] U6.3 E2E tanpa-scroll + tema, dokumentasi
-- [ ] Gate Akhir
+- [x] U6.3 E2E tanpa-scroll + tema + dokumentasi — `playwright test tests/e2e` 36 pass
+- [x] Gate Akhir — vitest penuh 87 file / 360 tes pass, typecheck bersih, build OK, playwright 36 pass, pack OK

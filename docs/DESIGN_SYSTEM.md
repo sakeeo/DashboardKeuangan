@@ -22,17 +22,51 @@ Penerapannya pada aplikasi desktop finansial menghadirkan suasana pembukuan yang
 
 ## 2. Palet Warna (Colors)
 
-| Token Desain | Nilai HEX / Alpha | Penggunaan Konteks |
-|---|---|---|
-| **Primary Navy** | `#0F172A` | Tombol aksi utama, header kuat, teks label, border input fokus |
-| **Secondary Slate** | `#64748B` | Teks sekunder, deskripsi, garis batas tabel umum |
-| **Tertiary Sage** | `#059669` | Link interaktif, tombol CTA highlight, penanda positif |
-| **Background** | `#F8FAFC` | Latar belakang seluruh halaman kanvas aplikasi |
-| **Surface Default** | `#FFFFFF` | Latar belakang kartu (*card*), modal, dan kontainer formulir |
-| **Success** | `#22C55E` | Pemasukan (*income*), saldo sehat, jurnal berpasangan seimbang |
-| **Warning** | `#EAB308` | Faktur mendekati jatuh tempo, anggaran > 80%, status pending |
-| **Error** | `#EF4444` | Pengeluaran (*expense*), utang jatuh tempo, jurnal selisih, aksi destruktif |
-| **Info** | `#0EA5E9` | Transfer antar rekening, informasi rekonsiliasi, fitur panduan |
+Warna dipakai lewat **token semantik** (`bg-surface`, `text-fg`, `bg-primary`, ...), bukan nama warna atau hex. Nilai disimpan sebagai kanal RGB di `src/renderer/src/theme/tokens.css` (blok `:root` untuk tema terang dan `[data-theme='dark']` untuk tema gelap) dan dipetakan di `tailwind.config.js` dengan `rgb(var(--c-x) / <alpha-value>)`, sehingga modifier alpha seperti `bg-scrim/55` tetap berfungsi. Pilihan tema (`Ikuti perangkat`, `Terang`, `Gelap`) disimpan di `localStorage` kunci `umkm.theme` dan diterapkan sebelum render pertama.
+
+| Token | Terang | Gelap | Penggunaan |
+|---|---|---|---|
+| `background` | 248 250 252 | 11 17 32 | Latar kanvas halaman |
+| `surface` / `surface-2` | 255 255 255 / 241 245 249 | 17 24 39 / 30 41 59 | Kartu, modal, kontainer formulir |
+| `line` / `divider` | 226 232 240 / 241 245 249 | 51 65 85 / 30 41 59 | Garis batas dan pemisah baris |
+| `fg` / `fg-muted` / `fg-subtle` | 15 23 42 / 82 98 119 / 71 85 105 | 241 245 249 / 148 163 184 / 203 213 225 | Teks utama, sekunder, pendukung |
+| `primary` / `primary-hover` / `on-primary` | 15 23 42 / 2 6 23 / 255 255 255 | 241 245 249 / 226 232 240 / 15 23 42 | Tombol aksi utama |
+| `hero` / `on-hero` | 15 23 42 / 255 255 255 | 30 41 59 / 241 245 249 | Kartu ringkasan untung |
+| `accent` / `accent-hover` / `on-accent` / `accent-fg` | 4 120 87 / 6 95 70 / 255 255 255 / 4 120 87 | 16 185 129 / 52 211 153 / 5 46 36 / 52 211 153 | Tombol CTA hijau dan teks hijau |
+| `status-success` / `warning` / `error` / `info` | 34 197 94 / 234 179 8 / 239 68 68 / 14 165 233 | sama | Isi (dengan alpha) untuk lencana dan garis |
+| `status-*-fg` | 22 101 52 / 146 64 14 / 185 28 28 / 3 105 161 | 74 222 128 / 252 211 77 / 252 165 165 / 125 211 252 | Teks status yang terbaca |
+| `scrim` | 2 6 23 | 0 0 0 | Latar gelap di belakang modal |
+
+Aturan:
+- Dilarang memakai kelas warna lama (`navy`, `sage`, `slate-*`), `text-white`/`bg-white`, atau hex pada kode UI. Dijaga oleh `tests/theme/no-legacy-colors.test.ts`.
+- Semua pasangan teks/latar harus memenuhi kontras WCAG ≥ 4,5:1 di **kedua** tema. Dijaga oleh `tests/theme/contrast.test.ts`; bila gagal, ubah token, jangan turunkan ambang.
+- Grafik memakai `rgb(var(--c-accent))`, `rgb(var(--c-line))`, dan seterusnya agar ikut berganti tema.
+
+## 2.1 Layar Penuh (tanpa scroll halaman)
+
+- Shell aplikasi: `h-screen min-h-[640px] min-w-[1024px]`; target tanpa scroll halaman di layar ≥ 1280×720. Di bawah ukuran minimum, halaman boleh digulir.
+- Setiap halaman memakai `PageContainer` (`title`, `actions`, `fit`). Dengan `fit`, area isi `overflow-hidden` dan anak wajib mengisi tinggi (`h-full`). Tombol aksi ditaruh di slot `actions` agar sejajar judul.
+- Tabel tidak memanjang halaman: `DataTable` dengan `pageSize="fit"` menghitung jumlah baris yang muat (`useFitRows`) dan sisanya dipaginasi.
+- Dashboard: baris ringkasan (`KpiStrip`) lalu tiga kolom (Grafik, Perlu Diurus, Catatan Terakhir); daftar dibatasi sesuai tinggi dengan tautan "+N lainnya".
+- Pengecualian yang disengaja: laporan berhierarki (Untung Rugi, Posisi Keuangan, Arus Uang) dan isi modal panjang hanya bergulir **di dalam kartu**, tidak pernah pada halaman. Dibuktikan oleh `tests/e2e/layout.spec.ts`.
+- Sidebar ringkas (64 px, hanya ikon dengan `aria-label` dan `title`) otomatis pada lebar < 1440 px; pilihan disimpan di `umkm.sidebar`.
+
+## 2.2 Tabel (`DataTable`)
+
+Satu komponen `components/table/DataTable.tsx` untuk seluruh tabel data:
+- **Urut**: header kolom `sortable` berupa tombol; `aria-sort` diperbarui; klik bergilir naik → turun.
+- **Cari**: kolom `Cari` (semua kata harus cocok, tidak peka huruf besar/kecil).
+- **Paginasi otomatis**: `pageSize="fit"` atau angka tetap; pager "Menampilkan a–b dari N", tombol Sebelumnya/Berikutnya.
+- **Mode klien** (data ≤ 500 baris, diurut/dicari di renderer lewat `applyTable`) dan **mode server** (Uang Masuk & Keluar serta Buku Jurnal; `onChange({ page, pageSize, sort, search })` dengan pencarian di-debounce 250 ms dan daftar putih kolom urut di sisi server).
+- Baris total laporan datar tampil sebagai **footer tetap** (`footer`), tidak ikut paginasi. Keadaan khusus: `loading` (skeleton, `aria-busy`) dan `emptyAction` (tombol ajakan pada tabel kosong).
+
+## 2.3 Modal
+
+`components/shared/Modal.tsx` dipakai semua dialog: `role="dialog" aria-modal`, `Esc` dan klik latar menutup, fokus awal di dalam dialog, **Tab terjebak** di dalam, fokus kembali ke pemicu saat ditutup, isi bergulir di dalam dialog (`max-h-[90vh]`). Ukuran: `sm` 440, `md` 540, `lg` 680 px.
+
+## 2.4 Kop Laporan
+
+Kop laporan memakai profil usaha (nama, logo, alamat, telepon, email) di layar (`ReportHeader`), Excel (baris 1–3, logo di `A1`, judul baris 4, periode baris 5, header kolom baris 7), dan PDF (logo 56 px di kiri, garis pemisah di bawah kop). Gagal membaca logo tidak menggagalkan ekspor.
 
 ---
 
@@ -226,69 +260,27 @@ Bayangan dibuat lembut dan terdifusi (*diffused shadows*) dengan nuansa tenang:
 
 ## 9. Konfigurasi Tailwind CSS (Design Tokens Mapping)
 
-Potongan konfigurasi untuk `tailwind.config.js`:
+Konfigurasi aktual ada di `tailwind.config.js`. Warna dipetakan ke token CSS (lihat bagian 2); selain warna, token berikut tetap:
 
 ```javascript
-/** @type {import('tailwindcss').Config} */
+const v = (n) => `rgb(var(--c-${n}) / <alpha-value>)`;
+
 module.exports = {
-  darkMode: ['class'],
+  darkMode: ['selector', '[data-theme="dark"]'],
   content: ['./src/renderer/**/*.{ts,tsx,html}'],
   theme: {
     extend: {
       colors: {
-        navy: {
-          DEFAULT: '#0F172A',
-          hover: '#020617',
-          muted: '#0F172A0A',
-        },
-        slate: {
-          secondary: '#64748B',
-          subtle: '#475569',
-          border: '#E2E8F0',
-          divider: '#F1F5F9',
-        },
-        sage: {
-          DEFAULT: '#059669',
-          dark: '#047857',
-        },
-        background: '#F8FAFC',
-        surface: '#FFFFFF',
-        status: {
-          success: '#22C55E',
-          warning: '#EAB308',
-          error: '#EF4444',
-          info: '#0EA5E9',
-        },
+        background: v('background'),
+        surface: { DEFAULT: v('surface'), 2: v('surface-2') },
+        line: v('line'), divider: v('divider'),
+        fg: { DEFAULT: v('fg'), muted: v('fg-muted'), subtle: v('fg-subtle') },
+        primary: { DEFAULT: v('primary'), hover: v('primary-hover') },
+        accent: { DEFAULT: v('accent'), hover: v('accent-hover'), fg: v('accent-fg') },
+        // ... lihat tailwind.config.js untuk daftar lengkap
       },
-      fontFamily: {
-        headline: ['Plus Jakarta Sans', 'sans-serif'],
-        body: ['DM Sans', 'sans-serif'],
-        mono: ['Fira Code', 'monospace'],
-      },
-      spacing: {
-        xs: '4px',
-        sm: '8px',
-        md: '16px',
-        lg: '24px',
-        xl: '32px',
-        '2xl': '48px',
-        '3xl': '64px',
-      },
-      borderRadius: {
-        sm: '4px',
-        DEFAULT: '8px',
-        md: '12px',
-        lg: '16px',
-        full: '9999px',
-      },
-      boxShadow: {
-        sm: '0 1px 3px rgba(15, 23, 42, 0.03)',
-        DEFAULT: '0 2px 6px rgba(15, 23, 42, 0.05)',
-        md: '0 4px 16px rgba(15, 23, 42, 0.07)',
-        lg: '0 8px 32px rgba(15, 23, 42, 0.10)',
-      },
+      fontFamily: { headline: ['Plus Jakarta Sans', 'sans-serif'], body: ['DM Sans', 'sans-serif'], mono: ['Fira Code', 'monospace'] },
     },
   },
-  plugins: [require('tailwindcss-animate')],
 };
 ```

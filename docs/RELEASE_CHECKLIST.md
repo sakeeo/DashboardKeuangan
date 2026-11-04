@@ -19,5 +19,9 @@ Syarat awal otomatis (sudah dijalankan di pengembangan): `npm run build:win` men
 | ☐ | Ekspor laporan | Laporan → Simpan Excel dan Simpan PDF untuk Untung Rugi | Berkas terbuka di Excel dan pembaca PDF; angka sama dengan layar | |
 | ☐ | Hapus pemasangan | Uninstall dari Settings Windows | Aplikasi hilang; folder `%APPDATA%\UMKM Finance` tetap ada | |
 | ☐ | Pasang ulang | Pasang installer lagi | Data lama muncul kembali tanpa onboarding | |
+| ☐ | Tema | Pengaturan → pilih Terang, Gelap, Ikuti perangkat; buka semua halaman di tiap tema | Teks dan tombol terbaca jelas di semua halaman; pilihan bertahan setelah aplikasi ditutup dan dibuka lagi | |
+| ☐ | Profil dan kop laporan | Pengaturan → isi profil, unggah logo, Simpan; Laporan → Simpan PDF dan Simpan Excel | Kop memuat logo, nama usaha, alamat, dan kontak pada layar, PDF, dan Excel | |
+| ☐ | Tanpa scroll di 1366×768 | Pada layar atau jendela 1366×768 buka Beranda, Uang Masuk & Keluar, Tagihan, Kas, Aset, Cadangan, Pengaturan | Tidak ada scrollbar halaman; tabel dipaginasi | |
+| ☐ | Jendela kecil | Ubah ukuran jendela hingga 1280×720 | Tata letak tidak rusak; tidak ada teks terpotong yang menutupi tombol | |
 
 **Tanda tangan penguji:** ____________________  **Tanggal:** ____________

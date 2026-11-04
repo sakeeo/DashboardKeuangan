@@ -21,10 +21,10 @@ function seed(db: ReturnType<typeof createTestDb>) {
 }
 
 describe('skema', () => {
-  it('membuat 26 tabel dan 9 indeks kinerja', () => {
+  it('membuat 27 tabel dan 9 indeks kinerja', () => {
     const db = createTestDb();
     const tables = db.prepare("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").pluck().get();
-    expect(tables).toBe(26);
+    expect(tables).toBe(27);
     const idx = db.prepare("SELECT name FROM sqlite_master WHERE type='index'").pluck().all() as string[];
     for (const name of INDEXES) expect(idx).toContain(name);
   });

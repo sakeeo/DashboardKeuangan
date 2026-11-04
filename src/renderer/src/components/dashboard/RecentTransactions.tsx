@@ -10,13 +10,13 @@ export function RecentTransactions({ rows: items }: { rows: TransactionListRow[]
   const { ref, rows } = useFitRows(ROW_H, RESERVED, 3);
   const shown = items.slice(0, Math.min(7, rows));
   return (
-    <section ref={ref} aria-labelledby="recent-t" className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-surface p-5">
+    <section ref={ref} aria-labelledby="recent-t" className="flex h-full min-h-0 flex-col overflow-hidden rounded-md border border-line bg-surface p-5">
       <div className="flex shrink-0 items-center justify-between">
         <h2 id="recent-t" className="text-base">Catatan Terakhir</h2>
         <button type="button" onClick={() => useNav.getState().setPage('transactions')} className="text-sm font-semibold text-accent-fg hover:underline">Lihat Semua</button>
       </div>
       {items.length === 0 && <p className="py-6 text-center text-sm text-fg-muted">Belum ada catatan.</p>}
-      <div className="min-h-0 flex-1 overflow-hidden">
+      <div className="min-h-0 flex-1 overflow-y-auto">
         {shown.map((r) => {
           const inc = r.type === 'INCOME' || r.type === 'CAPITAL'; const out = r.type === 'EXPENSE' || r.type === 'DRAWING';
           const meta = [r.date, r.categoryName, r.accountLabel].filter(Boolean).join(' · ');

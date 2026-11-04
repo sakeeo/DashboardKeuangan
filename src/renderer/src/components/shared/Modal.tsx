@@ -38,7 +38,7 @@ export function Modal({ open, title, titleId, size = 'md', onClose, children, fo
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-scrim/55 p-4" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby={tid} tabIndex={-1} onKeyDown={trap} style={{ maxWidth: WIDTH[size] }}
-        className={`max-h-[90vh] w-full overflow-y-auto rounded-lg bg-surface shadow-lg outline-none ${padded ? 'p-7' : ''}`}>
+        className={`max-h-[90vh] w-full overflow-y-auto rounded-md bg-surface shadow-lg outline-none ${padded ? 'p-7' : ''}`}>
         <h2 id={tid} className={`text-[22px] ${padded ? 'mb-3' : 'px-7 pt-5'}`}>{title}</h2>
         {subtitle}
         {children}

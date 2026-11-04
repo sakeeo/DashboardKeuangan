@@ -70,7 +70,7 @@ export function JournalTab() {
         <DataTable caption="Buku jurnal" mode="server" columns={columns} rows={rows} rowKey={(r) => r.id} pageSize="fit" emptyText="Belum ada jurnal."
           server={{ total, page: query?.page ?? 0, sort: query?.sort, search: query?.search ?? '', onChange: setQuery }} />
       </div>
-      <aside className="w-[420px] shrink-0 overflow-y-auto rounded-xl border border-line bg-surface p-4">
+      <aside className="w-[420px] shrink-0 overflow-y-auto rounded-md border border-line bg-surface p-4">
         <h3 className="mb-3 text-lg">Jurnal manual</h3>
         <div className="mb-3 flex flex-wrap gap-3">
           <input aria-label="Tanggal jurnal" type="date" value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className={input} />

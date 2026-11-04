@@ -56,12 +56,12 @@ export function CashPage() {
           <DataTable caption="Daftar rekening" columns={columns} rows={rows} rowKey={(r) => r.id} pageSize="fit"
             searchText={(r) => `${r.name} ${KIND_LABEL[r.kind]}`} emptyText="Belum ada rekening." />
         </div>
-        <aside className="flex w-[340px] shrink-0 flex-col gap-3 overflow-hidden">
+        <aside className="flex w-[340px] shrink-0 flex-col gap-3 overflow-y-auto">
           <button type="button" className={btn} onClick={() => setEquity('capital')}>Tambah Modal</button>
           <button type="button" className={btn} onClick={() => setEquity('drawing')}>Ambil Uang Pribadi</button>
           <button type="button" className={btn} onClick={() => setAdding((v) => !v)}>Tambah rekening</button>
           {adding && (
-            <div className="rounded-xl border border-line bg-surface p-4">
+            <div className="rounded-md border border-line bg-surface p-4">
               <label htmlFor="fa-name" className="mb-2 block text-[15px] font-semibold">Nama rekening</label>
               <input id="fa-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Contoh: BRI atau OVO" className="mb-3 min-h-[44px] w-full rounded-md border border-line px-3" />
               <div className="mb-3"><ChipGroup ariaLabel="Jenis rekening" items={[{ value: 'CASH', label: 'Uang tunai' }, { value: 'BANK', label: 'Rekening bank' }, { value: 'EWALLET', label: 'Dompet digital' }]} value={kind} onChange={setKind} /></div>

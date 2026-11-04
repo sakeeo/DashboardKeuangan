@@ -13,7 +13,7 @@ export function Header() {
       <div className="flex min-w-0 items-center gap-3">
         <button type="button" aria-label="Buka menu" onClick={() => useSidebar.getState().openDrawer()} className="grid h-9 w-9 place-items-center rounded-md border border-line lg:hidden"><Menu size={18} aria-hidden="true" /></button>
         {biz?.logoDataUrl
-          ? <img src={biz.logoDataUrl} alt="Logo usaha" className="h-9 w-9 rounded object-contain" />
+          ? <img src={biz.logoDataUrl} alt="Logo usaha" className="h-9 w-9 rounded-md object-contain" />
           : <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-primary font-headline text-sm font-bold text-on-primary">{(biz?.name ?? 'U').charAt(0).toUpperCase()}</span>}
         <b className="truncate font-headline text-base">{biz?.name ?? 'UMKM Finance'}</b>
       </div>

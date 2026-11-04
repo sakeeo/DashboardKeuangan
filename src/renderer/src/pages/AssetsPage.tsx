@@ -105,7 +105,7 @@ export function AssetsPage() {
   const budgetColumns: Column<BudgetRow>[] = [
     { key: 'name', header: 'Jenis biaya', sortable: true, width: '220px', sortValue: (b) => b.name, cell: (b) => b.name },
     { key: 'used', header: 'Pemakaian', cell: (b) => (
-      <span className="flex items-center gap-2"><span className="h-2 flex-1 overflow-hidden rounded bg-divider"><span className={`block h-full ${BAR[budgetColor(b.level)]}`} style={{ width: `${Math.min(100, b.percent)}%` }} /></span><span className="w-12 text-right text-xs">{b.percent}%</span></span>) },
+      <span className="flex items-center gap-2"><span className="h-2 flex-1 overflow-hidden rounded-md bg-divider"><span className={`block h-full ${BAR[budgetColor(b.level)]}`} style={{ width: `${Math.min(100, b.percent)}%` }} /></span><span className="w-12 text-right text-xs">{b.percent}%</span></span>) },
     { key: 'actual', header: 'Terpakai', sortable: true, align: 'right', width: '150px', sortValue: (b) => b.actual, cell: (b) => formatIDR(b.actual) },
     { key: 'budget', header: 'Batas', sortable: true, align: 'right', width: '150px', sortValue: (b) => b.budget, cell: (b) => formatIDR(b.budget) },
     { key: 'level', header: 'Status', width: '150px', cell: (b) => <StatusBadge tone={budgetColor(b.level)}>{budgetLabel(b.level)}</StatusBadge> }
@@ -129,11 +129,11 @@ export function AssetsPage() {
             <DataTable caption="Daftar aset" columns={assetColumns} rows={assets} rowKey={(a) => a.id} pageSize="fit"
               searchText={(a) => a.name} emptyText="Belum ada aset tetap." />
           </div>
-          <aside className="flex w-[340px] shrink-0 flex-col gap-3 overflow-hidden">
+          <aside className="flex w-[340px] shrink-0 flex-col gap-3 overflow-y-auto">
             <button type="button" className={btn} onClick={() => setAdding((v) => !v)}>Tambah aset</button>
             <button type="button" className={btn} onClick={runDepreciation}>Hitung penyusutan sampai bulan ini</button>
             {adding && (
-              <div className="space-y-3 rounded-xl border border-line bg-surface p-4">
+              <div className="space-y-3 rounded-md border border-line bg-surface p-4">
                 <div>
                   <label htmlFor="as-name" className="mb-1 block text-[15px] font-semibold">Nama aset</label>
                   <input id="as-name" value={name} onChange={(e) => setName(e.target.value)} className="min-h-[44px] w-full rounded-md border border-line px-3" />
@@ -181,7 +181,7 @@ export function AssetsPage() {
             <DataTable caption="Anggaran bulan ini" columns={budgetColumns} rows={budgets} rowKey={(b) => b.accountId} pageSize="fit"
               searchText={(b) => b.name} emptyText="Belum ada anggaran bulan ini." />
           </div>
-          <aside className="w-[340px] shrink-0 space-y-3 overflow-hidden rounded-xl border border-line bg-surface p-4">
+          <aside className="w-[340px] shrink-0 space-y-3 overflow-y-auto rounded-md border border-line bg-surface p-4">
             <p className="text-[15px] font-semibold">Batasi biaya bulan ini</p>
             <ChipGroup ariaLabel="Jenis biaya" items={expenseAccounts.map((a) => ({ value: a.id, label: a.name }))} value={budAcc} onChange={setBudAcc} />
             <CurrencyInput label="Batas biaya sebulan" value={budAmount} onChange={setBudAmount} />

@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { PageContainer } from '@renderer/components/layout/PageContainer';
 
 describe('PageContainer', () => {
-  it('fit: area isi overflow-hidden', () => {
+  it('fit: area isi tetap bisa di-scroll', () => {
     render(<PageContainer title="Uji" fit><p>isi</p></PageContainer>);
-    expect(screen.getByTestId('page-body').className).toContain('overflow-hidden');
+    expect(screen.getByTestId('page-body').className).toContain('overflow-y-auto');
   });
   it('tanpa fit: area isi overflow-y-auto', () => {
     render(<PageContainer title="Uji"><p>isi</p></PageContainer>);

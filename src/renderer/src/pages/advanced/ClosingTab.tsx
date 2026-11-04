@@ -44,7 +44,7 @@ export function ClosingTab() {
         <DataTable caption="Periode pembukuan" columns={columns} rows={periods} rowKey={(p) => p.id} pageSize="fit"
           defaultSort={{ key: 'period', dir: 'asc' }} emptyText="Belum ada periode untuk tahun ini." />
       </div>
-      <aside className="w-[320px] shrink-0 space-y-3 overflow-hidden rounded-xl border border-line bg-surface p-4">
+      <aside className="w-[320px] shrink-0 space-y-3 overflow-y-auto rounded-md border border-line bg-surface p-4">
         <div className="flex items-center gap-3">
           <label htmlFor="cl-year" className="font-semibold">Tahun</label>
           <input id="cl-year" type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} className="min-h-[40px] w-28 rounded-md border border-line bg-surface px-2" />

@@ -14,7 +14,7 @@ export function PageContainer({ title, subtitle, actions, header, fit = false, c
           {actions}
         </div>
       )}
-      <div data-testid="page-body" className={`min-h-0 flex-1 ${fit ? 'overflow-hidden max-lg:overflow-y-auto' : 'overflow-y-auto'}`}>{children}</div>
+      <div data-testid="page-body" className={`min-h-0 flex-1 overflow-y-auto`}>{children}</div>
     </main>
   );
 }

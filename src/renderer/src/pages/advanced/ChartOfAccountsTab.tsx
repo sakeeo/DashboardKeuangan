@@ -41,7 +41,7 @@ export function ChartOfAccountsTab() {
         <DataTable caption="Bagan akun" columns={columns} rows={rows} rowKey={(a) => a.id} pageSize="fit"
           searchText={(a) => `${a.code} ${a.name} ${a.type}`} defaultSort={{ key: 'code', dir: 'asc' }} emptyText="Belum ada akun." />
       </div>
-      <aside className="w-[320px] shrink-0 space-y-3 overflow-hidden rounded-xl border border-line bg-surface p-4">
+      <aside className="w-[320px] shrink-0 space-y-3 overflow-y-auto rounded-md border border-line bg-surface p-4">
         <p className="font-semibold">Tambah akun</p>
         <input aria-label="Kode akun" placeholder="Kode (4 digit)" value={code} onChange={(e) => setCode(e.target.value)} className={input} />
         <input aria-label="Nama akun" placeholder="Nama akun" value={name} onChange={(e) => setName(e.target.value)} className={input} />

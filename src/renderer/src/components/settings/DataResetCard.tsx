@@ -14,7 +14,7 @@ export function DataResetCard({ info }: { info: { version: number; tableCount: n
   }
 
   return (
-    <section aria-labelledby="sys-t" className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-5">
+    <section aria-labelledby="sys-t" className="flex items-center justify-between gap-4 rounded-md border border-line bg-surface p-5">
       <div>
         <h2 id="sys-t" className="text-lg">Info sistem</h2>
         {info && <p className="text-fg-subtle">Skema versi {info.version}, {info.tableCount} tabel</p>}

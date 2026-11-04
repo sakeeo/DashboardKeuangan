@@ -7,7 +7,7 @@ const TONES = {
 
 export function StatusBadge({ tone, children }: { tone: keyof typeof TONES; children: string }) {
   return (
-    <span className={`inline-block rounded-sm px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] ${TONES[tone]}`}>
+    <span className={`inline-block rounded-md px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] ${TONES[tone]}`}>
       {children}
     </span>
   );

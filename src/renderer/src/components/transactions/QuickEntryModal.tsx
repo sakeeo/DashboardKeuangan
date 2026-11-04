@@ -97,7 +97,7 @@ export function QuickEntryModal() {
             <div className="mt-1.5 text-[13px] text-fg-muted">
               Tanggal: {date === todayLocal() ? 'hari ini, ' : ''}{longDate(date)}{' '}
               <button type="button" className="font-semibold text-accent-fg underline" onClick={() => setEditDate((v) => !v)}>Ubah</button>
-              {editDate && <input type="date" aria-label="Tanggal" value={date} onChange={(e) => setDate(e.target.value)} className="ml-2 rounded border border-line px-2" />}
+              {editDate && <input type="date" aria-label="Tanggal" value={date} onChange={(e) => setDate(e.target.value)} className="ml-2 rounded-md border border-line px-2" />}
             </div>
           </div>
           {serverError && <p role="alert" className="text-status-error-fg">{serverError}</p>}

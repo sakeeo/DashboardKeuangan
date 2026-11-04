@@ -14,12 +14,12 @@ export function AttentionPanel({ items, budgetAlerts = [] }: { items: AttentionI
   const shownItems = items.slice(0, MAX);
   const shownBudget = budgetAlerts.slice(0, Math.max(0, MAX - shownItems.length));
   const rest = total - shownItems.length - shownBudget.length;
-  const row = 'flex h-[52px] items-center gap-3 rounded-lg border px-3.5';
+  const row = 'flex h-[52px] items-center gap-3 rounded-md border px-3.5';
   return (
-    <section aria-labelledby="todo-t" className="rounded-xl border border-line bg-surface p-5">
+    <section aria-labelledby="todo-t" className="rounded-md border border-line bg-surface p-5">
       <h2 id="todo-t" className="text-base">Perlu Diurus</h2>
       {total === 0 ? (
-        <p className="mt-2 rounded-lg bg-accent/10 px-3 py-3 text-sm text-fg-subtle"><b className="text-fg">Semua beres!</b> Tidak ada yang perlu ditindaklanjuti.</p>
+        <p className="mt-2 rounded-md bg-accent/10 px-3 py-3 text-sm text-fg-subtle"><b className="text-fg">Semua beres!</b> Tidak ada yang perlu ditindaklanjuti.</p>
       ) : (
         <div className="mt-2 space-y-2">
           {shownItems.map((i) => {

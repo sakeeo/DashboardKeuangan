@@ -27,7 +27,7 @@ export function SecuritySettings() {
 
   const input = 'min-h-[44px] w-72 rounded-md border border-line px-3 outline-none focus:border-fg';
   return (
-    <section aria-labelledby="sec-t" className="rounded-xl border border-line bg-surface p-5">
+    <section aria-labelledby="sec-t" className="rounded-md border border-line bg-surface p-5">
       <h2 id="sec-t" className="text-lg">Kunci aplikasi</h2>
       <p className="mb-4 text-sm text-fg-muted">{enabled ? 'Aplikasi meminta PIN setiap dibuka.' : 'Lindungi data usaha dengan PIN atau kata sandi (4–32 karakter).'}</p>
       <div className="space-y-3">

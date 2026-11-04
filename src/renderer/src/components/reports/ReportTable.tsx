@@ -52,7 +52,7 @@ function HierarchicalReport({ table }: { table: ExportTable }) {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <ReportHeader header={table.header} title={table.title} periodLabel={table.periodLabel} />
-      <div className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-line bg-surface">
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-md border border-line bg-surface">
         <table className="mx-auto w-full max-w-[860px] border-collapse text-sm">
           <caption className="sr-only">{table.title}</caption>
           <thead className="sticky top-0 z-10 bg-surface">

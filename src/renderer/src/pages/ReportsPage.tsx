@@ -76,8 +76,8 @@ export function ReportsPage() {
             <PeriodPicker onChange={setRange} />
             <div className="mb-4 flex flex-wrap items-center gap-3">
               {balanceNote && (balanceNote.ok
-                ? <span className="rounded-sm bg-status-success/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-success-fg">✓ Seimbang</span>
-                : <span role="alert" className="rounded-sm bg-status-error/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-error-fg">⚠ Tidak seimbang, selisih {formatIDR(balanceNote.diff)}</span>)}
+                ? <span className="rounded-md bg-status-success/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-success-fg">✓ Seimbang</span>
+                : <span role="alert" className="rounded-md bg-status-error/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-error-fg">⚠ Tidak seimbang, selisih {formatIDR(balanceNote.diff)}</span>)}
               <button type="button" className={btn} onClick={() => save('xlsx')}>Simpan Excel</button>
               <button type="button" className={btn} onClick={() => save('pdf')}>Simpan PDF</button>
             </div>

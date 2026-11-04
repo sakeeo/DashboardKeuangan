@@ -27,7 +27,7 @@ export function SettingsPage() {
     <PageContainer title="Pengaturan" subtitle="Profil usaha, tampilan, dan keamanan">
       {error && <p role="alert" className="mb-3 text-status-error-fg">{error}</p>}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section aria-labelledby="prof-t" className="rounded-xl border border-line bg-surface p-5">
+        <section aria-labelledby="prof-t" className="rounded-md border border-line bg-surface p-5">
           <h2 id="prof-t" className="mb-3 text-lg">Profil Usaha</h2>
           {profile && (
             <div className="space-y-4">

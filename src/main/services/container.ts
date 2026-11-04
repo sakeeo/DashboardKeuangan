@@ -5,6 +5,9 @@ import { LedgerService } from './accounting/ledger.service';
 import { PeriodService } from './accounting/period.service';
 import { ReversalService } from './accounting/reversal.service';
 import { AgingService } from './billing/aging.service';
+import { AssetService } from './asset.service';
+import { BudgetService } from './budget.service';
+import { EquityService } from './equity.service';
 import { BillService } from './bill.service';
 import { BusinessService } from './business.service';
 import { FinancialAccountService } from './financial-account.service';
@@ -32,7 +35,10 @@ export function createServices(db: Database.Database) {
     invoices: new InvoiceService(db, engine, reversal),
     bills: new BillService(db, engine, reversal),
     settlements: new SettlementService(db, engine, reversal),
-    aging: new AgingService(db)
+    aging: new AgingService(db),
+    equity: new EquityService(db, engine),
+    assets: new AssetService(db, engine),
+    budget: new BudgetService(db)
   };
 }
 export type Services = ReturnType<typeof createServices>;

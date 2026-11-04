@@ -5,6 +5,7 @@ import { openDatabase } from './database/connection';
 import { runMigrations } from './database/migrator';
 import { registerBilling } from './ipc/billing.ipc';
 import { registerCash } from './ipc/cash.ipc';
+import { registerEquityAssets } from './ipc/equity-assets.ipc';
 import { createRouter } from './ipc/router';
 import { registerSystem } from './ipc/system.ipc';
 import { createServices } from './services/container';
@@ -33,6 +34,7 @@ app.whenReady().then(() => {
   registerSystem(register, db);
   registerCash(register, services, db);
   registerBilling(register, services, db);
+  registerEquityAssets(register, services, db);
   createWindow();
 });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

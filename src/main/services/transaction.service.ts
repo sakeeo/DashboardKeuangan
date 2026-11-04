@@ -21,7 +21,7 @@ export interface TransactionFilter {
 const SORT_COLUMNS = { date: 't.transaction_date', amount: 't.total_amount', description: 't.description', number: 't.transaction_number' } as const;
 export interface TransactionListRow {
   id: string; number: string; type: string; date: IsoDate; description: string | null;
-  amount: number; status: string; accountLabel: string;
+  amount: number; status: string; accountLabel: string; categoryName: string | null;
 }
 
 export function buildJournalLines(
@@ -142,6 +142,8 @@ export class TransactionService {
     const total = this.db.prepare(`SELECT COUNT(*) FROM transactions t WHERE ${w}`).pluck().get(...params) as number;
     const rows = this.db.prepare(`SELECT t.* FROM transactions t WHERE ${w} ORDER BY ${order} LIMIT ? OFFSET ?`)
       .all(...params, f.limit ?? 50, f.offset ?? 0) as any[];
+    const catStmt = this.db.prepare(`SELECT a.name FROM journal_lines jl JOIN accounts a ON a.id = jl.account_id
+      WHERE jl.journal_entry_id = ? AND jl.account_id NOT IN (SELECT account_id FROM financial_accounts) ORDER BY jl.rowid LIMIT 1`);
     const labelStmt = this.db.prepare(`SELECT fa.name, jl.debit, jl.credit FROM journal_lines jl
       JOIN financial_accounts fa ON fa.account_id = jl.account_id WHERE jl.journal_entry_id = ? ORDER BY jl.rowid`);
     return {
@@ -152,7 +154,8 @@ export class TransactionService {
           ? `${names.find((n) => n.credit > 0)?.name ?? ''} → ${names.find((n) => n.debit > 0)?.name ?? ''}`
           : names[0]?.name ?? '';
         return { id: r.id, number: r.transaction_number, type: r.transaction_type, date: r.transaction_date,
-          description: r.description, amount: r.total_amount, status: r.status, accountLabel };
+          description: r.description, amount: r.total_amount, status: r.status, accountLabel,
+          categoryName: r.transaction_type === 'TRANSFER' ? null : (catStmt.pluck().get(r.journal_entry_id) as string | undefined) ?? null };
       })
     };
   }

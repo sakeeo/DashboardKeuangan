@@ -15,7 +15,7 @@ const summary = (over: Record<string, unknown> = {}) => ({
   income: 4_500_000, expense: 1_070_000, profit: 3_430_000, marginPct: 76, deltaPct: 72,
   receivables: { outstanding: 0, overdueCount: 0 }, payables: { outstanding: 0, overdueCount: 0 },
   attention: [{ kind: 'INVOICE_OVERDUE', docId: 'inv1', number: 'INV-1', partyName: 'CV Sejahtera Abadi', dueDate: '2026-10-30', outstanding: 2_800_000, daysOverdue: 5, daysUntilDue: 0 }],
-  recent: [], trend, budgetAlerts: [], ...over
+  recent: [], series: trend, budgetAlerts: [], ...over
 });
 
 let invoke: ReturnType<typeof vi.fn>;

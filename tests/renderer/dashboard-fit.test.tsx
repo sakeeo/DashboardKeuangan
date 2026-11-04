@@ -16,7 +16,7 @@ const summary = (a: number, r: number, c: number) => ({
   income: 4_500_000, expense: 1_070_000, profit: 3_430_000, marginPct: 76, deltaPct: 72,
   receivables: { outstanding: 0, overdueCount: 0 }, payables: { outstanding: 0, overdueCount: 0 },
   attention: Array.from({ length: a }, (_, i) => att(i + 1)), recent: Array.from({ length: r }, (_, i) => rec(i + 1)),
-  trend: [], budgetAlerts: []
+  series: [], budgetAlerts: []
 });
 
 function mount(s: ReturnType<typeof summary>) {
@@ -38,17 +38,20 @@ describe('Dashboard muat satu layar', () => {
     await screen.findByText('Pelanggan 2 belum bayar');
     expect(screen.queryByRole('button', { name: /lainnya/ })).toBeNull();
   });
-  it('8 catatan terbaru: 3 baris + +5 lainnya', async () => {
+  it('8 catatan terbaru: baris dibatasi tinggi, Lihat Semua membuka Uang Masuk & Keluar', async () => {
     mount(summary(0, 8, 1));
     expect(await screen.findByText('Catatan 3')).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByText('Catatan 4')).toBeNull());
-    await userEvent.click(screen.getByRole('button', { name: '+5 lainnya' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Lihat Semua' }));
     expect(useNav.getState().page).toBe('transactions');
   });
-  it('5 rekening: 3 tampil + +2 lagi', async () => {
-    mount(summary(0, 0, 5));
-    expect(await screen.findByText('Rekening 3')).toBeInTheDocument();
-    expect(screen.queryByText('Rekening 4')).toBeNull();
-    expect(screen.getByText('+2 lagi')).toBeInTheDocument();
+  it('saldo tampil terpisah dari untung; rugi memakai label Rugi Bersih', async () => {
+    mount({ ...summary(0, 0, 2), profit: -500_000, income: 100_000, expense: 600_000 } as ReturnType<typeof summary>);
+    expect(await screen.findByLabelText('Saldo Saat Ini')).toHaveTextContent(/5\.000/);
+    expect(screen.getByLabelText('Ringkasan untung')).toHaveTextContent('Rugi Bersih');
+  });
+  it('tanpa pengingat: empty state ringkas', async () => {
+    mount(summary(0, 0, 1));
+    expect(await screen.findByText(/Tidak ada yang perlu ditindaklanjuti/)).toBeInTheDocument();
   });
 });

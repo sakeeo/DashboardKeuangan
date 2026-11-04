@@ -54,7 +54,7 @@ test.beforeAll(async () => {
   await win.waitForLoadState('domcontentloaded');
   await seed();
   await win.reload(); await win.waitForLoadState('domcontentloaded');
-  await expect(win.getByText('Uang Anda Sekarang')).toBeVisible();
+  await expect(win.getByText('Saldo Saat Ini')).toBeVisible();
 });
 test.afterAll(async () => { await app?.close().catch(() => undefined); });
 
@@ -98,7 +98,7 @@ test('Laporan: tab datar tidak bergulir, tab berhierarki hanya bergulir di dalam
 test('warna latar berbeda antara tema terang dan gelap', async () => {
   const bg = async (t: string) => { await win.evaluate((x) => { document.documentElement.dataset.theme = x; }, t); return win.evaluate(() => getComputedStyle(document.body).backgroundColor); };
   expect(await bg('light')).toBe('rgb(248, 250, 252)');
-  expect(await bg('dark')).toBe('rgb(11, 17, 32)');
+  expect(await bg('dark')).toBe('rgb(11, 18, 32)');
 });
 
 test('pilihan tema Gelap tersimpan setelah aplikasi dibuka ulang', async () => {

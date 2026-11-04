@@ -27,7 +27,7 @@ test('onboarding → catat uang masuk → dashboard → cadangan → buka ulang'
   await win.getByRole('button', { name: 'Mulai pakai' }).click();
 
   // 2. Dashboard menampilkan uang awal
-  await expect(win.getByText('Uang Anda Sekarang')).toBeVisible();
+  await expect(win.getByText('Saldo Saat Ini')).toBeVisible();
   await expect(win.getByText(/Rp\s5\.000\.000/).first()).toBeVisible();
 
   // 3. Catat uang masuk
@@ -50,7 +50,7 @@ test('onboarding → catat uang masuk → dashboard → cadangan → buka ulang'
   app = await launch();
   win = await app.firstWindow();
   await win.waitForLoadState('domcontentloaded');
-  await expect(win.getByText('Uang Anda Sekarang')).toBeVisible();
+  await expect(win.getByText('Saldo Saat Ini')).toBeVisible();
   await expect(win.getByLabel('Ringkasan untung').getByText(/Rp\s750\.000/).first()).toBeVisible();
   await app.close();
 });

@@ -12,13 +12,13 @@
 }
 [data-theme='dark'] {
   color-scheme: dark;
-  --c-background: 11 17 32; --c-surface: 17 24 39; --c-surface-2: 30 41 59;
-  --c-line: 51 65 85; --c-divider: 30 41 59;
-  --c-fg: 241 245 249; --c-fg-muted: 148 163 184; --c-fg-subtle: 203 213 225;
+  --c-background: 11 18 32; --c-surface: 17 24 39; --c-surface-2: 31 41 55;
+  --c-line: 41 53 72; --c-divider: 31 41 55;
+  --c-fg: 249 250 251; --c-fg-muted: 148 163 184; --c-fg-subtle: 203 213 225;
   --c-primary: 241 245 249; --c-primary-hover: 226 232 240; --c-on-primary: 15 23 42;
   --c-hero: 30 41 59; --c-on-hero: 241 245 249;
   --c-accent: 16 185 129; --c-accent-hover: 52 211 153; --c-on-accent: 5 46 36; --c-accent-fg: 52 211 153;
-  --c-success: 34 197 94; --c-warning: 234 179 8; --c-error: 239 68 68; --c-info: 14 165 233;
-  --c-success-fg: 74 222 128; --c-warning-fg: 252 211 77; --c-error-fg: 252 165 165; --c-info-fg: 125 211 252;
+  --c-success: 34 197 94; --c-warning: 234 179 8; --c-error: 248 113 113; --c-info: 14 165 233;
+  --c-success-fg: 74 222 128; --c-warning-fg: 252 211 77; --c-error-fg: 248 113 113; --c-info-fg: 125 211 252;
   --c-scrim: 0 0 0;
 }

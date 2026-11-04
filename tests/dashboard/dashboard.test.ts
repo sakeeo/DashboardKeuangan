@@ -30,11 +30,20 @@ describe('DashboardService.getSummary', () => {
     expect(r.cash.total).toBe(3_000_000 + 4_500_000 - 1_000_000 - 750_000 - 320_000);
     expect(r.cash.accounts.map((a) => a.name)).toEqual(expect.arrayContaining(['Kas Toko', 'BCA', 'GoPay']));
   });
-  it('tren 6 bulan: Jun–Nov, bulan kosong bernilai 0', () => {
-    const { ctx, s } = setup(); const t = s.dashboard.getSummary(ctx, 'bulan', TODAY).trend;
-    expect(t.map((x) => x.month)).toEqual(['2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11']);
-    expect(t.map((x) => x.income)).toEqual([0, 0, 0, 0, 3_000_000, 4_500_000]);
-    expect(t[4].expense).toBe(1_000_000);
+  it('grafik bulan ini: satu titik per hari, angka harian sesuai transaksi', () => {
+    const { ctx, s } = setup(); const t = s.dashboard.getSummary(ctx, 'bulan', TODAY).series;
+    expect(t).toHaveLength(30);
+    expect(t[0].key).toBe('2026-11-01'); expect(t[2].expense).toBe(750_000); expect(t[3].income).toBe(4_500_000);
+    expect(t.find((x) => x.key === '2026-11-04')!.income).toBe(4_500_000);
+  });
+  it('grafik tahun ini: 12 bulan, bulan kosong bernilai 0', () => {
+    const { ctx, s } = setup(); const t = s.dashboard.getSummary(ctx, 'tahun', TODAY).series;
+    expect(t.map((x) => x.label)).toEqual(['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']);
+    expect(t[9]).toMatchObject({ income: 3_000_000, expense: 1_000_000 }); expect(t[10].income).toBe(4_500_000); expect(t[0].income).toBe(0);
+  });
+  it('grafik hari ini: 7 hari terakhir berakhir hari ini', () => {
+    const { ctx, s } = setup(); const t = s.dashboard.getSummary(ctx, 'hari', TODAY).series;
+    expect(t.map((x) => x.key)).toEqual(['2026-10-29', '2026-10-30', '2026-10-31', '2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04']);
   });
   it('transaksi terbaru: 5 baris POSTED, yang dibatalkan tidak ikut dan angka kembali net nol', () => {
     const { db, ctx, fa, s } = setup();

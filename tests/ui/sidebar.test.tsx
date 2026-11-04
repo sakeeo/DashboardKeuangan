@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Sidebar } from '@renderer/components/layout/Sidebar';
+import { SidebarNavigation as Sidebar } from '@renderer/components/layout/SidebarNavigation';
 import { defaultCollapsed, useSidebar } from '@renderer/stores/sidebar';
 
 beforeEach(() => {

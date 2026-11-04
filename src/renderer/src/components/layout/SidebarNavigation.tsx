@@ -11,9 +11,11 @@ const ICONS: Record<PageId, LucideIcon> = {
   assets: Package, reports: BarChart3, backup: HardDrive, settings: Settings
 };
 
-export function Sidebar() {
+export function SidebarNavigation({ variant = 'static' }: { variant?: 'static' | 'drawer' }) {
   const { page, setPage } = useNav();
-  const { collapsed, toggle } = useSidebar();
+  const { collapsed: storedCollapsed, toggle, closeDrawer } = useSidebar();
+  const drawer = variant === 'drawer';
+  const collapsed = drawer ? false : storedCollapsed;
   const [status, setStatus] = useState(backupStatus(null, new Date()));
   const [lockEnabled, setLockEnabled] = useState(false);
 
@@ -28,7 +30,7 @@ export function Sidebar() {
   const statusTitle = status.tone === 'warn' ? 'Perlu dicadangkan' : status.tone === 'ok' ? 'Data aman' : 'Belum dicadangkan';
   const statusColor = status.tone === 'warn' ? 'bg-status-warning/15 text-status-warning-fg' : status.tone === 'ok' ? 'bg-accent/10 text-fg-subtle' : 'bg-background text-fg-subtle';
   return (
-    <aside className={`flex shrink-0 flex-col border-r border-line bg-surface ${collapsed ? 'w-16' : 'w-[248px]'}`}>
+    <aside className={`flex shrink-0 flex-col border-r border-line bg-surface ${collapsed ? 'w-16' : 'w-[220px]'}`}>
       <div className={`flex items-center gap-3 pb-3 pt-4 ${collapsed ? 'justify-center px-2' : 'px-5'}`}>
         <div className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-primary text-on-primary" aria-hidden="true"><DollarSign size={22} /></div>
         {!collapsed && (
@@ -43,8 +45,8 @@ export function Sidebar() {
           const Icon = ICONS[item.id];
           const active = page === item.id;
           return (
-            <button key={item.id} type="button" onClick={() => setPage(item.id)} aria-current={active ? 'page' : undefined} aria-label={item.label} title={item.label}
-              className={`mb-1 flex min-h-[44px] w-full items-center rounded-md text-left text-[15px] font-medium transition-colors ${collapsed ? 'justify-center' : 'gap-3 px-3.5'} ${
+            <button key={item.id} type="button" onClick={() => { setPage(item.id); if (drawer) closeDrawer(); }} aria-current={active ? 'page' : undefined} aria-label={item.label} title={item.label}
+              className={`mb-0.5 flex min-h-[40px] w-full items-center rounded-md text-left text-[15px] font-medium transition-colors ${collapsed ? 'justify-center' : 'gap-3 px-3'} ${
                 active ? 'bg-primary text-on-primary' : 'text-fg-subtle hover:bg-background hover:text-fg'}`}>
               <Icon size={20} aria-hidden="true" />
               {!collapsed && item.label}
@@ -66,10 +68,10 @@ export function Sidebar() {
           <Lock size={16} aria-hidden="true" />{!collapsed && 'Kunci aplikasi'}
         </button>
       )}
-      <button type="button" onClick={toggle} aria-label={collapsed ? 'Perluas menu' : 'Ciutkan menu'} title={collapsed ? 'Perluas menu' : 'Ciutkan menu'}
+      {!drawer && <button type="button" onClick={toggle} aria-label={collapsed ? 'Perluas menu' : 'Ciutkan menu'} title={collapsed ? 'Perluas menu' : 'Ciutkan menu'}
         className={`mb-3 flex min-h-[40px] items-center rounded-md text-sm text-fg-muted hover:bg-background hover:text-fg ${collapsed ? 'mx-2 justify-center' : 'mx-3 gap-2 px-3.5'}`}>
         {collapsed ? <ChevronsRight size={18} aria-hidden="true" /> : <><ChevronsLeft size={18} aria-hidden="true" />Ciutkan menu</>}
-      </button>
+      </button>}
     </aside>
   );
 }

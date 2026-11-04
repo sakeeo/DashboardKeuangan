@@ -16,7 +16,8 @@ export interface DashboardSummary {
   income: number; expense: number; profit: number; marginPct: number; deltaPct: number | null;
   receivables: { outstanding: number; overdueCount: number }; payables: { outstanding: number; overdueCount: number };
   attention: AttentionItem[]; recent: TransactionListRow[];
-  trend: { month: string; income: number; expense: number }[]; budgetAlerts: BudgetRow[];
+  /** Deret grafik menurut periode aktif: harian (hari/minggu/bulan) atau bulanan (tahun). */
+  series: { key: string; label: string; income: number; expense: number }[]; budgetAlerts: BudgetRow[];
 }
 
 interface Deps { financial: FinancialAccountService; aging: AgingService; transactions: TransactionService; budget: BudgetService }
@@ -25,6 +26,13 @@ const shiftMonth = (key: string, delta: number): string => {
   const [y, m] = key.split('-').map(Number);
   const idx = y * 12 + (m - 1) + delta;
   return `${Math.floor(idx / 12)}-${String((idx % 12) + 1).padStart(2, '0')}`;
+};
+
+const DAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const addDays = (d: IsoDate, n: number): IsoDate => {
+  const t = new Date(`${d}T00:00:00Z`); t.setUTCDate(t.getUTCDate() + n);
+  return t.toISOString().slice(0, 10);
 };
 
 export class DashboardService {
@@ -37,6 +45,27 @@ export class DashboardService {
       else if (m.type === 'EXPENSE') expense += m.debit - m.credit;
     }
     return { income, expense };
+  }
+
+  private series(businessId: string, preset: DashboardPreset, range: { from: IsoDate; to: IsoDate }, today: IsoDate): DashboardSummary['series'] {
+    if (preset === 'tahun') {
+      const out: DashboardSummary['series'] = [];
+      let key = range.from.slice(0, 7);
+      while (key <= range.to.slice(0, 7)) {
+        const r = monthRange(key);
+        out.push({ key, label: MONTHS_SHORT[Number(key.slice(5, 7)) - 1], ...this.totals(businessId, r.start, r.end) });
+        key = shiftMonth(key, 1);
+      }
+      return out;
+    }
+    const from = preset === 'hari' ? addDays(today, -6) : range.from;
+    const to = preset === 'hari' ? today : range.to;
+    const out: DashboardSummary['series'] = [];
+    for (let d = from; d <= to; d = addDays(d, 1)) {
+      const label = preset === 'bulan' ? String(Number(d.slice(8))) : `${DAYS[new Date(`${d}T00:00:00Z`).getUTCDay()]} ${Number(d.slice(8))}`;
+      out.push({ key: d, label, ...this.totals(businessId, d, d) });
+    }
+    return out;
   }
 
   private open(ctx: Ctx, table: 'invoices' | 'bills', today: IsoDate): { outstanding: number; overdueCount: number } {
@@ -56,11 +85,6 @@ export class DashboardService {
     const accounts = this.deps.financial.list(ctx).map((a) => ({ id: a.id, name: a.name, kind: a.kind, balance: a.balance }));
 
     const thisMonth = today.slice(0, 7);
-    const trend = [5, 4, 3, 2, 1, 0].map((back) => {
-      const month = shiftMonth(thisMonth, -back);
-      const r = monthRange(month);
-      return { month, ...this.totals(ctx.businessId, r.start, r.end) };
-    });
 
     return {
       preset, range,
@@ -70,8 +94,8 @@ export class DashboardService {
       deltaPct: prevProfit > 0 ? Math.round(((profit - prevProfit) * 100) / prevProfit) : null,
       receivables: this.open(ctx, 'invoices', today), payables: this.open(ctx, 'bills', today),
       attention: this.deps.aging.listAttention(ctx, today).slice(0, 5),
-      recent: this.deps.transactions.list(ctx, { status: 'POSTED', limit: 5 }).rows,
-      trend,
+      recent: this.deps.transactions.list(ctx, { status: 'POSTED', limit: 7 }).rows,
+      series: this.series(ctx.businessId, preset, range, today),
       budgetAlerts: this.deps.budget.getBudgetVsActual(ctx, thisMonth).filter((b) => b.level !== 'OK').slice(0, 3)
     };
   }

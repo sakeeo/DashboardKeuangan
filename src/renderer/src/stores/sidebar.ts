@@ -12,8 +12,11 @@ function initial(): boolean {
   return defaultCollapsed(typeof window !== 'undefined' ? window.innerWidth : 1920);
 }
 
-export const useSidebar = create<{ collapsed: boolean; toggle: () => void }>((set, get) => ({
+export const useSidebar = create<{ collapsed: boolean; toggle: () => void; drawerOpen: boolean; openDrawer: () => void; closeDrawer: () => void }>((set, get) => ({
   collapsed: initial(),
+  drawerOpen: false,
+  openDrawer: () => set({ drawerOpen: true }),
+  closeDrawer: () => set({ drawerOpen: false }),
   toggle: () => {
     const next = !get().collapsed;
     localStorage.setItem(KEY, next ? 'collapsed' : 'expanded');

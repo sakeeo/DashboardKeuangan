@@ -1,15 +1,17 @@
 import type { ReactNode } from 'react';
 
-interface Props { title: string; actions?: ReactNode; fit?: boolean; children?: ReactNode }
+interface Props { title: string; actions?: ReactNode; /** Menggantikan baris judul bawaan (mis. header dashboard). */ header?: ReactNode; fit?: boolean; children?: ReactNode }
 
-export function PageContainer({ title, actions, fit = false, children }: Props) {
+export function PageContainer({ title, actions, header, fit = false, children }: Props) {
   return (
-    <main className="flex min-h-0 flex-1 flex-col px-8 pb-6 pt-5">
-      <div className="mb-4 flex shrink-0 items-center justify-between gap-4">
-        <h1 className="text-2xl tracking-tight">{title}</h1>
-        {actions}
-      </div>
-      <div data-testid="page-body" className={`min-h-0 flex-1 ${fit ? 'overflow-hidden' : 'overflow-y-auto'}`}>{children}</div>
+    <main className="flex min-h-0 flex-1 flex-col px-4 pb-5 pt-4 lg:px-7 lg:pb-6 lg:pt-5">
+      {header ?? (
+        <div className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3">
+          <h1 className="text-2xl tracking-tight">{title}</h1>
+          {actions}
+        </div>
+      )}
+      <div data-testid="page-body" className={`min-h-0 flex-1 ${fit ? 'overflow-hidden max-lg:overflow-y-auto' : 'overflow-y-auto'}`}>{children}</div>
     </main>
   );
 }

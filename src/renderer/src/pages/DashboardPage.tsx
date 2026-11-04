@@ -38,10 +38,10 @@ export function DashboardPage() {
         </div>
         <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           <button type="button" onClick={() => openQuickEntry('in')} className={`${big} bg-sage text-white hover:bg-sage-dark`}>
-            <span aria-hidden="true">↑</span><span>Catat Uang Masuk<small className="block text-[13px] font-normal opacity-85">Penjualan, pembayaran dari pelanggan</small></span>
+            <span aria-hidden="true">↑</span><span>Catat Uang Masuk <kbd className="ml-1 rounded bg-white/20 px-1.5 text-xs">F2</kbd><small className="block text-[13px] font-normal opacity-85">Penjualan, pembayaran dari pelanggan</small></span>
           </button>
           <button type="button" onClick={() => openQuickEntry('out')} className={`${big} border border-slate-border bg-surface hover:border-navy`}>
-            <span aria-hidden="true">↓</span><span>Catat Uang Keluar<small className="block text-[13px] font-normal text-slate-secondary">Belanja stok, listrik, gaji, dll.</small></span>
+            <span aria-hidden="true">↓</span><span>Catat Uang Keluar <kbd className="ml-1 rounded bg-slate-divider px-1.5 text-xs">F3</kbd><small className="block text-[13px] font-normal text-slate-secondary">Belanja stok, listrik, gaji, dll.</small></span>
           </button>
         </div>
         {error && <p role="alert" className="mb-4 text-status-error">{error}</p>}

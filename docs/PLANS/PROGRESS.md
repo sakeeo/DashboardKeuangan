@@ -63,7 +63,7 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 
 ## T7 Dashboard
 - [x] T7.1 DashboardService — 05cf4c5 — vitest tests/dashboard + tests/perf (10.000 jurnal < 500 ms, migrasi 004) — lulus
-- [ ] T7.2 UI Dashboard
+- [x] T7.2 UI Dashboard — a641691 — vitest tests/renderer (12 berkas, 35 tes) termasuk dashboard-copy, dashboard-page, app-shell — lulus
 - [ ] T7.3 Navigasi + guard istilah
 - [ ] Gate T7
 

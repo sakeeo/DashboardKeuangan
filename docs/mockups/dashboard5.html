@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KasFlow — Mockup Dashboard v5</title>
+<style>
+  :root{
+    --bg:255 249 232; --surface:255 253 246; --surface2:255 241 207; --line:237 218 160; --divider:250 236 196;
+    --fg:52 36 14; --muted:110 84 40; --primary:255 147 62; --on-primary:52 30 6; --yellow:255 203 86;
+    --blue:115 165 202; --blue-dark:38 92 135; --green:22 130 70; --red:185 28 28; --amber:133 77 14;
+    --side:30 41 59; --side-fg:226 232 240;
+  }
+  [data-theme=dark]{
+    --bg:30 23 14; --surface:42 33 21; --surface2:58 46 29; --line:82 66 42; --divider:58 46 29;
+    --fg:255 244 220; --muted:207 190 150; --on-primary:40 22 4; --green:74 222 128; --red:248 113 113; --amber:255 203 86; --blue-dark:150 190 220;
+    --side:20 15 8;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"DM Sans",system-ui,Segoe UI,sans-serif;background:rgb(var(--bg));color:rgb(var(--fg));font-size:14px;display:flex;min-height:100vh}
+  h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+  .num{font-variant-numeric:tabular-nums;font-weight:700}
+  /* sidebar */
+  aside{width:236px;background:rgb(var(--side));color:rgb(var(--side-fg));padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+  .brand{display:flex;gap:10px;align-items:center;padding:0 8px 16px}
+  .logo{width:38px;height:38px;border-radius:12px;background:rgb(var(--primary));color:rgb(var(--on-primary));display:grid;place-items:center;font-weight:800;font-size:18px}
+  .brand b{font-size:18px;display:block;line-height:1.1}.brand small{font-size:11px;opacity:.7;line-height:1.2;display:block}
+  nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;color:inherit;text-decoration:none;font-weight:500;opacity:.85;margin-bottom:4px}
+  nav a.on{background:rgb(var(--primary));color:rgb(var(--on-primary));opacity:1;font-weight:700}
+  nav a:hover:not(.on){background:rgb(255 255 255/.08)}
+  .backup{margin-top:auto;background:rgb(255 255 255/.07);border-radius:12px;padding:12px;font-size:12px}
+  .credit{font-size:11px;opacity:.6;padding:10px 8px 0}
+  /* main */
+  main{flex:1;min-width:0;padding:22px 28px 28px;display:flex;flex-direction:column;gap:16px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .top h1{font-size:22px}.top p{color:rgb(var(--muted));font-size:13px}
+  .btn{border:1px solid rgb(var(--line));background:rgb(var(--surface));color:inherit;border-radius:12px;padding:10px 14px;font:600 13px inherit;cursor:pointer}
+  .btn.p{background:rgb(var(--primary));border-color:transparent;color:rgb(var(--on-primary))}
+  .seg{display:inline-flex;background:rgb(var(--surface));border:1px solid rgb(var(--line));border-radius:12px;padding:4px}
+  .seg span{padding:7px 12px;border-radius:9px;font-weight:600;font-size:13px;color:rgb(var(--muted))}.seg .on{background:rgb(var(--blue));color:#10263a}
+  .card{background:rgb(var(--surface));border:1px solid rgb(var(--line));border-radius:16px;padding:20px}
+  .card h2{font-size:16px;margin-bottom:2px}.sub{color:rgb(var(--muted));font-size:12.5px;margin-bottom:14px}
+  /* hero */
+  .hero{border-radius:20px;padding:26px;color:#fff;background:linear-gradient(120deg,#255f8c 0%,#4a88b8 55%,#73a5ca 100%);position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgb(255 203 86/.25)}
+  .hero h2{font-size:26px;color:#fff;position:relative}.hero p{opacity:.9;position:relative;margin:2px 0 18px}
+  .chip{position:absolute;right:22px;top:20px;background:rgb(255 255 255/.18);padding:6px 12px;border-radius:99px;font-size:12px;z-index:1}
+  .glass{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;z-index:1}
+  .glass div{background:rgb(255 255 255/.15);border:1px solid rgb(255 255 255/.25);border-radius:14px;padding:14px;backdrop-filter:blur(4px)}
+  .glass small{opacity:.85;font-size:12px;display:block}.glass b{font-size:20px;display:block;margin-top:4px}
+  /* kpi */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .kpi small{color:rgb(var(--muted));font-weight:500;font-size:12.5px}.kpi .v{font-size:26px;margin:6px 0 10px}
+  .badge{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:rgb(var(--green)/.15);color:rgb(var(--green))}.badge.r{background:rgb(var(--red)/.14);color:rgb(var(--red))}
+  .kpi header{display:flex;justify-content:space-between;align-items:center}
+  .bar{height:7px;border-radius:9px;background:rgb(var(--divider));overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:rgb(var(--blue))}
+  .bar.o i{background:rgb(var(--primary))}.bar.y i{background:rgb(var(--yellow))}
+  .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgb(var(--surface2));font-size:16px}
+  .row{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+  .rev{display:grid;gap:14px}.rev .l{display:flex;justify-content:space-between;margin-bottom:6px;font-weight:600}.rev .l span{color:rgb(var(--muted));font-weight:500}
+  .rev .bar{height:30px;border-radius:10px}.rev .bar i{display:flex;align-items:center;padding-left:12px;color:#fff;font-weight:700;font-size:12px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  .tiles div{background:rgb(var(--surface2)/.6);border-radius:14px;padding:14px;text-align:center}.tiles b{font-size:17px;display:block}.tiles small{color:rgb(var(--muted));font-size:12px}
+  .feed{display:grid;gap:14px}.feed li{list-style:none;display:flex;gap:12px}.dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}
+  .feed b{display:block;font-size:13.5px}.feed small{color:rgb(var(--muted))}
+  .qa{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.qa a{border-radius:14px;padding:16px;color:#fff;text-decoration:none;font-weight:700;display:grid;gap:6px}
+  .qa small{font-weight:500;opacity:.9}
+  .list li{list-style:none;display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgb(var(--divider))}.list li:first-child{border-top:0}
+  .rank{width:30px;height:30px;border-radius:10px;background:rgb(var(--primary));color:rgb(var(--on-primary));display:grid;place-items:center;font-weight:800}
+  .list b{display:block}.list small{color:rgb(var(--muted))}.list .amt{margin-left:auto;text-align:right}
+  .pend{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pend .card{border-left:5px solid}
+  .pend .btn{margin-top:12px}
+  footer{text-align:center;color:rgb(var(--muted));font-size:12px;padding-top:4px}
+  @media(max-width:1100px){.grid4,.glass,.tiles{grid-template-columns:repeat(2,1fr)}.row,.pend{grid-template-columns:1fr}aside{display:none}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><div class="logo">K</div><div><b>KasFlow</b><small>Kendalikan Arus Keuangan Usaha.</small></div></div>
+  <nav>
+    <a class="on" href="#">🏠 Beranda</a><a href="#">⇄ Uang Masuk &amp; Keluar</a><a href="#">🧾 Tagihan</a><a href="#">👛 Kas &amp; Rekening</a>
+    <a href="#">📦 Aset &amp; Anggaran</a><a href="#">📊 Laporan</a><a href="#">💾 Cadangan Data</a><a href="#">⚙ Pengaturan</a>
+  </nav>
+  <div class="backup"><b>Data aman</b><br>Cadangan terakhir hari ini 08.15</div>
+  <div class="credit">by Kerabat Koding</div>
+</aside>
+
+<main>
+  <div class="top">
+    <div><h1>Beranda</h1><p>Pantau kondisi keuangan usaha Anda secara menyeluruh.</p></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="seg"><span>Hari ini</span><span>Minggu ini</span><span class="on">Bulan ini</span><span>Tahun ini</span></div>
+      <button class="btn p">↑ Catat Uang Masuk</button><button class="btn">↓ Catat Uang Keluar</button>
+      <button class="btn" onclick="const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark'">◐ Tema</button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <span class="chip">Rabu, 4 November 2026</span>
+    <h2>Selamat siang, Toko Berkah Sejahtera</h2>
+    <p>Usaha Anda sehat: dari setiap Rp 100 yang masuk, Rp 93 jadi untung bulan ini.</p>
+    <div class="glass">
+      <div><small>Saldo Saat Ini</small><b class="num">Rp 82.450.000</b></div>
+      <div><small>Uang Masuk</small><b class="num">Rp 24.380.000</b></div>
+      <div><small>Uang Keluar</small><b class="num">Rp 11.920.000</b></div>
+      <div><small>Untung Bersih</small><b class="num">Rp 12.460.000</b></div>
+    </div>
+  </section>
+
+  <section class="grid4">
+    <div class="card kpi"><header><small>Jumlah Transaksi</small><span class="ico">⇄</span></header><div class="v num">248</div><div class="bar"><i style="width:72%"></i></div><p class="sub" style="margin:8px 0 0"><span class="badge">▲ 12%</span> dari bulan lalu</p></div>
+    <div class="card kpi"><header><small>Pelanggan Aktif</small><span class="ico">👥</span></header><div class="v num">18</div><div class="bar o"><i style="width:55%"></i></div><p class="sub" style="margin:8px 0 0"><span class="badge">▲ 3</span> pelanggan baru</p></div>
+    <div class="card kpi"><header><small>Tagihan Belum Lunas</small><span class="ico">🧾</span></header><div class="v num">Rp 9,4 jt</div><div class="bar y"><i style="width:38%"></i></div><p class="sub" style="margin:8px 0 0"><span class="badge r">2 terlambat</span> perlu ditagih</p></div>
+    <div class="card kpi"><header><small>Margin Untung</small><span class="ico">%</span></header><div class="v num">93%</div><div class="bar"><i style="width:93%"></i></div><p class="sub" style="margin:8px 0 0"><span class="badge">▲ 4 poin</span> membaik</p></div>
+  </section>
+
+  <section class="row">
+    <div class="card">
+      <h2>Analisis Pemasukan</h2><p class="sub">Pemasukan bulan ini menurut kategori</p>
+      <div class="rev">
+        <div><div class="l">Penjualan Barang <span>Rp 19.100.000 · 78%</span></div><div class="bar"><i style="width:78%;background:linear-gradient(90deg,#255f8c,#73a5ca)">78%</i></div></div>
+        <div><div class="l">Jasa / Layanan <span>Rp 3.900.000 · 16%</span></div><div class="bar"><i style="width:16%;background:linear-gradient(90deg,#f07d1e,#ff933e)">16%</i></div></div>
+        <div><div class="l">Pemasukan Lain <span>Rp 1.380.000 · 6%</span></div><div class="bar"><i style="width:6%;background:#e0a92a;color:#3a2a08"> </i></div></div>
+      </div>
+      <div class="tiles">
+        <div><b class="num">Rp 812 rb</b><small>Rata-rata harian</small></div>
+        <div><b class="num" style="color:rgb(var(--green))">+18,5%</b><small>Pertumbuhan</small></div>
+        <div><b class="num">Rp 3,2 jt</b><small>Transaksi terbesar</small></div>
+        <div><b class="num">34 hari</b><small>Kas bertahan</small></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Aktivitas Terbaru</h2><p class="sub">Catatan dan pembayaran terkini</p>
+      <ul class="feed">
+        <li><span class="dot" style="background:rgb(var(--green))"></span><div><b>Penjualan grosir · +Rp 1.225.000</b><small>Kas Toko · 5 menit lalu</small></div></li>
+        <li><span class="dot" style="background:rgb(var(--blue))"></span><div><b>Bu Ani Catering membayar cicilan</b><small>BCA · Rp 1.200.000 · 1 jam lalu</small></div></li>
+        <li><span class="dot" style="background:rgb(var(--red))"></span><div><b>Listrik, air &amp; internet · −Rp 842.000</b><small>Kas Toko · kemarin</small></div></li>
+        <li><span class="dot" style="background:rgb(var(--primary))"></span><div><b>Setor kas toko ke bank</b><small>Kas Toko → BCA · Rp 2.000.000</small></div></li>
+        <li><span class="dot" style="background:rgb(var(--yellow))"></span><div><b>Cadangan otomatis berhasil</b><small>Hari ini 08.15</small></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <h2>Aksi Cepat</h2><p class="sub">Pekerjaan yang paling sering dilakukan</p>
+      <div class="qa">
+        <a href="#" style="background:linear-gradient(135deg,#d96a0f,#ff933e)">↑ Catat Uang Masuk<small>Tekan F2</small></a>
+        <a href="#" style="background:linear-gradient(135deg,#255f8c,#4a88b8)">↓ Catat Uang Keluar<small>Tekan F3</small></a>
+        <a href="#" style="background:linear-gradient(135deg,#5d7f3a,#8fb060)">🧾 Tambah Tagihan<small>Pelanggan atau pemasok</small></a>
+        <a href="#" style="background:linear-gradient(135deg,#6b4ea0,#9a7fd0)">📊 Lihat Laporan<small>Untung rugi &amp; neraca</small></a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Pelanggan Teratas</h2><p class="sub">Berdasarkan nilai pembelian bulan ini</p>
+      <ul class="list">
+        <li><span class="rank">1</span><div><b>CV Sejahtera Abadi</b><small>6 pesanan</small></div><div class="amt"><b class="num">Rp 7.250.000</b><small>▲ 14%</small></div></li>
+        <li><span class="rank">2</span><div><b>Bu Ani Catering</b><small>4 pesanan</small></div><div class="amt"><b class="num">Rp 5.600.000</b><small>▲ 9%</small></div></li>
+        <li><span class="rank">3</span><div><b>PT Maju Bersama</b><small>2 pesanan</small></div><div class="amt"><b class="num">Rp 3.300.000</b><small>▼ 3%</small></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Perlu Ditindaklanjuti</h2><p class="sub">Urut dari yang paling mendesak</p>
+    <div class="pend">
+      <div class="card" style="border-left-color:rgb(var(--red))"><b>Tagihan terlambat</b><p class="sub" style="margin:4px 0 0">CV Sejahtera Abadi · terlambat 10 hari</p><b class="num" style="font-size:20px">Rp 2.800.000</b><br><button class="btn p">Tandai Lunas</button></div>
+      <div class="card" style="border-left-color:rgb(var(--primary))"><b>Jatuh tempo 3 hari lagi</b><p class="sub" style="margin:4px 0 0">Toko Grosir Makmur · BIL-202610-0001</p><b class="num" style="font-size:20px">Rp 900.000</b><br><button class="btn">Bayar Sekarang</button></div>
+      <div class="card" style="border-left-color:rgb(var(--blue))"><b>Anggaran hampir habis</b><p class="sub" style="margin:4px 0 0">Promosi · terpakai 86% dari batas</p><div class="bar o" style="margin-top:10px"><i style="width:86%"></i></div><br><button class="btn">Lihat Anggaran</button></div>
+    </div>
+  </section>
+
+  <footer>KasFlow · Kendalikan Arus Keuangan Usaha. · by Kerabat Koding</footer>
+</main>
+</body>
+</html>

@@ -69,9 +69,9 @@ export function SidebarNavigation({ variant = 'static' }: { variant?: 'static' |
           <Lock size={16} aria-hidden="true" />{!collapsed && 'Kunci aplikasi'}
         </button>
       )}
-      {!drawer && <button type="button" onClick={toggle} aria-label={collapsed ? 'Perluas menu' : 'Ciutkan menu'} title={collapsed ? 'Perluas menu' : 'Ciutkan menu'}
+      {!drawer && <button type="button" onClick={toggle} aria-label={collapsed ? 'Perluas menu' : 'Kecilkan menu'} title={collapsed ? 'Perluas menu' : 'Kecilkan menu'}
         className={`mb-3 flex min-h-[40px] items-center rounded-md text-sm text-fg-muted hover:bg-background hover:text-fg ${collapsed ? 'mx-2 justify-center' : 'mx-3 gap-2 px-3.5'}`}>
-        {collapsed ? <ChevronsRight size={18} aria-hidden="true" /> : <><ChevronsLeft size={18} aria-hidden="true" />Ciutkan menu</>}
+        {collapsed ? <ChevronsRight size={18} aria-hidden="true" /> : <><ChevronsLeft size={18} aria-hidden="true" />Kecilkan menu</>}
       </button>}
       {!collapsed && <p className="px-5 pb-3 text-[11px] text-fg-muted">{CREDIT}</p>}
     </aside>

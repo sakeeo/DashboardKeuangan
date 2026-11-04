@@ -13,12 +13,12 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 
 ## T2 Mesin Akuntansi
 - [x] T2.1 AccountService — 9f6b9f9 — vitest tests/accounting/account.service.test.ts — 6 lulus
-- [ ] T2.2 PeriodService
-- [ ] T2.3 AccountingEngine
-- [ ] T2.4 LedgerService
-- [ ] T2.5 ReversalService
-- [ ] T2.6 Suite invarian
-- [ ] Gate T2
+- [x] T2.2 PeriodService — 4068f0c — vitest tests/accounting/period.service.test.ts — 3 lulus
+- [x] T2.3 AccountingEngine — 4068f0c (satu commit dengan T2.2) — vitest tests/accounting/engine.test.ts — 8 lulus
+- [x] T2.4 LedgerService — 66174d5 — vitest tests/accounting/ledger.service.test.ts — 6 lulus
+- [x] T2.5 ReversalService — 66174d5 — vitest tests/accounting/reversal.service.test.ts — 5 lulus
+- [x] T2.6 Suite invarian — 66174d5 — vitest tests/accounting/invariants.test.ts — 1 lulus
+- [x] Gate T2 — vitest tests/accounting --coverage 29 tes lulus, cakupan baris 96,21% (>=95), typecheck bersih
 
 ## T3 Kas & Transaksi
 - [ ] T3.1 FinancialAccountService

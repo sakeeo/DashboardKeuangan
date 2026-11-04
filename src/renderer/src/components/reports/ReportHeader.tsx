@@ -5,7 +5,7 @@ import type { BusinessHeader } from '@shared/types';
 export function ReportHeader({ header, title, periodLabel }: { header: BusinessHeader; title: string; periodLabel: string }) {
   const { name, lines } = headerLines(header);
   return (
-    <div className="mb-2 flex shrink-0 items-center justify-between gap-4">
+    <div className="mb-3 flex shrink-0 items-center justify-between gap-4">
       <div className="flex min-w-0 items-center gap-3">
         {header.logoDataUrl && <img src={header.logoDataUrl} alt="Logo usaha" className="h-12 w-12 shrink-0 rounded object-contain" />}
         <div className="min-w-0">

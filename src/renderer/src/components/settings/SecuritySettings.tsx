@@ -31,9 +31,9 @@ export function SecuritySettings() {
       <h2 id="sec-t" className="text-lg">Kunci aplikasi</h2>
       <p className="mb-4 text-sm text-fg-muted">{enabled ? 'Aplikasi meminta PIN setiap dibuka.' : 'Lindungi data usaha dengan PIN atau kata sandi (4–32 karakter).'}</p>
       <div className="space-y-3">
-        {enabled && <div><label htmlFor="sec-cur" className="mb-1 block text-[15px] font-semibold">PIN saat ini</label><input id="sec-cur" type="password" value={current} onChange={(e) => setCurrent(e.target.value)} className={input} /></div>}
-        <div><label htmlFor="sec-new" className="mb-1 block text-[15px] font-semibold">{enabled ? 'PIN baru' : 'PIN atau kata sandi'}</label><input id="sec-new" type="password" value={next} onChange={(e) => setNext(e.target.value)} className={input} /></div>
-        <div><label htmlFor="sec-again" className="mb-1 block text-[15px] font-semibold">Ulangi PIN</label><input id="sec-again" type="password" value={again} onChange={(e) => setAgain(e.target.value)} className={input} /></div>
+        {enabled && <div><label htmlFor="sec-cur" className="mb-1.5 block text-[15px] font-semibold">PIN saat ini</label><input id="sec-cur" type="password" value={current} onChange={(e) => setCurrent(e.target.value)} className={input} /></div>}
+        <div><label htmlFor="sec-new" className="mb-1.5 block text-[15px] font-semibold">{enabled ? 'PIN baru' : 'PIN atau kata sandi'}</label><input id="sec-new" type="password" value={next} onChange={(e) => setNext(e.target.value)} className={input} /></div>
+        <div><label htmlFor="sec-again" className="mb-1.5 block text-[15px] font-semibold">Ulangi PIN</label><input id="sec-again" type="password" value={again} onChange={(e) => setAgain(e.target.value)} className={input} /></div>
         {error && <p role="alert" className="text-status-error-fg">{error}</p>}
         <div className="flex gap-3">
           <button type="button" onClick={save} disabled={!next} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-40">{enabled ? 'Ganti PIN' : 'Aktifkan kunci'}</button>

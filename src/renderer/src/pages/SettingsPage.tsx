@@ -27,9 +27,9 @@ export function SettingsPage() {
       {error && <p role="alert" className="mb-3 text-status-error-fg">{error}</p>}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section aria-labelledby="prof-t" className="rounded-xl border border-line bg-surface p-5">
-          <h2 id="prof-t" className="mb-4 text-lg">Profil Usaha</h2>
+          <h2 id="prof-t" className="mb-3 text-lg">Profil Usaha</h2>
           {profile && (
-            <div className="space-y-5">
+            <div className="space-y-4">
               <LogoUploader logo={profile.logoDataUrl} onChange={changeLogo} />
               <ProfileForm key={profile.id + profile.name} profile={profile} onSaved={() => { load(); useDataVersion.getState().bump(); }} />
             </div>

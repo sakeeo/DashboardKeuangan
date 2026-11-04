@@ -118,7 +118,7 @@ export function AssetsPage() {
       {serverError && <p role="alert" className="mb-2 text-status-error-fg">{serverError}</p>}
       {tab === 'asset' && (
         <div className="flex h-full min-h-0 flex-col gap-3">
-          <div className="grid shrink-0 grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="grid shrink-0 grid-cols-2 gap-4 lg:grid-cols-4">
             <FinancialSummaryCard label="Nilai Buku Aset" value={formatIDR(assets.reduce((s, a) => s + a.bookValue, 0))} icon={PiggyBank} emphasis hint="Harga beli dikurangi penyusutan" />
             <FinancialSummaryCard label="Total Harga Beli" value={formatIDR(assets.reduce((s, a) => s + a.cost, 0))} icon={Receipt} />
             <FinancialSummaryCard label="Penyusutan Terkumpul" value={formatIDR(assets.reduce((s, a) => s + a.accumulated, 0))} icon={TrendingDown} />
@@ -170,7 +170,7 @@ export function AssetsPage() {
 
       {tab === 'budget' && (
         <div className="flex h-full min-h-0 flex-col gap-3">
-          <div className="grid shrink-0 grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="grid shrink-0 grid-cols-2 gap-4 lg:grid-cols-4">
             <FinancialSummaryCard label="Total Batas Biaya" value={formatIDR(budgets.reduce((s, b) => s + b.budget, 0))} icon={PiggyBank} emphasis />
             <FinancialSummaryCard label="Terpakai" value={formatIDR(budgets.reduce((s, b) => s + b.actual, 0))} icon={Receipt} />
             <FinancialSummaryCard label="Sisa" value={formatIDR(budgets.reduce((s, b) => s + b.remaining, 0))} tone="positive" icon={TrendingDown} />

@@ -74,7 +74,7 @@ export function ReportsPage() {
         <div className="flex h-full min-h-0 flex-col">
           <div className="flex shrink-0 flex-wrap items-start justify-between gap-3">
             <PeriodPicker onChange={setRange} />
-            <div className="mb-3 flex flex-wrap items-center gap-3">
+            <div className="mb-4 flex flex-wrap items-center gap-3">
               {balanceNote && (balanceNote.ok
                 ? <span className="rounded-sm bg-status-success/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-success-fg">✓ Seimbang</span>
                 : <span role="alert" className="rounded-sm bg-status-error/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.5px] text-status-error-fg">⚠ Tidak seimbang, selisih {formatIDR(balanceNote.diff)}</span>)}

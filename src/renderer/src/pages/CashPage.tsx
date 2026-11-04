@@ -45,7 +45,7 @@ export function CashPage() {
   return (
     <PageContainer title="Kas & Rekening" subtitle="Saldo uang tunai, bank, dan dompet digital" fit>
       <div className="flex h-full min-h-0 flex-col gap-3">
-      <div className="grid shrink-0 grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid shrink-0 grid-cols-2 gap-4 lg:grid-cols-4">
         <FinancialSummaryCard label="Total Uang" value={formatIDR(total)} icon={Wallet} emphasis hint={`${rows.length} kas dan rekening`} />
         <FinancialSummaryCard label="Uang Tunai" value={formatIDR(sum('CASH'))} icon={Banknote} />
         <FinancialSummaryCard label="Rekening Bank" value={formatIDR(sum('BANK'))} icon={Landmark} />

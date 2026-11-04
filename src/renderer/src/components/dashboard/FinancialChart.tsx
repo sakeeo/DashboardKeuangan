@@ -12,7 +12,7 @@ export function FinancialChart({ series, preset }: { series: DashboardSummary['s
   const empty = series.every((t) => t.income === 0 && t.expense === 0);
   const totalIn = series.reduce((s, t) => s + t.income, 0); const totalOut = series.reduce((s, t) => s + t.expense, 0);
   return (
-    <section aria-labelledby="chart-t" className="flex h-full min-h-0 flex-col rounded-xl border border-line bg-surface p-4">
+    <section aria-labelledby="chart-t" className="flex h-full min-h-0 flex-col rounded-xl border border-line bg-surface p-5">
       <div className="flex shrink-0 items-start justify-between gap-3">
         <div><h2 id="chart-t" className="text-base">Uang Masuk vs Keluar</h2><p className="text-[13px] text-fg-muted">{SUBTITLE[preset]}</p></div>
         <div className="flex gap-4 text-[13px] text-fg-subtle">

@@ -29,22 +29,52 @@ function FlatReport({ table }: { table: ExportTable }) {
   );
 }
 
+type Row = ExportTable['rows'][number];
+/** Buang kelompok (judul + total) yang tidak punya baris rincian dan bernilai nol agar laporan tidak bertele-tele. */
+function visibleRows(rows: Row[]): Row[] {
+  const out: Row[] = [];
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i].kind !== 'section') { out.push(rows[i]); continue; }
+    let j = i + 1;
+    while (j < rows.length && rows[j].kind === 'line') j++;
+    const hasLines = j > i + 1; const total = rows[j];
+    const zero = total?.kind === 'total' && !total.cells.slice(1).some((v) => typeof v === 'number' && v !== 0);
+    if (!hasLines && zero) { i = j; continue; }
+    out.push(rows[i]);
+  }
+  return out;
+}
+const MAJOR_TOTALS = new Set(['Total Aset', 'Total Liabilitas', 'Total Liabilitas + Ekuitas']);
+const isResult = (r: Row) => r.kind === 'total' && !!r.formula && (!String(r.cells[0]).startsWith('Total ') || MAJOR_TOTALS.has(String(r.cells[0])));
+
 function HierarchicalReport({ table }: { table: ExportTable }) {
+  const rows = visibleRows(table.rows);
   return (
     <div className="flex h-full min-h-0 flex-col">
       <ReportHeader header={table.header} title={table.title} periodLabel={table.periodLabel} />
       <div className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-line bg-surface">
-        <table className="w-full border-collapse text-[14px]">
+        <table className="mx-auto w-full max-w-[860px] border-collapse text-sm">
           <caption className="sr-only">{table.title}</caption>
-          <thead className="sticky top-0 bg-background">
-            <tr>{table.columns.map((c) => <th key={c.header} scope="col" className={`px-5 py-2 text-xs font-semibold uppercase tracking-[0.5px] text-fg-muted ${c.money ? 'text-right' : 'text-left'}`}>{c.header}</th>)}</tr>
+          <thead className="sticky top-0 z-10 bg-surface">
+            <tr className="border-b border-line">{table.columns.map((c) => <th key={c.header} scope="col" className={`px-6 py-3 text-xs font-semibold uppercase tracking-wide text-fg-muted ${c.money ? 'w-48 text-right' : 'text-left'}`}>{c.header}</th>)}</tr>
           </thead>
           <tbody>
-            {table.rows.map((r, i) => (
-              <tr key={i} className={`border-t border-divider ${r.kind === 'section' ? 'bg-background font-semibold' : r.kind === 'total' ? 'font-semibold' : ''}`}>
-                {r.cells.map((v, ci) => <td key={ci} className={`px-5 py-1.5 ${table.columns[ci]?.money ? 'text-right font-semibold tabular-nums' : ''}`}>{fmt(table, ci, v)}</td>)}
-              </tr>
-            ))}
+            {rows.map((r, i) => {
+              const result = isResult(r);
+              const cls = r.kind === 'section' ? 'border-t border-line bg-surface-2/50 text-xs font-semibold uppercase tracking-wide text-fg-muted'
+                : result ? 'border-t border-line bg-surface-2 text-[15px] font-bold'
+                : r.kind === 'total' ? 'border-t border-divider font-semibold'
+                : 'border-t border-divider text-fg-subtle';
+              return (
+                <tr key={i} className={cls}>
+                  {r.cells.map((v, ci) => {
+                    const money = !!table.columns[ci]?.money;
+                    const neg = money && typeof v === 'number' && v < 0 && r.kind !== 'section';
+                    return <td key={ci} className={`px-6 ${r.kind === 'section' ? 'py-2.5' : 'py-2.5'} ${ci === 0 && r.kind === 'line' ? 'pl-10' : ''} ${money ? 'text-right tabular-nums' : ''} ${neg ? 'text-status-error-fg' : ''}`}>{fmt(table, ci, v)}</td>;
+                  })}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

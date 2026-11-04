@@ -9,13 +9,13 @@ interface Props { label: string; value: string; tone?: Tone; icon: LucideIcon; h
 
 export function FinancialSummaryCard({ label, value, tone = 'neutral', icon: Icon, hint, emphasis = false, ariaLabel }: Props) {
   return (
-    <section aria-label={ariaLabel ?? label} className={`min-w-0 rounded-xl border bg-surface p-4 ${emphasis ? 'border-accent/50' : 'border-line'}`}>
+    <section aria-label={ariaLabel ?? label} className={`min-w-0 rounded-xl border bg-surface p-5 ${emphasis ? 'border-accent/50' : 'border-line'}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-[13px] font-medium text-fg-muted">{label}</span>
         <span aria-hidden="true" className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${ICON[tone]}`}><Icon size={16} /></span>
       </div>
-      <b className={`mt-1 block truncate font-body font-bold tabular-nums ${emphasis ? 'text-[26px]' : 'text-[22px]'} leading-tight ${VALUE[tone]}`}>{value}</b>
-      {hint && <p className="mt-1 line-clamp-2 text-[13px] text-fg-muted">{hint}</p>}
+      <b className={`mt-2 block truncate font-body font-bold tabular-nums ${emphasis ? 'text-[26px]' : 'text-[22px]'} leading-tight ${VALUE[tone]}`}>{value}</b>
+      {hint && <p className="mt-1.5 line-clamp-2 text-[13px] text-fg-muted">{hint}</p>}
     </section>
   );
 }

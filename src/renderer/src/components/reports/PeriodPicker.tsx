@@ -24,7 +24,7 @@ export function PeriodPicker({ onChange }: { onChange: (range: { from: string; t
   }, [choice, custom, start]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="mb-3 flex flex-wrap items-center gap-4">
+    <div className="mb-4 flex flex-wrap items-center gap-4">
       <ChipGroup ariaLabel="Periode laporan" items={ITEMS} value={choice} onChange={setChoice} />
       {choice === 'custom' && (
         <div className="flex items-center gap-2 text-sm">

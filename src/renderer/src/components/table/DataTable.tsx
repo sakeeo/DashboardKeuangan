@@ -71,7 +71,7 @@ export function DataTable<T>(p: DataTableProps<T>) {
   return (
     <div ref={fit.ref} className="flex h-full min-h-0 flex-col rounded-xl border border-line bg-surface">
       {(showSearch || p.toolbar) && (
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-divider px-4 py-2">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-divider px-4 py-3">
           {showSearch ? <input aria-label="Cari" placeholder="Cari…" value={search} onChange={(e) => onSearch(e.target.value)}
             className="min-h-[40px] w-64 rounded-md border border-line bg-surface px-3 text-sm outline-none focus:border-fg" /> : <span />}
           {p.toolbar}

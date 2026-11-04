@@ -10,7 +10,7 @@ export function RecentTransactions({ rows: items }: { rows: TransactionListRow[]
   const { ref, rows } = useFitRows(ROW_H, RESERVED, 3);
   const shown = items.slice(0, Math.min(7, rows));
   return (
-    <section ref={ref} aria-labelledby="recent-t" className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-surface p-4">
+    <section ref={ref} aria-labelledby="recent-t" className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-surface p-5">
       <div className="flex shrink-0 items-center justify-between">
         <h2 id="recent-t" className="text-base">Catatan Terakhir</h2>
         <button type="button" onClick={() => useNav.getState().setPage('transactions')} className="text-sm font-semibold text-accent-fg hover:underline">Lihat Semua</button>

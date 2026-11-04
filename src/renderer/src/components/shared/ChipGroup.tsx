@@ -7,7 +7,7 @@ interface Props<T extends string> {
 
 export function ChipGroup<T extends string>({ ariaLabel, items, value, onChange }: Props<T>) {
   return (
-    <div role="group" aria-label={ariaLabel} className="flex flex-wrap gap-2">
+    <div role="group" aria-label={ariaLabel} className="flex flex-wrap gap-2.5">
       {items.map((item) => {
         const active = item.value === value;
         return (

@@ -33,8 +33,8 @@ export function DashboardPage() {
     <PageContainer title="Beranda" header={header} fit>
       {error && <p role="alert" className="mb-2 text-status-error-fg">{error}</p>}
       {summary && d && (
-        <div className="flex flex-col gap-3 lg:h-full lg:min-h-0">
-          <div className="grid shrink-0 grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="flex flex-col gap-4 lg:h-full lg:min-h-0">
+          <div className="grid shrink-0 grid-cols-2 gap-4 lg:grid-cols-4">
             <FinancialSummaryCard label="Saldo Saat Ini" value={formatIDR(summary.cash.total)} icon={Wallet} emphasis
               hint={`Semua kas dan rekening (${summary.cash.accounts.length}), tidak berubah menurut periode`} />
             <FinancialSummaryCard label="Uang Masuk" value={formatIDR(summary.income)} tone="positive" icon={TrendingUp} hint={`Pemasukan ${p.label}`} />
@@ -42,8 +42,8 @@ export function DashboardPage() {
             <FinancialSummaryCard ariaLabel="Ringkasan untung" label={summary.profit < 0 ? 'Rugi Bersih' : 'Untung Bersih'} value={formatIDR(summary.profit)}
               tone={summary.profit < 0 ? 'negative' : summary.profit > 0 ? 'positive' : 'neutral'} icon={Scale} hint={d.sentence} />
           </div>
-          <div className="grid grid-cols-1 gap-3 lg:min-h-0 lg:flex-1 lg:grid-cols-12">
-            <div className="flex min-h-0 flex-col gap-3 lg:col-span-7">
+          <div className="grid grid-cols-1 gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-12">
+            <div className="flex min-h-0 flex-col gap-4 lg:col-span-7">
               <div className="min-h-[240px] lg:min-h-0 lg:flex-1"><FinancialChart series={summary.series} preset={preset} /></div>
               <AttentionPanel items={summary.attention} budgetAlerts={summary.budgetAlerts} />
             </div>

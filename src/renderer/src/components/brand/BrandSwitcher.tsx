@@ -5,12 +5,15 @@ import { Modal } from '@renderer/components/shared/Modal';
 import { useToast } from '@renderer/components/shared/Toast';
 import { call } from '@renderer/lib/api';
 import { useDataVersion } from '@renderer/stores/data';
+import { useIsBasic, useLicense, useReadOnly } from '@renderer/stores/license';
 import { useNav } from '@renderer/stores/nav';
 import type { BrandView } from '@shared/ipc/brands';
 
 export function BrandSwitcher({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
   const version = useDataVersion((s) => s.version);
   const setPage = useNav((s) => s.setPage);
+  const basic = useIsBasic();
+  const readOnly = useReadOnly();
   const [brands, setBrands] = useState<BrandView[]>([]);
   const [open, setOpen] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -54,7 +57,7 @@ export function BrandSwitcher({ collapsed, onNavigate }: { collapsed: boolean; o
         </ul>
         <div className="mt-4 flex justify-between gap-3">
           <button type="button" onClick={() => { setOpen(false); setPage('settings'); onNavigate?.(); }} className="min-h-[44px] rounded-md border border-line px-4 font-semibold hover:border-fg">Kelola usaha</button>
-          <button type="button" onClick={() => { setOpen(false); setAdding(true); }} className="min-h-[44px] rounded-md bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover">Tambah usaha</button>
+          <button type="button" disabled={readOnly} onClick={() => { setOpen(false); if (basic) useLicense.getState().openUpgrade(); else setAdding(true); }} className="min-h-[44px] rounded-md bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60">Tambah usaha{basic ? ' · Advance' : ''}</button>
         </div>
       </Modal>
 

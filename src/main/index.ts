@@ -7,6 +7,7 @@ import { listMigrations, runMigrations } from './database/migrator';
 import { registerAuth } from './ipc/auth.ipc';
 import { registerBackup } from './ipc/backup.ipc';
 import { registerBilling } from './ipc/billing.ipc';
+import { registerBrands } from './ipc/brands.ipc';
 import { registerCash } from './ipc/cash.ipc';
 import { registerDashboard } from './ipc/dashboard.ipc';
 import { registerEquityAssets } from './ipc/equity-assets.ipc';
@@ -15,6 +16,8 @@ import { createRouter } from './ipc/router';
 import { registerSystem } from './ipc/system.ipc';
 import { AuthService } from './services/auth.service';
 import { AuthSession } from './services/auth-session';
+import { setBusinessNameInFile } from './services/brands/brand-db';
+import { BrandRegistry } from './services/brands/brand-registry';
 import { createServices } from './services/container';
 import { stampNow, todayLocal } from './utils/clock';
 
@@ -58,19 +61,30 @@ app.on('second-instance', () => {
 app.whenReady().then(() => {
   if (!gotLock) return;
   Menu.setApplicationMenu(null);
-  const holder = new DbHolder(join(app.getPath('userData'), 'umkm_finance.db'));
+  const registry = new BrandRegistry(app.getPath('userData'));
+  const brand = registry.active();
+  const holder = new DbHolder(registry.dbFile(brand));
   const db = holder.db;
   runMigrations(db);
-  const backupDir = join(app.getPath('userData'), 'backups');
+  const backupDir = registry.backupDir(brand);
   const auth = new AuthService(db);
   const session = new AuthSession();
   const register = createRouter({ handle: (channel, fn) => ipcMain.handle(channel, fn as never) }, {
     isLocked: () => { const c = currentCtx(db); return !!c && auth.isEnabled(c) && !session.unlocked; },
-    openPrefixes: ['auth:', 'system:']
+    openPrefixes: ['auth:', 'system:', 'brands:list', 'brands:switch']
   });
   const services = createServices(db);
   registerAuth(register, db, session, auth);
   registerSystem(register, db);
+  registerBrands(register, registry, {
+    currentName: () => services.business.getHeader()?.name,
+    setBusinessName: (file, name, isActive) => {
+      if (!isActive) { setBusinessNameInFile(file, name); return; }
+      const c = currentCtx(db);
+      if (c) services.business.updateProfile(c, { name });
+    },
+    relaunch: () => { holder.close(); app.relaunch(); app.exit(0); }
+  });
   registerCash(register, services, db);
   registerBilling(register, services, db);
   registerEquityAssets(register, services, db);

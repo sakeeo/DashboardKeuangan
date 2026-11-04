@@ -69,7 +69,7 @@ export function DataTable<T>(p: DataTableProps<T>) {
   const showSearch = !!p.searchText || isServer;
   const btn = 'min-h-[36px] rounded-md border border-line bg-surface px-3 text-sm font-semibold hover:border-fg disabled:cursor-not-allowed disabled:opacity-40';
   return (
-    <div ref={fit.ref} className="flex h-full min-h-0 flex-col rounded-lg border border-line bg-surface">
+    <div ref={fit.ref} className="flex h-full min-h-0 flex-col rounded-xl border border-line bg-surface">
       {(showSearch || p.toolbar) && (
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-divider px-4 py-2">
           {showSearch ? <input aria-label="Cari" placeholder="Cari…" value={search} onChange={(e) => onSearch(e.target.value)}
@@ -113,7 +113,7 @@ export function DataTable<T>(p: DataTableProps<T>) {
                   const v = c.cell(r);
                   return (
                     <td key={c.key} title={typeof v === 'string' || typeof v === 'number' ? String(v) : undefined}
-                      className={`truncate px-4 ${c.align === 'right' ? 'text-right font-mono tabular-nums' : ''}`}>{v}</td>
+                      className={`truncate px-4 ${c.align === 'right' ? 'text-right font-semibold tabular-nums' : ''}`}>{v}</td>
                   );
                 })}
               </tr>
@@ -128,7 +128,7 @@ export function DataTable<T>(p: DataTableProps<T>) {
               <tr key={i} className="h-10">
                 {p.columns.map((c, ci) => (
                   <td key={c.key} style={c.width && i === 0 ? { width: c.width } : undefined}
-                    className={`truncate px-4 ${c.align === 'right' ? 'text-right font-mono tabular-nums' : ''}`}>{cells[ci]}</td>
+                    className={`truncate px-4 ${c.align === 'right' ? 'text-right font-semibold tabular-nums' : ''}`}>{cells[ci]}</td>
                 ))}
               </tr>
             ))}

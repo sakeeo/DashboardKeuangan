@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { FinancialAccountRow } from '@main/services/financial-account.service';
+import { Banknote, Landmark, Smartphone, Wallet } from 'lucide-react';
+import { FinancialSummaryCard } from '@renderer/components/dashboard/FinancialSummaryCard';
 import { EquityModal } from '@renderer/components/cash/EquityModal';
 import { PageContainer } from '@renderer/components/layout/PageContainer';
 import { ChipGroup } from '@renderer/components/shared/ChipGroup';
@@ -22,6 +24,7 @@ export function CashPage() {
 
   useEffect(() => { void call('financialAccount:list').then(setRows); }, [version]);
   const total = rows.reduce((s, r) => s + r.balance, 0);
+  const sum = (k: FinancialAccountRow['kind']) => rows.filter((r) => r.kind === k).reduce((s, r) => s + r.balance, 0);
 
   async function add() {
     if (!name.trim()) { setError('Isi nama rekening.'); return; }
@@ -40,22 +43,25 @@ export function CashPage() {
 
   const btn = 'min-h-[44px] w-full rounded-md border border-line bg-surface px-5 font-semibold hover:border-fg';
   return (
-    <PageContainer title="Kas & Rekening" fit>
-      <div className="flex h-full min-h-0 gap-6">
+    <PageContainer title="Kas & Rekening" subtitle="Saldo uang tunai, bank, dan dompet digital" fit>
+      <div className="flex h-full min-h-0 flex-col gap-3">
+      <div className="grid shrink-0 grid-cols-2 gap-3 lg:grid-cols-4">
+        <FinancialSummaryCard label="Total Uang" value={formatIDR(total)} icon={Wallet} emphasis hint={`${rows.length} kas dan rekening`} />
+        <FinancialSummaryCard label="Uang Tunai" value={formatIDR(sum('CASH'))} icon={Banknote} />
+        <FinancialSummaryCard label="Rekening Bank" value={formatIDR(sum('BANK'))} icon={Landmark} />
+        <FinancialSummaryCard label="Dompet Digital" value={formatIDR(sum('EWALLET'))} icon={Smartphone} />
+      </div>
+      <div className="flex min-h-0 flex-1 gap-4">
         <div className="min-w-0 flex-1">
           <DataTable caption="Daftar rekening" columns={columns} rows={rows} rowKey={(r) => r.id} pageSize="fit"
             searchText={(r) => `${r.name} ${KIND_LABEL[r.kind]}`} emptyText="Belum ada rekening." />
         </div>
         <aside className="flex w-[340px] shrink-0 flex-col gap-3 overflow-hidden">
-          <section aria-label="Total uang" className="rounded-lg border border-line bg-surface p-5">
-            <p className="text-sm text-fg-muted">Total uang Anda sekarang</p>
-            <p className="font-mono text-[28px] font-semibold">{formatIDR(total)}</p>
-          </section>
           <button type="button" className={btn} onClick={() => setEquity('capital')}>Tambah Modal</button>
           <button type="button" className={btn} onClick={() => setEquity('drawing')}>Ambil Uang Pribadi</button>
           <button type="button" className={btn} onClick={() => setAdding((v) => !v)}>Tambah rekening</button>
           {adding && (
-            <div className="rounded-lg border border-line bg-surface p-4">
+            <div className="rounded-xl border border-line bg-surface p-4">
               <label htmlFor="fa-name" className="mb-2 block text-[15px] font-semibold">Nama rekening</label>
               <input id="fa-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Contoh: BRI atau OVO" className="mb-3 min-h-[44px] w-full rounded-md border border-line px-3" />
               <div className="mb-3"><ChipGroup ariaLabel="Jenis rekening" items={[{ value: 'CASH', label: 'Uang tunai' }, { value: 'BANK', label: 'Rekening bank' }, { value: 'EWALLET', label: 'Dompet digital' }]} value={kind} onChange={setKind} /></div>
@@ -64,6 +70,7 @@ export function CashPage() {
             </div>
           )}
         </aside>
+      </div>
       </div>
       <EquityModal open={equity !== null} mode={equity ?? 'capital'} onClose={() => setEquity(null)} />
     </PageContainer>

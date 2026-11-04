@@ -14,6 +14,6 @@ describe('PageContainer', () => {
   });
   it('actions sejajar judul dalam satu kontainer', () => {
     render(<PageContainer title="Uji" actions={<button type="button">Aksi</button>}><p>isi</p></PageContainer>);
-    expect(screen.getByRole('heading', { name: 'Uji' }).parentElement).toBe(screen.getByRole('button', { name: 'Aksi' }).parentElement);
+    expect(screen.getByRole('heading', { name: 'Uji' }).parentElement!.parentElement).toBe(screen.getByRole('button', { name: 'Aksi' }).parentElement);
   });
 });

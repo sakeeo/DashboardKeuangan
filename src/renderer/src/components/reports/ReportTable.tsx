@@ -33,7 +33,7 @@ function HierarchicalReport({ table }: { table: ExportTable }) {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <ReportHeader header={table.header} title={table.title} periodLabel={table.periodLabel} />
-      <div className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-line bg-surface">
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-line bg-surface">
         <table className="w-full border-collapse text-[14px]">
           <caption className="sr-only">{table.title}</caption>
           <thead className="sticky top-0 bg-background">
@@ -42,7 +42,7 @@ function HierarchicalReport({ table }: { table: ExportTable }) {
           <tbody>
             {table.rows.map((r, i) => (
               <tr key={i} className={`border-t border-divider ${r.kind === 'section' ? 'bg-background font-semibold' : r.kind === 'total' ? 'font-semibold' : ''}`}>
-                {r.cells.map((v, ci) => <td key={ci} className={`px-5 py-1.5 ${table.columns[ci]?.money ? 'text-right font-mono' : ''}`}>{fmt(table, ci, v)}</td>)}
+                {r.cells.map((v, ci) => <td key={ci} className={`px-5 py-1.5 ${table.columns[ci]?.money ? 'text-right font-semibold tabular-nums' : ''}`}>{fmt(table, ci, v)}</td>)}
               </tr>
             ))}
           </tbody>

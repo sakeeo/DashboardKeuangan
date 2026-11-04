@@ -18,7 +18,7 @@ export function LockScreen({ onUnlocked }: { onUnlocked: () => void }) {
 
   return (
     <main className="grid min-h-screen place-items-center p-8">
-      <form onSubmit={submit} className="w-full max-w-[400px] rounded-lg border border-line bg-surface p-8 shadow-md">
+      <form onSubmit={submit} className="w-full max-w-[400px] rounded-xl border border-line bg-surface p-8 shadow-md">
         <h1 className="mb-1 text-[26px]">Aplikasi terkunci</h1>
         <p className="mb-6 text-fg-muted">Masukkan PIN atau kata sandi untuk membuka data usaha Anda.</p>
         <label htmlFor="lock-pin" className="mb-2 block text-[15px] font-semibold">PIN atau kata sandi</label>

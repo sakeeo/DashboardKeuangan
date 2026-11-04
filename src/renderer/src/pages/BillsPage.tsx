@@ -49,7 +49,7 @@ export function BillsPage() {
 
   const actions = <button type="button" onClick={() => setNewOpen(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover">Tambah tagihan</button>;
   return (
-    <PageContainer title="Tagihan" actions={actions} fit>
+    <PageContainer title="Tagihan" subtitle="Pantau tagihan ke pelanggan dan dari pemasok" actions={actions} fit>
       <div className="flex h-full min-h-0 flex-col gap-3">
         <div className="flex shrink-0 items-center justify-between gap-4">
           <ChipGroup ariaLabel="Jenis tagihan" items={[{ value: 'invoice', label: 'Tagihan ke pelanggan' }, { value: 'bill', label: 'Tagihan dari pemasok' }]} value={tab} onChange={setTab} />

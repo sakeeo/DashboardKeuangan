@@ -20,8 +20,9 @@ import { stampNow, todayLocal } from './utils/clock';
 
 function createWindow(): void {
   const win = new BrowserWindow({
-    width: 1280, height: 800, show: false,
+    width: 1280, height: 800, show: false, autoHideMenuBar: true,
     webPreferences: {
+      devTools: !app.isPackaged,
       preload: join(__dirname, '../preload/index.js'),
       nodeIntegration: false, contextIsolation: true, sandbox: true
     }
@@ -29,7 +30,16 @@ function createWindow(): void {
   win.once('ready-to-show', () => win.show());
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (e) => e.preventDefault());
-  if (app.isPackaged) win.webContents.on('devtools-opened', () => win.webContents.closeDevTools());
+  win.removeMenu();
+  if (app.isPackaged) {
+    win.webContents.on('devtools-opened', () => win.webContents.closeDevTools());
+    // Blokir pintasan DevTools (F12, Ctrl/Cmd+Shift+I/J/C) pada build produksi.
+    win.webContents.on('before-input-event', (e, input) => {
+      const k = input.key.toLowerCase();
+      if (input.type === 'keyDown' && (k === 'f12' || ((input.control || input.meta) && input.shift && ['i', 'j', 'c'].includes(k)))) e.preventDefault();
+    });
+    win.webContents.on('context-menu', (e) => e.preventDefault());
+  }
   const devUrl = process.env['ELECTRON_RENDERER_URL'];
   if (devUrl) void win.loadURL(devUrl);
   else void win.loadFile(join(__dirname, '../renderer/index.html'));
@@ -45,7 +55,7 @@ app.on('second-instance', () => {
 
 app.whenReady().then(() => {
   if (!gotLock) return;
-  if (app.isPackaged) Menu.setApplicationMenu(null);
+  Menu.setApplicationMenu(null);
   const holder = new DbHolder(join(app.getPath('userData'), 'umkm_finance.db'));
   const db = holder.db;
   runMigrations(db);

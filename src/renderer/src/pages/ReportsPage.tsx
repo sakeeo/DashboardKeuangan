@@ -69,7 +69,7 @@ export function ReportsPage() {
 
   const btn = 'min-h-[40px] rounded-md border border-line bg-surface px-4 text-sm font-semibold hover:border-fg';
   return (
-    <PageContainer title="Laporan" actions={<ChipGroup ariaLabel="Jenis laporan" items={TABS} value={tab} onChange={setTab} />} fit>
+    <PageContainer title="Laporan" subtitle="Laporan keuangan siap dilihat dan dicetak" actions={<ChipGroup ariaLabel="Jenis laporan" items={TABS} value={tab} onChange={setTab} />} fit>
       {tab === 'advanced' ? <AdvancedAccountingPage /> : (
         <div className="flex h-full min-h-0 flex-col">
           <div className="flex shrink-0 flex-wrap items-start justify-between gap-3">

@@ -98,7 +98,7 @@ export function TransactionsPage() {
   );
 
   return (
-    <PageContainer title="Uang Masuk & Keluar" actions={actions} fit>
+    <PageContainer title="Uang Masuk & Keluar" subtitle="Semua catatan uang masuk, keluar, dan pindah uang" actions={actions} fit>
       <DataTable caption="Daftar catatan" mode="server" columns={columns} rows={rows} rowKey={(r) => r.id} pageSize="fit"
         emptyText="Belum ada catatan. Mulai dengan mencatat uang masuk atau uang keluar." toolbar={toolbar}
         emptyAction={<button type="button" onClick={() => openQuickEntry('in')} className="min-h-[40px] rounded-md bg-accent px-4 font-semibold text-on-accent hover:bg-accent-hover">Catat uang masuk pertama</button>}

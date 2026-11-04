@@ -23,10 +23,10 @@ export function SettingsPage() {
   }
 
   return (
-    <PageContainer title="Pengaturan">
+    <PageContainer title="Pengaturan" subtitle="Profil usaha, tampilan, dan keamanan">
       {error && <p role="alert" className="mb-3 text-status-error-fg">{error}</p>}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section aria-labelledby="prof-t" className="rounded-lg border border-line bg-surface p-5">
+        <section aria-labelledby="prof-t" className="rounded-xl border border-line bg-surface p-5">
           <h2 id="prof-t" className="mb-4 text-lg">Profil Usaha</h2>
           {profile && (
             <div className="space-y-5">
@@ -38,7 +38,7 @@ export function SettingsPage() {
         <div className="space-y-4">
           <ThemePicker />
           <SecuritySettings />
-          <section aria-labelledby="sys-t" className="rounded-lg border border-line bg-surface p-5">
+          <section aria-labelledby="sys-t" className="rounded-xl border border-line bg-surface p-5">
             <h2 id="sys-t" className="text-lg">Info sistem</h2>
             {info && <p className="text-fg-subtle">Skema versi {info.version}, {info.tableCount} tabel</p>}
           </section>

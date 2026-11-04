@@ -1,13 +1,16 @@
 import type { ReactNode } from 'react';
 
-interface Props { title: string; actions?: ReactNode; /** Menggantikan baris judul bawaan (mis. header dashboard). */ header?: ReactNode; fit?: boolean; children?: ReactNode }
+interface Props { title: string; subtitle?: string; actions?: ReactNode; /** Menggantikan baris judul bawaan (mis. header dashboard). */ header?: ReactNode; fit?: boolean; children?: ReactNode }
 
-export function PageContainer({ title, actions, header, fit = false, children }: Props) {
+export function PageContainer({ title, subtitle, actions, header, fit = false, children }: Props) {
   return (
     <main className="flex min-h-0 flex-1 flex-col px-4 pb-5 pt-4 lg:px-7 lg:pb-6 lg:pt-5">
       {header ?? (
         <div className="mb-4 flex shrink-0 flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl tracking-tight">{title}</h1>
+          <div className="min-w-0">
+            <h1 className="text-xl tracking-tight lg:text-2xl">{title}</h1>
+            {subtitle && <p className="text-sm text-fg-muted">{subtitle}</p>}
+          </div>
           {actions}
         </div>
       )}

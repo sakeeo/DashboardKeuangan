@@ -40,7 +40,7 @@ export function BackupPage() {
   const tone = status.tone === 'ok' ? 'bg-accent/10 text-accent-fg' : status.tone === 'warn' ? 'bg-status-warning/15 text-status-warning-fg' : 'bg-background text-fg-subtle';
   const btn = 'min-h-[44px] rounded-md border border-line bg-surface px-5 font-semibold hover:border-fg disabled:opacity-40';
   return (
-    <PageContainer title="Cadangan Data">
+    <PageContainer title="Cadangan Data" subtitle="Simpan salinan data agar aman dari kerusakan komputer">
       <div role="status" className={`mb-6 rounded-lg p-5 text-[15px] font-semibold ${tone}`}>{status.tone === 'ok' ? '✓ ' : status.tone === 'warn' ? '⚠ ' : ''}{status.text}</div>
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <button type="button" className="min-h-[44px] rounded-md bg-accent px-5 font-semibold text-on-accent hover:bg-accent-hover disabled:opacity-40" disabled={busy} onClick={backupNow}>Cadangkan sekarang</button>
@@ -51,7 +51,7 @@ export function BackupPage() {
         <input type="checkbox" checked={auto} onChange={(e) => void toggleAuto(e.target.checked)} /> Cadangkan otomatis setiap hari (saat aplikasi ditutup)
       </label>
       {error && <p role="alert" className="mb-4 text-status-error-fg">{error}</p>}
-      <section className="rounded-lg border border-line bg-surface p-6" aria-label="Riwayat cadangan">
+      <section className="rounded-xl border border-line bg-surface p-6" aria-label="Riwayat cadangan">
         {rows.length === 0 && <p className="py-4 text-center text-fg-muted">Belum ada cadangan.</p>}
         {rows.map((r) => (
           <div key={r.id} className="flex items-center gap-4 border-t border-divider py-3 first:border-t-0">

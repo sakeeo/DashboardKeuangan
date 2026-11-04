@@ -107,7 +107,7 @@ export class AppError extends Error {
 - Fragmen SQL bersama di `src/main/database/sql.ts`: `export const COUNTED_JOURNAL = "je.status IN ('POSTED','REVERSED')"`.
 - Penomoran dokumen lewat `nextNumber()` di `src/main/utils/numbering.ts` (didefinisikan T1.4).
 
-**Pola IPC:** tiap domain punya `src/shared/ipc/<domain>.ts` (objek endpoint zod) dan `src/main/ipc/<domain>.ipc.ts` (registrasi). `src/shared/ipc/index.ts` menggabungkan: `export const api = { ...coreApi, ...transactionApi, ... }`. Tipe: `ApiChannel = keyof typeof api`, `InOf<E>`, `OutOf<E>` (didefinisikan T1.5).
+**Pola IPC:** tiap domain punya `src/shared/ipc/<domain>.ts` (objek endpoint zod) dan `src/main/ipc/<domain>.ipc.ts` (registrasi). `src/shared/ipc/index.ts` menggabungkan: `export const api = { ...coreApi, ...transactionApi, ... }`. Tipe: `ApiChannel = keyof typeof api`, `InOf<E>` (tipe kiriman klien, `z.input`), `ParsedOf<E>` (tipe handler, `z.output`), `OutOf<E>` (didefinisikan T1.5).
 
 **Fixture tes:** `tests/helpers/db.ts` → `createTestDb()` (SQLite `:memory:` + migrasi) dan `makeBusiness(db)` → `{ ctx: Ctx; acc: Record<string, string> }` (`acc['1101']` = id akun kode 1101). Fase 3 menambah `tests/helpers/fixtures.ts`.
 

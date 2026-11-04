@@ -28,8 +28,8 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] T3.5 Rekonsiliasi — 4c5ec3a — vitest tests/cash/reconciliation.test.ts tests/database/schema.test.ts (27 tabel) — lulus
 - [x] T3.6 Container + IPC T3 — c2670d1 — vitest tests/cash/ipc.test.ts tests/renderer/ui-kit.test.tsx — 7 lulus; impacts router+setup lulus
 - [x] T3.7 UI Onboarding — 6f49126 — vitest tests/renderer/onboarding*.test.ts(x) — 5 lulus
-- [ ] T3.8 UI Catat transaksi
-- [ ] Gate T3
+- [x] T3.8 UI Catat transaksi — d2c936a — vitest tests/renderer/quick-entry*.test.ts(x) + app-shell — 7 lulus
+- [x] Gate T3 — vitest tests/cash 27 tes lulus, typecheck bersih (setelah perbaikan tipe InOf/ParsedOf), impacted ipc+renderer 46 tes lulus
 
 ## T4 Piutang & Utang
 - [ ] T4.1 PartyService

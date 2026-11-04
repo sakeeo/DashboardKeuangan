@@ -13,6 +13,12 @@ export function monthRange(periodKey: string): { start: IsoDate; end: IsoDate } 
   return { start: `${y}-${pad(m)}-01`, end: `${y}-${pad(m)}-${pad(lastDayOfMonth(y, m))}` };
 }
 
+/** to - from dalam hari (bisa negatif). */
+export function daysBetween(from: IsoDate, to: IsoDate): number {
+  const t = (d: string) => { const [y, m, day] = d.split('-').map(Number); return Date.UTC(y, m - 1, day); };
+  return Math.round((t(to) - t(from)) / 86_400_000);
+}
+
 export function assertIsoDate(date: string): void {
   let ok = /^\d{4}-\d{2}-\d{2}$/.test(date);
   if (ok) {

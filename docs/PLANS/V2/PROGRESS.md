@@ -3,9 +3,9 @@
 Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu baris: `hash — perintah tes — hasil`. Jangan menjalankan ulang tes task yang sudah `[x]`.
 
 ## U1 Tema
-- [ ] U1.1 Token tema + codemod + guard
-- [ ] U1.2 ThemeStore + pemilih tema + tes kontras
-- [ ] Gate U1
+- [x] U1.1 Token tema + codemod + guard — 5ee85bd — `vitest tests/theme tests/copy tests/renderer` 44 pass
+- [x] U1.2 ThemeStore + pemilih tema + tes kontras — `vitest tests/theme` 37 pass
+- [x] Gate U1 — `vitest tests/theme tests/copy` 38 pass + typecheck bersih
 
 ## U2 Profil Usaha
 - [ ] U2.1 Migrasi 005 + BusinessService + IPC

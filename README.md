@@ -53,14 +53,9 @@ Seluruh dokumen spesifikasi teknis dan rencana implementasi tersimpan rapi di da
 
 ## 📋 Rencana Kerja Bertahap (`docs/PLANS/`)
 
-1. [**`docs/PLANS/P.1.md`**](./docs/PLANS/P.1.md) — Fondasi Proyek, Konfigurasi Electron IPC & Migrator SQLite.
-2. [**`docs/PLANS/P.2.md`**](./docs/PLANS/P.2.md) — Inti Mesin Akuntansi (*Accounting Engine*, COA, Jurnal, Ledger, Reversal).
-3. [**`docs/PLANS/P.3.md`**](./docs/PLANS/P.3.md) — Manajemen Kas, Rekening Bank, Saldo Awal & Transaksi Operasional.
-4. [**`docs/PLANS/P.4.md`**](./docs/PLANS/P.4.md) — Piutang Usaha (*Invoices*) & Utang Usaha (*Bills*) beserta Pelunasan Bertahap.
-5. [**`docs/PLANS/P.5.md`**](./docs/PLANS/P.5.md) — Manajemen Aset Tetap, Penyusutan Garis Lurus & Perencanaan Anggaran (*Budgeting*).
-6. [**`docs/PLANS/P.6.md`**](./docs/PLANS/P.6.md) — Mesin Pelaporan Keuangan (Laba Rugi, Neraca, Arus Kas Direct) & Ekspor Excel/PDF.
-7. [**`docs/PLANS/P.7.md`**](./docs/PLANS/P.7.md) — Integrasi Dashboard Utama & UI Shell Pengguna.
-8. [**`docs/PLANS/P.8.md`**](./docs/PLANS/P.8.md) — Hardening Keamanan, Backup Terjadwal & Pengemasan Windows Installer (.exe).
+1. [**`docs/PLANS/INDEX.md`**](./docs/PLANS/INDEX.md) — Protokol eksekusi hemat token, keputusan desain, kontrak bersama, dan peta 8 fase (T1–T8).
+2. [**`docs/PLANS/PROGRESS.md`**](./docs/PLANS/PROGRESS.md) — Daftar centang progres per task; dibaca di awal setiap sesi agar tidak mengulang pekerjaan.
+3. **`docs/PLANS/tasks/`** — Rincian task kecil per fase: [T1 Fondasi](./docs/PLANS/tasks/T1-foundation.md) · [T2 Mesin Akuntansi](./docs/PLANS/tasks/T2-accounting-engine.md) · [T3 Kas & Transaksi](./docs/PLANS/tasks/T3-cash-transactions.md) · [T4 Piutang & Utang](./docs/PLANS/tasks/T4-receivables-payables.md) · [T5 Modal, Aset, Anggaran](./docs/PLANS/tasks/T5-equity-assets-budget.md) · [T6 Laporan](./docs/PLANS/tasks/T6-reports.md) · [T7 Dashboard](./docs/PLANS/tasks/T7-dashboard.md) · [T8 Keamanan & Rilis](./docs/PLANS/tasks/T8-hardening-release.md)
 
 ---
 

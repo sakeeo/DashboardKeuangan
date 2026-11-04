@@ -21,4 +21,4 @@ Proyek **UMKM Finance Desktop** menerapkan protokol rekayasa perangkat lunak ket
   4. Perbaiki akar masalah pada logika posting mesin jurnal.
 
 ## 4. Verification Before Completion
-- Sebelum mengonfirmasi bahwa tugas atau fase rencana kerja (`docs/PLANS/P.*.md`) telah rampung, jalankan perintah verifikasi pengujian (`npm run test` / `PRAGMA integrity_check`) dan konfirmasi hasilnya.
+- Sebelum mengonfirmasi bahwa tugas atau task rencana kerja (`docs/PLANS/tasks/*.md`) telah rampung, jalankan perintah verifikasi pengujian (`npm run test` / `PRAGMA integrity_check`) dan konfirmasi hasilnya.

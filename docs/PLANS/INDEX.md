@@ -8,7 +8,7 @@
 
 **Tech Stack:** Electron, electron-vite, React, TypeScript, Tailwind v3, zod, zustand, TanStack Query, Recharts, ExcelJS, PDFKit, vitest, Testing Library, electron-builder.
 
-Rencana ini menggantikan detail `PLANS/P.1.md`–`P.8.md`. File P.x tetap sebagai ringkasan fase. Bila ada konflik, **bagian 3 file ini menang**.
+Rencana ini menggantikan `P.1.md`–`P.8.md` (sudah dihapus; riwayatnya ada di git). Bila dokumen lain bertentangan, **bagian 3 file ini menang**.
 
 ---
 

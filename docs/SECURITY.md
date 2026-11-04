@@ -137,3 +137,11 @@ ipcMain.handle('transaction:create', async (_event, rawInput: unknown) => {
 
 - **100% Offline-First:** Aplikasi tidak memerlukan registrasi akun cloud, koneksi server jarak jauh, atau pelacak analitik pihak ketiga (seperti Google Analytics / Sentry Cloud).
 - **Kedaulatan Data Penuh:** Seluruh riwayat transaksi, identitas pelanggan/vendor, serta angka omzet bisnis berada seutuhnya di hard drive lokal milik pengguna.
+
+## Lisensi
+
+- Kunci lisensi ditandatangani Ed25519. Aplikasi hanya menyimpan kunci publik dan memverifikasi tanpa internet.
+- Kunci privat tidak pernah masuk repositori atau installer.
+- `KASFLOW_TEST_LICENSE_PUBLIC_KEY` hanya berlaku bila `app.isPackaged` bernilai false, untuk E2E.
+- Hak akses ditegakkan di router IPC, bukan di renderer.
+- Batasan yang diterima: menghapus `license.json` mengulang trial, aplikasi yang di-patch bisa melewati pemeriksaan, dan kunci bisa dibagikan.

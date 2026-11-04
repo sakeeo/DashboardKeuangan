@@ -57,6 +57,7 @@ Rencana ini menggantikan `P.1.md`–`P.8.md` (sudah dihapus; riwayatnya ada di g
 | D-10 | ARCHITECTURE menaruh service datar; TESTING menargetkan `services/accounting/`. | Engine, ledger, reversal, account, period di `src/main/services/accounting/`; service lain datar di `src/main/services/`. |
 | D-11 | PRD butuh rekonsiliasi (cleared) tetapi DDL tidak punya kolom. | Migrasi `003_reconciliation.sql` membuat tabel `reconciliation_marks` (karena `journal_lines` immutable). |
 | D-12 | Folder bukan repo git. | T1.1 menjalankan `git init`. |
+| D-14 | Plan memakai `ensure-abi` untuk membangun ulang `better-sqlite3` per ABI Node/Electron. | `better-sqlite3` terpasang membawa prebuild **N-API** (`prebuilds/win32-x64.node`) yang sama untuk Node dan Electron; rebuild tidak diperlukan. Skrip `ensure-abi` tidak dipanggil lagi, `electron-builder.yml` memakai `npmRebuild: false`, dan `check-pack` memeriksa `prebuilds/win32-x64.node`. |
 | D-13 | Tidak ada pembulatan aturan umur piutang. | Aging berdasar hari **lewat jatuh tempo**: `BELUM_JATUH_TEMPO`, `0-30`, `31-60`, `61-90`, `>90`. |
 
 ---

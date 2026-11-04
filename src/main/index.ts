@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu } from 'electron';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { currentCtx } from './context';
@@ -27,12 +27,25 @@ function createWindow(): void {
     }
   });
   win.once('ready-to-show', () => win.show());
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
+  if (app.isPackaged) win.webContents.on('devtools-opened', () => win.webContents.closeDevTools());
   const devUrl = process.env['ELECTRON_RENDERER_URL'];
   if (devUrl) void win.loadURL(devUrl);
   else void win.loadFile(join(__dirname, '../renderer/index.html'));
 }
 
+// Satu instans saja: SQLite memakai satu koneksi tulis.
+const gotLock = app.requestSingleInstanceLock();
+if (!gotLock) app.quit();
+app.on('second-instance', () => {
+  const win = BrowserWindow.getAllWindows()[0];
+  if (win) { if (win.isMinimized()) win.restore(); win.focus(); }
+});
+
 app.whenReady().then(() => {
+  if (!gotLock) return;
+  if (app.isPackaged) Menu.setApplicationMenu(null);
   const holder = new DbHolder(join(app.getPath('userData'), 'umkm_finance.db'));
   const db = holder.db;
   runMigrations(db);

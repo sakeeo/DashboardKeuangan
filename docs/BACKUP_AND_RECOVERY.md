@@ -29,7 +29,7 @@ export async function createSafeBackup(db: Database.Database, destinationDir: st
 
   // 2. Buat nama berkas berstempel waktu
   const timestamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '_').split('.')[0];
-  const backupFileName = `umkm_backup_${timestamp}.db`;
+  const backupFileName = `${businessSlug}_backup_${timestamp}.db`;
   const backupFilePath = path.join(destinationDir, backupFileName);
 
   // 3. Eksekusi SQLite Online Backup API

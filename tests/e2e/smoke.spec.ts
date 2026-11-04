@@ -36,13 +36,13 @@ test('onboarding → catat uang masuk → dashboard → cadangan → buka ulang'
   await win.getByRole('button', { name: 'Penjualan barang' }).click();
   await win.getByRole('button', { name: 'Simpan', exact: true }).click();
   await expect(win.getByText(/tersimpan/)).toBeVisible();
-  await expect(win.getByLabel('Ringkasan untung').getByText(/Rp\s750\.000/).first()).toBeVisible();
+  await expect(win.getByLabel('Ringkasan laba').getByText(/Rp\s750\.000/).first()).toBeVisible();
 
   // 4. Cadangan data
   await win.getByRole('button', { name: /Cadangan Data/ }).click();
   await win.getByRole('button', { name: 'Cadangkan sekarang' }).click();
   await expect(win.getByText('Data berhasil dicadangkan')).toBeVisible();
-  const backups = readdirSync(join(userData, 'backups')).filter((n) => /^umkm_backup_.*\.db$/.test(n));
+  const backups = readdirSync(join(userData, 'backups')).filter((n) => /_backup_.*\.db$/.test(n));
   expect(backups.length).toBeGreaterThanOrEqual(1);
 
   // 5. Tutup lalu buka ulang: langsung ke Beranda (tanpa onboarding) dan data masih ada
@@ -51,6 +51,6 @@ test('onboarding → catat uang masuk → dashboard → cadangan → buka ulang'
   win = await app.firstWindow();
   await win.waitForLoadState('domcontentloaded');
   await expect(win.getByText('Saldo Saat Ini')).toBeVisible();
-  await expect(win.getByLabel('Ringkasan untung').getByText(/Rp\s750\.000/).first()).toBeVisible();
+  await expect(win.getByLabel('Ringkasan laba').getByText(/Rp\s750\.000/).first()).toBeVisible();
   await app.close();
 });

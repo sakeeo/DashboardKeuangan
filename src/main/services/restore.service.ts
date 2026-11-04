@@ -43,7 +43,9 @@ export function verifyBackup(file: string, appMaxVersion: number): VerifyResult 
 /** Cadangan terbaru yang lolos verifikasi (skenario "buka cadangan darurat"), atau null. */
 export function findLatestValidBackup(backupDir: string, appMaxVersion: number): string | null {
   if (!existsSync(backupDir)) return null;
-  const names = readdirSync(backupDir).filter((n) => /^umkm_backup_.+\.db$/.test(n)).sort().reverse();
+  // Nama lama `umkm_backup_<stempel>.db` dan baru `<nama usaha>_backup_<stempel>.db`; urut menurut stempel agar ganti nama usaha tidak mengacaukan urutan.
+  const stampOf = (n: string) => /_backup_(\d{8}_\d{6})\.db$/.exec(n)?.[1];
+  const names = readdirSync(backupDir).filter((n) => stampOf(n)).sort((a, b) => stampOf(b)!.localeCompare(stampOf(a)!));
   for (const n of names) if (verifyBackup(join(backupDir, n), appMaxVersion).ok) return join(backupDir, n);
   return null;
 }

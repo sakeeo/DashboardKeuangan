@@ -3,7 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Database from 'better-sqlite3';
 import { afterEach, describe, expect, it } from 'vitest';
-import { BackupService } from '@main/services/backup.service';
+import { BackupService, backupFileName } from '@main/services/backup.service';
 import { makeFileDb } from '../helpers/file-db';
 
 const cleanups: (() => void)[] = [];
@@ -14,7 +14,7 @@ describe('BackupService.create', () => {
   it('membuat salinan valid dengan checksum SHA-256 yang cocok', async () => {
     const { ctx, svc } = setup();
     const r = await svc.create(ctx, 'MANUAL', '20260104_103000');
-    expect(r.filePath.endsWith('umkm_backup_20260104_103000.db')).toBe(true);
+    expect(r.filePath.endsWith('Toko_Uji_backup_20260104_103000.db')).toBe(true);
     expect(existsSync(r.filePath)).toBe(true);
     expect(r.fileSize).toBeGreaterThan(0);
     expect(r.checksum).toBe(createHash('sha256').update(readFileSync(r.filePath)).digest('hex'));
@@ -50,5 +50,17 @@ describe('BackupService.create', () => {
     const bad = new BackupService(db, join(blocker, 'sub'));
     await expect(bad.create(ctx, 'MANUAL', '20260104_100000')).rejects.toMatchObject({ code: 'BACKUP_INVALID' });
     expect(db.prepare('SELECT status FROM backup_history').pluck().all()).toEqual(['FAILED']);
+  });
+});
+
+describe('backupFileName', () => {
+  it('memakai nama usaha, membuang karakter terlarang, spasi jadi garis bawah', () => {
+    expect(backupFileName('Toko Berkah', '20260104_103000')).toBe('Toko_Berkah_backup_20260104_103000.db');
+    expect(backupFileName('Kopi: "Senja" / Pagi?', '20260104_103000')).toBe('Kopi_Senja_Pagi_backup_20260104_103000.db');
+  });
+  it('nama kosong atau hanya simbol: usaha; nama panjang dipotong 40 karakter', () => {
+    expect(backupFileName(undefined, 's')).toBe('usaha_backup_s.db');
+    expect(backupFileName('???', 's')).toBe('usaha_backup_s.db');
+    expect(backupFileName('a'.repeat(60), 's')).toBe(`${'a'.repeat(40)}_backup_s.db`);
   });
 });

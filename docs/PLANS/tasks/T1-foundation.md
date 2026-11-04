@@ -72,10 +72,11 @@ Catatan: `npx vitest run <path>` langsung hanya aman bila ABI sedang `node`. Bil
     "strict": true, "jsx": "react-jsx", "noEmit": true, "skipLibCheck": true,
     "esModuleInterop": true, "resolveJsonModule": true,
     "types": ["vite/client", "node"],
-    "baseUrl": ".",
     "paths": {
-      "@main/*": ["src/main/*"], "@preload/*": ["src/preload/*"],
-      "@renderer/*": ["src/renderer/src/*"], "@shared/*": ["src/shared/*"]
+      "@main/*": ["./src/main/*"],
+      "@preload/*": ["./src/preload/*"],
+      "@renderer/*": ["./src/renderer/src/*"],
+      "@shared/*": ["./src/shared/*"]
     }
   },
   "include": ["src", "tests", "scripts", "electron.vite.config.ts", "vitest.config.ts"]

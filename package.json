@@ -1,0 +1,72 @@
+{
+  "name": "umkm-finance-desktop",
+  "version": "1.0.0",
+  "description": "Aplikasi akuntansi desktop offline untuk owner UMKM",
+  "homepage": "https://github.com/sakeeo/DashboardKeuangan#readme",
+  "bugs": {
+    "url": "https://github.com/sakeeo/DashboardKeuangan/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sakeeo/DashboardKeuangan.git"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "main": "./out/main/index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "postinstall": "node -e \"require('fs').writeFileSync('node_modules/.abi-target','node')\"",
+    "dev": "node scripts/ensure-abi.mjs electron && electron-vite dev",
+    "build": "node scripts/ensure-abi.mjs electron && electron-vite build",
+    "test": "node scripts/ensure-abi.mjs node && vitest run",
+    "test:watch": "node scripts/ensure-abi.mjs node && vitest",
+    "test:coverage": "node scripts/ensure-abi.mjs node && vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.8",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.6",
+    "@types/pdfkit": "^0.17.7",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "@vitest/coverage-v8": "^5.1.0",
+    "autoprefixer": "^10.6.2",
+    "electron": "^45.2.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "jsdom": "^29.1.1",
+    "postcss": "^8.5.32",
+    "tailwindcss": "^3.4.19",
+    "tailwindcss-animate": "^1.0.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/fira-code": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@tanstack/react-query": "^5.105.3",
+    "better-sqlite3": "^13.0.3",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^1.68.0",
+    "pdfkit": "^0.20.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.10.1",
+    "tailwind-merge": "^3.7.0",
+    "zod": "^4.6.7",
+    "zustand": "^5.0.16"
+  },
+  "private": true
+}

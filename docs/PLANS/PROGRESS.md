@@ -58,8 +58,8 @@ Aturan: centang `[x]` setelah `Verify` hijau dan commit selesai. Tulis satu bari
 - [x] T6.5 Ekspor Excel — e1d4a4d — vitest tests/reports/export-xlsx.test.ts — 5 lulus
 - [x] T6.6 Ekspor PDF — c04dcec — vitest tests/reports/export-pdf.test.ts — 2 lulus
 - [x] T6.7 IPC T6 — fcdcdac — vitest tests/reports/journal-query + ipc — 8 lulus
-- [ ] T6.8 UI Laporan
-- [ ] Gate T6
+- [x] T6.8 UI Laporan — 76aff51 — vitest tests/renderer/report-format.test.ts + app-shell — 5 lulus
+- [x] Gate T6 — vitest tests/reports 38 tes lulus, typecheck bersih
 
 ## T7 Dashboard
 - [ ] T7.1 DashboardService

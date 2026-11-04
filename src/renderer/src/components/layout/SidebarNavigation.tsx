@@ -30,12 +30,12 @@ export function SidebarNavigation({ variant = 'static' }: { variant?: 'static' |
   const statusTitle = status.tone === 'warn' ? 'Perlu dicadangkan' : status.tone === 'ok' ? 'Data aman' : 'Belum dicadangkan';
   const statusColor = status.tone === 'warn' ? 'bg-status-warning/15 text-status-warning-fg' : status.tone === 'ok' ? 'bg-accent/10 text-fg-subtle' : 'bg-background text-fg-subtle';
   return (
-    <aside className={`flex shrink-0 flex-col border-r border-line bg-surface ${collapsed ? 'w-16' : 'w-[220px]'}`}>
+    <aside className={`flex shrink-0 flex-col border-r border-line bg-surface ${collapsed ? 'w-16' : 'w-[236px]'}`}>
       <div className={`flex items-center gap-3 pb-3 pt-4 ${collapsed ? 'justify-center px-2' : 'px-5'}`}>
         <div className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-primary text-on-primary" aria-hidden="true"><DollarSign size={22} /></div>
         {!collapsed && (
           <div className="min-w-0">
-            <b className="block font-headline text-base leading-tight">UMKM Finance</b>
+            <b className="block truncate font-headline text-base leading-tight">UMKM Finance</b>
             <small className="text-xs text-fg-muted">Berjalan tanpa internet</small>
           </div>
         )}
@@ -46,10 +46,10 @@ export function SidebarNavigation({ variant = 'static' }: { variant?: 'static' |
           const active = page === item.id;
           return (
             <button key={item.id} type="button" onClick={() => { setPage(item.id); if (drawer) closeDrawer(); }} aria-current={active ? 'page' : undefined} aria-label={item.label} title={item.label}
-              className={`mb-0.5 flex min-h-[40px] w-full items-center rounded-md text-left text-[15px] font-medium transition-colors ${collapsed ? 'justify-center' : 'gap-3 px-3'} ${
+              className={`mb-1.5 flex min-h-[44px] w-full items-center whitespace-nowrap rounded-md text-left text-sm font-medium transition-colors ${collapsed ? 'justify-center' : 'gap-3 px-3'} ${
                 active ? 'bg-primary text-on-primary' : 'text-fg-subtle hover:bg-background hover:text-fg'}`}>
               <Icon size={20} aria-hidden="true" />
-              {!collapsed && item.label}
+              {!collapsed && <span className="truncate">{item.label}</span>}
             </button>
           );
         })}

@@ -4,6 +4,7 @@ import type { DocRow } from '@main/services/billing/documents';
 import { AgingCards } from '@renderer/components/billing/AgingCards';
 import { NewDocumentModal } from '@renderer/components/billing/NewDocumentModal';
 import { PayModal, type PayDoc } from '@renderer/components/billing/PayModal';
+import { PrintActions } from '@renderer/components/billing/PrintActions';
 import { PageContainer } from '@renderer/components/layout/PageContainer';
 import { ChipGroup } from '@renderer/components/shared/ChipGroup';
 import { StatusBadge } from '@renderer/components/shared/StatusBadge';
@@ -44,9 +45,12 @@ export function BillsPage() {
     { key: 'due', header: 'Jatuh tempo', sortable: true, width: '230px', sortValue: (r) => r.dueDate, cell: (r) => (isOpen(r) ? describeDue(r.dueDate, today) : `Jatuh tempo ${r.dueDate}`) },
     { key: 'status', header: 'Status', width: '140px', cell: (r) => <StatusBadge tone={statusTone(r.status)}>{statusLabel(r.status)}</StatusBadge> },
     { key: 'amount', header: 'Sisa', sortable: true, align: 'right', width: '160px', sortValue: (r) => (isOpen(r) ? r.outstanding : r.total), cell: (r) => formatIDR(isOpen(r) ? r.outstanding : r.total) },
-    { key: 'action', header: 'Aksi', width: '150px', cell: (r) => (isOpen(r)
-      ? <button type="button" onClick={() => setPayDoc({ id: r.id, type: isInvoice ? 'INVOICE' : 'BILL', number: r.number, partyName: r.partyName, outstanding: r.outstanding })}
-          className="rounded-md bg-primary px-3 py-1 text-sm font-semibold text-on-primary hover:bg-primary-hover">{isInvoice ? 'Tandai Lunas' : 'Bayar Sekarang'}</button> : null) }
+    { key: 'action', header: 'Aksi', width: '230px', cell: (r) => (
+      <div className="flex items-center gap-2">
+        {isOpen(r) ? <button type="button" onClick={() => setPayDoc({ id: r.id, type: isInvoice ? 'INVOICE' : 'BILL', number: r.number, partyName: r.partyName, outstanding: r.outstanding })}
+          className="rounded-md bg-primary px-3 py-1 text-sm font-semibold text-on-primary hover:bg-primary-hover">{isInvoice ? 'Tandai Lunas' : 'Bayar Sekarang'}</button> : null}
+        <PrintActions kind={isInvoice ? 'INVOICE' : 'BILL'} id={r.id} number={r.number} />
+      </div>) }
   ];
 
   const actions = <button type="button" disabled={readOnly} onClick={() => setNewOpen(true)} className="min-h-[44px] rounded-md bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60">Tambah tagihan</button>;

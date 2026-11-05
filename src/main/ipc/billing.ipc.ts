@@ -1,10 +1,17 @@
 import type Database from 'better-sqlite3';
 import { requireCtx } from '../context';
 import type { Services } from '../services/container';
+import { documentFileName, renderDocumentHtml } from '../services/print/document-html';
+import { renderPdf, type PrintWindowDeps } from '../services/print/document-printer';
 import { todayLocal } from '../utils/clock';
 import type { Register } from './router';
 
-export function registerBilling(register: Register, s: Services, db: Database.Database): void {
+export interface BillingPrintDeps extends PrintWindowDeps {
+  showSaveDialog(defaultName: string): Promise<string | undefined>;
+  writeFile(path: string, data: Buffer): Promise<void>;
+}
+
+export function registerBilling(register: Register, s: Services, db: Database.Database, printDeps?: BillingPrintDeps): void {
   const ctx = () => requireCtx(db);
   const refreshed = () => { const c = ctx(); s.aging.refreshOverdue(c, todayLocal()); return c; };
 
@@ -29,4 +36,17 @@ export function registerBilling(register: Register, s: Services, db: Database.Da
 
   register('aging:get', (i) => s.aging.getAging(refreshed(), i.type, i.asOf ?? todayLocal()));
   register('attention:list', () => s.aging.listAttention(refreshed(), todayLocal()));
+
+  if (printDeps) {
+    register('billing:pdf', async (i) => {
+      const c = ctx();
+      const detail = i.kind === 'INVOICE' ? s.invoices.get(c, i.id) : s.bills.get(c, i.id);
+      const header = s.business.getHeader() ?? { name: 'Usaha', address: null, phone: null, email: null, logoDataUrl: null };
+      const html = renderDocumentHtml(i.kind, detail, header);
+      const path = await printDeps.showSaveDialog(documentFileName(i.kind, detail.number));
+      if (!path) return { done: false };
+      await printDeps.writeFile(path, await renderPdf(printDeps, html));
+      return { done: true, filePath: path };
+    });
+  }
 }

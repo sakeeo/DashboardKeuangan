@@ -29,6 +29,7 @@ export const CHANNEL_RULES: Record<ApiChannel, ChannelRule> = {
   'invoice:create': write, 'invoice:get': read, 'invoice:list': read, 'invoice:void': write,
   'bill:create': write, 'bill:get': read, 'bill:list': read, 'bill:void': write,
   'settlement:pay': write, 'settlement:list': read, 'settlement:reverse': write,
+  'billing:pdf': read,
   'aging:get': read, 'attention:list': read,
   'equity:injectCapital': write, 'equity:withdrawDrawings': write,
   'asset:list': read, 'asset:suggestAccounts': advRead, 'asset:register': advWrite, 'asset:runDepreciation': write, 'asset:dispose': write,

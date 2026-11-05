@@ -35,4 +35,10 @@ describe('BillsPage', () => {
     await userEvent.click(screen.getAllByRole('button', { name: 'Tandai Lunas' })[0]);
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
   });
+  it('tiap baris punya tombol PDF tanpa tombol Cetak', async () => {
+    render(<BillsPage />);
+    await screen.findByText('Bu Ani');
+    expect(screen.getByRole('button', { name: 'Simpan PDF INV-1' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Cetak INV-1' })).toBeNull();
+  });
 });

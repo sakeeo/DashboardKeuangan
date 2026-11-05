@@ -1,4 +1,4 @@
-# Checklist Rilis (RELEASE_CHECKLIST.md)
+﻿# Checklist Rilis (RELEASE_CHECKLIST.md)
 ## Kerabat Kas
 
 Uji di bawah **tidak dapat diotomasi** dan harus dilakukan manusia di komputer Windows yang nyata sebelum installer dibagikan. Centang setiap butir dan tulis catatan bila ada temuan.
@@ -17,7 +17,8 @@ Syarat awal otomatis (sudah dijalankan di pengembangan): `npm run build:win` men
 | ☐ | Cadangan rusak ditolak | Pulihkan dari berkas teks apa pun yang diganti nama menjadi `.db` | Pesan "tidak valid atau rusak"; data tidak berubah | |
 | ☐ | Kunci aplikasi | Pengaturan → aktifkan PIN, tutup, buka lagi; coba PIN salah 5 kali | Layar kunci muncul; PIN benar membuka; 5 salah menahan 30 detik | |
 | ☐ | Banyak usaha | Sidebar → pilih usaha → Tambah usaha "Kopi Senja" → selesaikan onboarding, catat satu transaksi; pindah kembali ke usaha pertama; Pengaturan → Kelola usaha → ganti nama dan hapus "Kopi Senja" | Aplikasi memuat ulang tiap pindah; saldo dan transaksi tiap usaha terpisah; nama baru tampil di sidebar; hapus menolak nama yang salah dan menghapus semua data usaha itu; layar kunci menampilkan pilihan Ganti usaha bila PIN aktif | |
-| ☐ | Ekspor laporan | Laporan → Simpan Excel dan Simpan PDF untuk Untung Rugi | Berkas terbuka di Excel dan pembaca PDF; angka sama dengan layar | |
+| ☐ | Ekspor laporan | Laporan → Simpan Excel dan Simpan PDF untuk Laba Rugi | Berkas terbuka di Excel dan pembaca PDF; angka sama dengan layar | |
+| ☐ | PDF invoice | Tagihan → Tagihan ke pelanggan → PDF pada satu baris; ulangi di tab Tagihan dari pemasok | PDF terbuka dengan kop, item, total benar; batal di dialog simpan tidak menampilkan notifikasi | |
 | ☐ | Hapus pemasangan | Uninstall dari Settings Windows | Aplikasi hilang; folder `%APPDATA%\Kerabat Finance` tetap ada | |
 | ☐ | Pasang ulang | Pasang installer lagi | Data lama muncul kembali tanpa onboarding | |
 | ☐ | Tema | Pengaturan → pilih Terang, Gelap, Ikuti perangkat; buka semua halaman di tiap tema | Teks dan tombol terbaca jelas di semua halaman; pilihan bertahan setelah aplikasi ditutup dan dibuka lagi | |

@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu } from 'electron';
+﻿import { app, BrowserWindow, dialog, ipcMain, Menu } from 'electron';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { currentCtx } from './context';
@@ -25,6 +25,7 @@ import { createServices } from './services/container';
 import { LicenseManager } from './services/license/license-manager';
 import { LicenseStore } from './services/license/license-store';
 import { LICENSE_PUBLIC_KEY } from './services/license/public-key';
+import { electronPrintDeps } from './services/print/electron-print-window';
 import { stampNow, todayLocal } from './utils/clock';
 
 function createWindow(): void {
@@ -115,7 +116,14 @@ app.whenReady().then(() => {
     relaunch: () => { holder.close(); restartApp(); }
   });
   registerCash(register, services, db);
-  registerBilling(register, services, db);
+  registerBilling(register, services, db, {
+    ...electronPrintDeps(),
+    showSaveDialog: async (defaultName) => {
+      const r = await dialog.showSaveDialog({ defaultPath: defaultName, filters: [{ name: 'PDF', extensions: ['pdf'] }] });
+      return r.canceled ? undefined : r.filePath;
+    },
+    writeFile: (path, data) => writeFile(path, data)
+  });
   registerEquityAssets(register, services, db);
   registerDashboard(register, services, db);
   registerReports(register, services, db, {

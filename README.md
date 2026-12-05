@@ -1,111 +1,250 @@
+<div align="center">
+
+<img src="./docs/screenshots/banner.png" alt="Kerabat Kas — Kendalikan arus keuangan usaha" width="100%" />
+
 # Kerabat Kas
 
-> **Kendalikan Arus Keuangan Usaha.** — by Kerabat Koding
+**Aplikasi desktop akuntansi double-entry untuk UMKM Indonesia — 100% offline.**
 
-Aplikasi desktop akuntansi profesional berbasis **Double-Entry Bookkeeping** yang dirancang khusus untuk pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) di Indonesia. Aplikasi ini mengusung arsitektur **Full Offline Electron**, mengutamakan kedaulatan data finansial, privasi mutlak, serta menjamin keakuratan laporan keuangan berdasarkan standar akuntansi SAK EMKM.
+<sub>An offline-first, double-entry accounting desktop app for Indonesian MSMEs.</sub>
+
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-0F4A5A?style=flat-square&logo=windows&logoColor=white)](#)
+[![Electron](https://img.shields.io/badge/Electron-45-47848F?style=flat-square&logo=electron&logoColor=white)](#)
+[![React](https://img.shields.io/badge/React-19-2BB8E8?style=flat-square&logo=react&logoColor=white)](#)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white)](#)
+[![SQLite](https://img.shields.io/badge/SQLite-WAL-003B57?style=flat-square&logo=sqlite&logoColor=white)](#)
+[![Tests](https://img.shields.io/badge/tests-111%20files-3DB591?style=flat-square&logo=vitest&logoColor=white)](#-pengujian--kualitas)
+[![Offline](https://img.shields.io/badge/telemetry-zero-3DB591?style=flat-square&logo=shield&logoColor=white)](#-privasi--kedaulatan-data)
+[![License](https://img.shields.io/badge/license-Apache--2.0-D22128?style=flat-square&logo=apache&logoColor=white)](./LICENSE)
+
+</div>
 
 ---
 
-## 🚀 Ringkasan Proyek
+Kerabat Kas membantu pemilik usaha mikro, kecil, dan menengah mencatat transaksi harian seperti biasa — lalu **mesin akuntansi menerjemahkannya menjadi jurnal double-entry yang seimbang secara otomatis**. Semua data tersimpan di perangkat pengguna, tanpa akun cloud, tanpa server, dan tanpa telemetri.
 
-| Atribut | Keterangan |
+Dibangun sebagai **modular monolith Electron** dengan isolasi proses yang ketat, validasi IPC berlapis, dan SQLite dalam mode WAL. Ringkasan dasbor, laba rugi, neraca, dan arus kas dihitung dari satu sumber kebenaran: jurnal yang sudah `POSTED`.
+
+<table>
+<tr>
+<td width="50%">
+
+**Untuk pengguna**
+- Pembukuan rapi tanpa paham istilah debit/kredit
+- Laporan siap cetak & ekspor Excel/PDF
+- Data tetap bisa dibuka tanpa internet
+
+</td>
+<td width="50%">
+
+**Untuk engineering**
+- Invarian akuntansi diuji otomatis (debit = kredit)
+- Kontrak IPC bertipe + validasi Zod
+- 111 berkas uji, termasuk uji tema dan E2E Electron
+
+</td>
+</tr>
+</table>
+
+---
+
+## 📸 Pratinjau Antarmuka
+
+<div align="center">
+
+| Tema Terang | Tema Gelap |
+|:---:|:---:|
+| <img src="./docs/screenshots/dashboard-light.png" alt="Dasbor Kerabat Kas tema terang" width="100%" /> | <img src="./docs/screenshots/dashboard-dark.png" alt="Dasbor Kerabat Kas tema gelap" width="100%" /> |
+
+<sub>Pratinjau desain dari mockup resmi di <a href="./docs/mockups/dashboard6-glass.html"><code>docs/mockups/</code></a>, mengikuti Design System v2 “Glass Teal”.</sub>
+
+</div>
+
+---
+
+## ✨ Fitur
+
+| Modul | Kemampuan |
 |---|---|
-| **Platform** | Windows Desktop (x64) |
-| **Arsitektur** | **100% Full Offline Desktop**, Modular Monolith |
-| **Framework Desktop** | Electron (Context Isolation, Sandboxed Renderer) |
-| **Frontend** | React 18 / 19 + TypeScript + Vite |
-| **Styling & UI** | Tailwind CSS + shadcn/ui + Lucide Icons (Verdana Health Design System) |
-| **Database** | SQLite 3 via `better-sqlite3` (WAL Mode) |
-| **Metode Akuntansi** | Double-entry Accounting (Sistem Berpasangan) |
-| **Mata Uang** | Indonesian Rupiah (IDR) – Disimpan sebagai `INTEGER` |
-| **Konektivitas** | **Full Offline (Zero Telemetry, Zero Cloud Dependency)** |
-| **Dev Tooling & AI** | Graphify (Knowledge Graph AST) + Superpowers (TDD, Planning, Verification) |
+| **Dasbor** | Saldo kas & bank, laba bersih, arus kas, piutang/utang jatuh tempo, grafik pemasukan vs pengeluaran, catatan terakhir, dan panel “Perlu Diurus”. |
+| **Kas & Transaksi** | Uang masuk/keluar dengan pintasan `F2`/`F3`, multi rekening (kas, bank, e-wallet), kategori, pencarian, pengurutan, pembatalan transaksi, serta rekonsiliasi bank. |
+| **Piutang & Utang** | Invoice dan tagihan vendor, pembayaran sebagian, laporan aging, cetak dokumen, dan penanda lunas. |
+| **Aset & Anggaran** | Register aset dengan penyusutan garis lurus, pelepasan aset, serta anggaran per akun dan periode. |
+| **Akuntansi Inti** | Chart of Accounts SAK EMKM, jurnal otomatis, jurnal manual, Buku Besar, Neraca Saldo, koreksi/reversal, dan tutup buku per periode. |
+| **Laporan** | Laba rugi, neraca, arus kas, aging, anggaran, Buku Besar, dan Neraca Saldo — lengkap dengan kop laporan dari profil usaha. |
+| **Ekspor & Cetak** | Ekspor laporan ke **Excel (.xlsx)** dan **PDF**, cetak invoice/tagihan, logo usaha dikecilkan otomatis. |
+| **Data & Cadangan** | SQLite lokal, cadangan otomatis, backup/restore dengan verifikasi integritas, dan proteksi kata sandi. |
+| **Pengalaman Pengguna** | Tema terang/gelap/ikuti perangkat tanpa kedipan, sidebar yang bisa diciutkan, tabel pintar, dialog ramah keyboard, dan layout satu layar pada 1280×720 ke atas. |
+| **Multi-usaha** | Kelola beberapa usaha dalam satu aplikasi (paket Advance), masing-masing dengan pembukuan terpisah. |
 
 ---
 
-## ✨ Fitur Tampilan & Laporan (V2)
+## 🔒 Privasi & Kedaulatan Data
 
-- **Tema Terang / Gelap / Ikuti perangkat** di Pengaturan; pilihan tersimpan dan diterapkan sebelum tampilan pertama (tanpa kedipan).
-- **Profil usaha**: nama, jenis usaha, alamat, telepon, email, dan logo (PNG/JPEG, dikecilkan otomatis). Tahun buku tampil hanya baca.
-- **Tampilan satu layar**: halaman utama muat tanpa scroll halaman pada layar ≥ 1280×720; tabel menyesuaikan jumlah baris dengan tinggi layar dan dipaginasi.
-- **Tabel pintar**: urutkan dengan klik header dan cari pada Uang Masuk & Keluar, Tagihan, Kas, Aset, Anggaran, laporan datar, dan Akuntansi Lanjutan.
-- **Kop laporan** dari profil usaha (logo, nama, alamat, kontak) pada tampilan layar, Excel, dan PDF.
-- Sidebar dapat diciutkan menjadi ikon; dialog memakai komponen `Modal` yang ramah keyboard.
+- **Zero cloud, zero telemetry.** Tidak ada login akun, tidak ada sinkronisasi, tidak ada pengiriman analitik.
+- Database dan lampiran berada di `%AppData%` milik pengguna.
+- Model lisensi aplikasi dapat diaktifkan **tanpa internet**.
+- Cadangan otomatis + pemulihan aman untuk skenario mati listrik atau berkas rusak.
 
-## 🎟️ Paket
+---
 
-| Paket | Isi |
+## 🏗️ Arsitektur
+
+```mermaid
+flowchart TB
+  subgraph Renderer["Renderer — React 19 + TypeScript"]
+    UI["Halaman & Komponen UI"] --> State["Zustand + TanStack Query"]
+  end
+
+  State -->|"window.api.invoke"| Preload["Preload — contextBridge<br/>API bertipe"]
+  Preload --> Main["Main Process — IPC Router"]
+
+  Main -->|"Validasi Zod"| Services["Application Services"]
+
+  Services --> Engine["Accounting Engine<br/>jurnal atomik · debit = kredit"]
+  Services --> Reporting["Reporting<br/>laba rugi · neraca · arus kas"]
+  Services --> Billing["Billing<br/>invoice · bill · settlement · aging"]
+  Services --> Backup["Backup / Restore<br/>SQLite Online Backup API"]
+
+  Engine --> DB[("SQLite — WAL<br/>26 tabel · migrasi bertahap")]
+  Reporting --> DB
+  Billing --> DB
+  Backup --> DB
+```
+
+**Tiga prinsip yang dijaga:**
+
+1. **Single Source of Truth** — dokumen transaksi hanyalah dokumen sumber; semua angka laporan berasal dari `journal_entries` dan `journal_lines` berstatus `POSTED`.
+2. **Posting atomik** — setiap transaksi menulis jurnal yang seimbang dalam satu transaksi database; gagal di tengah berarti tidak ada yang tersimpan.
+3. **Isolasi proses** — renderer tidak pernah menyentuh filesystem atau database; seluruh akses melewati IPC yang divalidasi.
+
+Detail lengkap: [**`docs/ARCHITECTURE.md`**](./docs/ARCHITECTURE.md)
+
+---
+
+## 🧰 Tumpukan Teknologi
+
+| Lapisan | Teknologi |
 |---|---|
-| **Free 14 hari** | Semua fitur Advance. Setelah 14 hari, data hanya bisa dibaca sampai kunci diaktifkan. |
-| **Basic** | Pembukuan harian, tagihan, laporan inti, ekspor, tutup buku, cadangan. 1 usaha. |
-| **Advance** | Semua fitur Basic, banyak usaha, aset baru, anggaran, rekonsiliasi bank, Buku Besar, Neraca Saldo, jurnal manual, kelola akun, kunci periode. |
-
-Lisensi sekali bayar dan diaktifkan dengan kunci tanpa internet. Klaim tanpa login, tanpa cloud, dan tanpa telemetri tetap berlaku.
-
-## 🎯 Nilai Utama & Filosofi Desain
-
-1. **100% Full Offline & Berdaulat**  
-   Tidak memerlukan koneksi internet, tidak ada login akun cloud, dan tidak ada pengiriman analitik/telemetri ke server luar. Seluruh database dan struk transaksi tersimpan murni di perangkat lokal pengguna (`%AppData%`).
-2. **Accounting Engine Sebagai Sumber Kebenaran (*Single Source of Truth*)**  
-   Semua ringkasan dasbor, laporan laba rugi, neraca, dan arus kas dihitung secara eksklusif dari `journal_entries` dan `journal_lines` yang telah berstatus `POSTED`. Dokumen transaksi (`transactions`, `invoices`, `bills`) hanya berfungsi sebagai dokumen sumber referensi.
-3. **Kepatuhan Prinsip Double-Entry**  
-   Setiap transaksi otomatis menghasilkan jurnal seimbang ($\sum\text{Debit} = \sum\text{Kredit}$).
-4. **Pengalaman Pengguna Sederhana**  
-   Pemilik usaha mencatat transaksi melalui formulir bisnis harian biasa, sementara pembuatan jurnal dilakukan secara otomatis oleh mesin akuntansi.
+| Desktop | Electron 45 (context isolation, sandboxed renderer) |
+| UI | React 19, TypeScript 7, Vite 8, Tailwind CSS 3.4 |
+| State & Data | Zustand 5, TanStack Query 5, Recharts 3 |
+| Database | SQLite via `better-sqlite3` 13 (WAL mode, migrasi bertahap) |
+| Validasi | Zod 4 pada kontrak IPC |
+| Dokumen | ExcelJS, PDFKit |
+| Pengujian | Vitest 5, Testing Library, Playwright 1.64 (Electron E2E) |
+| Build | electron-vite 6, electron-builder 26 |
 
 ---
 
-## 📚 Dokumentasi Lengkap (`docs/`)
+## 🚀 Mulai Cepat
 
-Seluruh dokumen spesifikasi teknis dan rencana implementasi tersimpan rapi di dalam direktori [**`docs/`**](./docs/):
-
-| Dokumen | Deskripsi |
-|---|---|
-| [**`docs/PRD.md`**](./docs/PRD.md) | **Product Requirements Document**: Visi produk, profil persona, modul fungsional, NFR, alur pengguna, dan acceptance criteria. |
-| [**`docs/ARCHITECTURE.md`**](./docs/ARCHITECTURE.md) | **Arsitektur Sistem**: Desain Modular Monolith, isolasi proses Electron, Single Source of Truth, klasifikasi aktivitas arus kas, dan diagram sekuens. |
-| [**`docs/DATABASES.md`**](./docs/DATABASES.md) | **Spesifikasi Basis Data**: Skema DDL SQLite lengkap 17 tabel, konfigurasi PRAGMA WAL, ERD Mermaid, indeks performa, dan seed data COA SAK EMKM. |
-| [**`docs/DESIGN_SYSTEM_V2.md`**](./docs/DESIGN_SYSTEM_V2.md) | **Design System v2 "Glass Teal"**: satu-satunya aturan tampilan (token warna terang/gelap, tipografi, radius, shell, komponen, larangan). Rujukan visual: `docs/mockups/dashboard6-glass.html`. |
-| [**`docs/ROADMAP.md`**](./docs/ROADMAP.md) | **Peta Jalan Pengembangan**: Rincian 3 Milestone (M1: Accounting Engine, M2: Business Operations, M3: Reporting & Release). |
-| [**`docs/SECURITY.md`**](./docs/SECURITY.md) | **Keamanan & Privasi**: Proteksi isolasi Electron, validasi IPC dengan Zod, parameterised queries, hashing password, dan proteksi Full Offline. |
-| [**`docs/TESTING.md`**](./docs/TESTING.md) | **Strategi Pengujian**: 8 Invarian matematika akuntansi wajib uji, pengujian unit mesin akuntansi dengan SQLite *in-memory*, dan skenario uji regresi. |
-| [**`docs/BACKUP_AND_RECOVERY.md`**](./docs/BACKUP_AND_RECOVERY.md) | **Protokol Cadangan & Pemulihan**: Mekanisme SQLite Online Backup API aman, verifikasi integritas berkas, dan penanganan bencana mati listrik. |
-
----
-
-## 📋 Rencana Kerja Bertahap (`docs/PLANS/`)
-
-1. [**`docs/PLANS/INDEX.md`**](./docs/PLANS/INDEX.md) — Protokol eksekusi hemat token, keputusan desain, kontrak bersama, dan peta 8 fase (T1–T8).
-2. [**`docs/PLANS/PROGRESS.md`**](./docs/PLANS/PROGRESS.md) — Daftar centang progres per task; dibaca di awal setiap sesi agar tidak mengulang pekerjaan.
-3. **`docs/PLANS/tasks/`** — Rincian task kecil per fase: [T1 Fondasi](./docs/PLANS/tasks/T1-foundation.md) · [T2 Mesin Akuntansi](./docs/PLANS/tasks/T2-accounting-engine.md) · [T3 Kas & Transaksi](./docs/PLANS/tasks/T3-cash-transactions.md) · [T4 Piutang & Utang](./docs/PLANS/tasks/T4-receivables-payables.md) · [T5 Modal, Aset, Anggaran](./docs/PLANS/tasks/T5-equity-assets-budget.md) · [T6 Laporan](./docs/PLANS/tasks/T6-reports.md) · [T7 Dashboard](./docs/PLANS/tasks/T7-dashboard.md) · [T8 Keamanan & Rilis](./docs/PLANS/tasks/T8-hardening-release.md)
-
----
-
-## 🧠 Tooling & AI Assistance (Graphify + Superpowers)
-
-Proyek ini dilengkapi dengan integrasi tool bantu pengembangan AI:
-
-- **Graphify**: Terpasang di `.agents/` (`rules/graphify.md`, `skills/graphify/`, `workflows/graphify.md`) untuk pemetaan keterkaitan kode, skema SQL, dan dokumen berbasis AST (*Abstract Syntax Tree Knowledge Graph*).
-- **Superpowers**: Terintegrasi aktif untuk memandu disiplin rekayasa perangkat lunak:
-  - *Test-Driven Development (TDD)* sebelum implementasi logika akuntansi.
-  - *Systematic Debugging* saat menemukan selisih debit/kredit.
-  - *Verification Before Completion* sebelum mengklaim fitur selesai.
-
----
-
-## 🛠️ Menjalankan Proyek (Mode Pengembangan)
+**Prasyarat:** Node.js 22+ dan npm. Untuk membangun installer: Windows 10/11 x64.
 
 ```bash
-# Instalasi dependensi
+# 1. Instal dependensi
 npm install
 
-# Menjalankan aplikasi secara lokal (Full Offline)
+# 2. Jalankan aplikasi (mode pengembangan, full offline)
 npm run dev
 
-# Membangun installer Windows offline (.exe)
+# 3. Jalankan seluruh uji unit & integrasi
+npm test
+
+# 4. Cek tipe
+npm run typecheck
+
+# 5. Bangun installer Windows offline (.exe)
 npm run build:win
+```
+
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Menjalankan aplikasi Electron dengan hot reload |
+| `npm test` | Vitest: unit, integrasi, invarian akuntansi |
+| `npm run test:coverage` | Laporan cakupan uji |
+| `npm run typecheck` | Pemeriksaan TypeScript tanpa emit |
+| `npm run e2e` | Playwright: alur nyata di aplikasi Electron |
+| `npm run pack` | Build + paket aplikasi + verifikasi hasil |
+| `npm run build:win` | Installer Windows x64 |
+
+> Aplikasi menyediakan **data contoh 6 bulan** untuk presentasi, sehingga dasbor langsung terisi saat pertama kali dijalankan.
+
+---
+
+## 🧪 Pengujian & Kualitas
+
+- **111 berkas uji** dengan Vitest, termasuk pengujian mesin akuntansi memakai SQLite in-memory.
+- **8 invarian matematika akuntansi** wajib lulus: keseimbangan debit/kredit, saldo normal akun, konsistensi neraca, dan lainnya.
+- **Penjaga design system**: uji kontras warna, kesamaan token tema terang/gelap, dan larangan warna legacy.
+- **E2E Electron** dengan Playwright: onboarding → catat transaksi → dasbor → cadangan → buka ulang, plus verifikasi 8 halaman pada 2 resolusi dan 2 tema.
+- **Uji ketahanan**: backup/restore, pembatalan transaksi, periode terkunci, dan data contoh deterministik.
+
+Strategi lengkap: [**`docs/TESTING.md`**](./docs/TESTING.md)
+
+---
+
+## 📁 Struktur Proyek
+
+```text
+src/
+├─ main/            Proses utama Electron
+│  ├─ database/     Migrasi, seed COA SAK EMKM, koneksi SQLite
+│  ├─ services/     Accounting, billing, reporting, backup, license
+│  ├─ ipc/          Router IPC + validasi Zod
+│  └─ export/       Ekspor Excel & PDF
+├─ preload/         contextBridge API bertipe
+├─ renderer/        React: halaman, komponen, tema, store
+└─ shared/          Tipe, skema Zod, kontrak IPC
+
+docs/               PRD, arsitektur, skema DB, design system, testing
+tests/              111 berkas uji Vitest + Playwright E2E
+build/              Ikon aplikasi dan aset installer
 ```
 
 ---
 
-## ⚖️ Lisensi
-Hak Cipta © 2026 Kerabat Kas by Kerabat Koding. Dilindungi Undang-Undang.
+## 📚 Dokumentasi
+
+| Dokumen | Isi |
+|---|---|
+| [**PRD**](./docs/PRD.md) | Visi produk, persona, modul, NFR, alur pengguna, acceptance criteria |
+| [**Arsitektur**](./docs/ARCHITECTURE.md) | Modular monolith, isolasi Electron, source of truth, alur jurnal |
+| [**Basis Data**](./docs/DATABASES.md) | DDL 26 tabel, ERD Mermaid, indeks, seed COA SAK EMKM |
+| [**Design System v2**](./docs/DESIGN_SYSTEM_V2.md) | Token “Glass Teal”, tipografi, radius, aturan komponen |
+| [**Keamanan**](./docs/SECURITY.md) | Isolasi proses, validasi IPC, parameterised query, hashing |
+| [**Pengujian**](./docs/TESTING.md) | Invarian akuntansi, strategi unit/integrasi/E2E |
+| [**Cadangan & Pemulihan**](./docs/BACKUP_AND_RECOVERY.md) | SQLite Online Backup API, verifikasi integritas |
+| [**Roadmap**](./docs/ROADMAP.md) | Tiga milestone: accounting engine → operasional → rilis |
+
+---
+
+## 💼 Model Paket Aplikasi
+
+| Paket | Cakupan |
+|---|---|
+| **Free 14 hari** | Semua fitur Advance selama masa uji; setelahnya data hanya dapat dibaca sampai kunci diaktifkan. |
+| **Basic** | Pembukuan harian, tagihan, laporan inti, ekspor, tutup buku, cadangan. Satu usaha. |
+| **Advance** | Semua fitur Basic + multi-usaha, aset, anggaran, rekonsiliasi bank, jurnal manual, dan kunci periode. |
+
+Aktivasi menggunakan kunci lisensi **tanpa internet**. Model paket ini adalah lisensi penggunaan produk jadi dan **terpisah** dari lisensi kode sumber.
+
+---
+
+## 📄 Lisensi
+
+Kode sumber proyek ini dilisensikan di bawah **Apache License 2.0**.
+
+Anda bebas menggunakan, memodifikasi, dan mendistribusikan kode — termasuk untuk keperluan komersial — dengan tetap mempertahankan atribusi, salinan lisensi, dan berkas [NOTICE](./NOTICE).
+
+Lihat [**LICENSE**](./LICENSE) untuk teks lisensi lengkap.
+
+---
+
+<div align="center">
+
+**Dibuat dengan teliti oleh [Kerabat Koding](https://github.com/sakeeo).**
+
+<sub>Kerabat Kas · v1.0.0 · Windows x64 · 100% offline</sub>
+
+</div>

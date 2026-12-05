@@ -10,7 +10,7 @@
     "type": "git",
     "url": "git+https://github.com/sakeeo/DashboardKeuangan.git"
   },
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "type": "commonjs",
   "main": "./out/main/index.js",
   "scripts": {
